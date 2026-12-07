@@ -54,9 +54,10 @@ window.erCloud = {
     try { await sendPasswordResetEmail(auth, email); return null; }
     catch (e) { return e.code || "error"; }
   },
-  async save(best) {
+  // data: { best?: {stage: pct}, hist?: [attempts] }
+  async save(data) {
     if (!uid) return;
-    try { await setDoc(doc(db, "users", uid), { best, updatedAt: serverTimestamp() }, { merge: true }); }
+    try { await setDoc(doc(db, "users", uid), { ...data, updatedAt: serverTimestamp() }, { merge: true }); }
     catch (e) { console.warn("save failed", e.code || e); }
   }
 };
@@ -67,7 +68,7 @@ onAuthStateChanged(auth, async (u) => {
   if (u) {
     try {
       const snap = await getDoc(doc(db, "users", u.uid));
-      cloudBest = snap.exists() ? (snap.data().best || {}) : {};
+      cloudBest = snap.exists() ? { best: snap.data().best || {}, hist: snap.data().hist || [] } : { best: {}, hist: [] };
     } catch (e) { console.warn("load failed", e.code || e); }
   }
   window.erApp?.onUser(u ? { name: (u.displayName || "").split(" ")[0] } : null, cloudBest);

@@ -33,6 +33,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .brand svg{width:30px;height:30px}
 .auth{margin-inline-start:auto;background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;min-height:36px;font-size:14px;white-space:nowrap}
 .auth+.langs{margin-inline-start:0}
+.brand{white-space:nowrap}
+@media(max-width:430px){.top .wrap{gap:8px}.auth .nm{display:none}.langs button{padding:6px 10px}body:has(.auth:not([hidden])) .bt{display:none}}
 .langs{margin-inline-start:auto;display:flex;background:#ffffff1a;border-radius:999px;padding:3px}
 .langs button{border:0;background:none;color:#fff;padding:6px 14px;border-radius:999px;font-weight:600;min-height:36px}
 .langs button[aria-pressed=true]{background:#fff;color:var(--road)}
@@ -40,7 +42,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 <header class="top"><div class="wrap">
   <button class="brand" id="home-btn" aria-label="Elite Recruit">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e63946"/><path d="M8 21l8-6 8 6M8 15l8-6 8 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Elite Recruit
+    <span class="bt">Elite Recruit</span>
   </button>
   <button class="auth" id="auth" hidden></button>
   <div class="langs" role="group" aria-label="language">
@@ -89,6 +91,21 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .lk{background:none;border:0;color:#c9d6df;text-decoration:underline;padding:6px 0;min-height:40px;font-size:15px;justify-self:start}
 .lks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;max-width:380px}
 @media(max-width:700px){.login .wrap{grid-template-columns:1fr}.login .pic{display:none}.login{align-items:start}}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 22px}
+.act{background:var(--soft);border:0;border-radius:14px;padding:14px;text-align:start;min-height:84px}
+.act b{display:block;font-size:17px}.act small{color:var(--mute)}
+.act.a1{background:var(--red);color:#fff}.act.a1 small{color:#ffe1e4}
+.meters{display:grid;gap:10px;margin:12px 0 18px}
+.meter{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center}
+.meter>div{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;border-radius:99px}
+.meter b{text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.meter{grid-template-columns:minmax(0,1fr) 3.5em}.meter>div{grid-column:1/-1;grid-row:2}}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.plan.hot{border:2px solid var(--red)}.plan>b{font-size:19px}.price{font-size:34px;font-weight:800;line-height:1.1}
+.plan small{color:var(--mute)}.plan ul{margin:8px 0 14px;padding-inline-start:20px;flex:1}
+.plan .tag{align-self:flex-start;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--ok);color:#fff}
+.plan .ghost:disabled{opacity:.6;cursor:default}
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px}
 </style>
 <main id="app" aria-live="polite"></main>
@@ -212,7 +229,11 @@ c1:'שאלות חוזרות',c1p:'אותה שאלה יכולה להופיע כמ
 q5Go:'לתרגל הבנת שאלות',meaning:'מה השאלה הזאת באמת שואלת?',
 storyH:'כתבו סיפור לפי שלוש התמונות',storyP:'15 דקות. סיפור עם התחלה, אמצע וסוף, שמתאר את התמונות לפי הסדר.',startT:'להתחיל שעון',wordsN:n=>`${n} מילים`,linkW:'מילות קישור שכדאי להשתמש בהן',chkH:'בדיקה עצמית בסיום',
 k1:'יש פתיחה שמציגה את הדמויות ואת המקום',k2:'כל שלוש התמונות מופיעות בסיפור, לפי הסדר',k3:'השתמשתי לפחות בשלוש מילות קישור',k4:'כתבתי בזמן עבר באופן עקבי',k5:'יש סוף ברור',k6:'בדקתי פיסוק וכתיב',
-signIn:'התחברות',signOut:'יציאה',lgH:'ברוכים הבאים ל־Elite Recruit',lgP:'התחברו כדי להתחיל לתרגל. ההתקדמות שלכם נשמרת, ואפשר להמשיך מכל מכשיר.',lgBtn:'התחברות עם Google',lgNote:'אנחנו שומרים רק שם, אימייל ותוצאות תרגול. לא נאסף שום מידע אישי רגיש.',lgErr:'ההתחברות לא הצליחה. נסו שוב, או פתחו את האתר בדפדפן רגיל (Chrome / Safari).',loading:'טוען…',or:'או עם אימייל',email:'אימייל',pw:'סיסמה',name:'שם מלא',doIn:'כניסה',doUp:'הרשמה',toUp:'אין לך חשבון? להרשמה',toIn:'כבר יש לך חשבון? לכניסה',forgot:'שכחתי סיסמה',resetSent:'שלחנו קישור לאיפוס סיסמה לאימייל שלך.',needEmail:'כתבו קודם את האימייל שלכם.',
+part:'חלק',qs:'שאלות',diagH:'מבחן אבחון',diagS:'כ־9 דקות · מאיפה להתחיל',diagP:'מבחן קצר שבודק את הרמה שלך בארבעת השלבים הממוחשבים, וממליץ על מה להתמקד.',fullH:'סימולציה מלאה',fullS:'כמו ביום המבחן',fullP:'ארבעה חלקים ברצף, עם שעון לכל חלק ובלי עזרה — הכי קרוב ליום המבחן.',
+simTot:'זמן כולל',simNote:'אפשר לעצור בכל רגע עם "חזרה", אבל התוצאה לא תישמר.',simGo:'להתחיל',startPart:'להתחיל את החלק',simAvg:'ציון ממוצע',simW:'סימולציה',
+recH:'המלצה',recP:'החלק שהכי כדאי לחזק עכשיו:',recGo:'לתרגל את החלק הזה',
+meH:'האזור האישי',meS:'התקדמות והיסטוריה',meP:'כל התרגולים והסימולציות שלך במקום אחד. ההתקדמות נשמרת בחשבון שלך.',meCount:'תרגולים שהושלמו',meBest:'הציון הכי טוב בכל שלב',meRec:'שלבים שעוד לא תרגלת או שהציון בהם מתחת ל־70%:',meAllGood:'עברת 70% בכל השלבים. הזמן לסימולציה מלאה!',meHist:'תרגולים אחרונים',meEmpty:'עוד אין תרגולים. התחילו ממבחן האבחון.',
+plH:'חבילות',plS:'חינם, מלא ואישי',plP:'מתחילים בחינם. כשמוכנים לתרגול מלא — בוחרים חבילה.',plFree:'חינמי',plFreeD:'להכיר את המבחן',plF1:'מבחן אבחון',plF2:'מידע על שלבי המבחן',plF3:'50 שאלות תרגול',plFull:'מלא',plFullD:'גישה ל־60 יום',plU1:'כל השלבים והתרגולים',plU2:'סימולציות מלאות עם שעון',plU3:'דוח טעויות והמלצות',plPers:'אישי',plPersD:'המסלול המלא + ליווי',plP1:'כל מה שבחבילה המלאה',plP2:'תוכנית לימודים אישית',plP3:'ליווי אישי עד המבחן',plNow:'פתוח עכשיו',plNote:'בתקופת הפיילוט כל התכנים פתוחים לכל המשתמשים. התשלום יתווסף בהמשך.',signIn:'התחברות',signOut:'יציאה',lgH:'ברוכים הבאים ל־Elite Recruit',lgP:'התחברו כדי להתחיל לתרגל. ההתקדמות שלכם נשמרת, ואפשר להמשיך מכל מכשיר.',lgBtn:'התחברות עם Google',lgNote:'אנחנו שומרים רק שם, אימייל ותוצאות תרגול. לא נאסף שום מידע אישי רגיש.',lgErr:'ההתחברות לא הצליחה. נסו שוב, או פתחו את האתר בדפדפן רגיל (Chrome / Safari).',loading:'טוען…',or:'או עם אימייל',email:'אימייל',pw:'סיסמה',name:'שם מלא',doIn:'כניסה',doUp:'הרשמה',toUp:'אין לך חשבון? להרשמה',toIn:'כבר יש לך חשבון? לכניסה',forgot:'שכחתי סיסמה',resetSent:'שלחנו קישור לאיפוס סיסמה לאימייל שלך.',needEmail:'כתבו קודם את האימייל שלכם.',
 errs:{'auth/invalid-credential':'אימייל או סיסמה לא נכונים.','auth/wrong-password':'אימייל או סיסמה לא נכונים.','auth/user-not-found':'לא נמצא חשבון עם האימייל הזה.','auth/email-already-in-use':'כבר קיים חשבון עם האימייל הזה. נסו להיכנס.','auth/weak-password':'הסיסמה חייבת לכלול לפחות 6 תווים.','auth/invalid-email':'כתובת האימייל לא תקינה.','auth/too-many-requests':'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.','auth/operation-not-allowed':'שיטת ההתחברות הזו עוד לא הופעלה.','auth/unauthorized-domain':'הדומיין של האתר לא מורשה להתחברות.','auth/network-request-failed':'אין חיבור לאינטרנט.'},saved:'הטיוטה נשמרת בדפדפן הזה בלבד',aiSoon:'בהמשך: משוב AI על הסיפור',img:'תמונה',
 foot:'Elite Recruit הוא אתר הכנה עצמאי, שאינו קשור לשב״ס, למשטרת ישראל או לגופי הביטחון, ואינו מבטיח קבלה. מבנה השלבים מבוסס על ניסיון ולא על מפרט רשמי. אבטיפוס — כל השאלות נוצרות אוטומטית לתרגול ואינן שאלות מבחן אמיתיות.'},
 ar:{tag:'نستعد. ننجح. نتجنّد.',heroP:'تدريب وتحضير لامتحانات القبول في مصلحة السجون والشرطة والأجهزة الأمنية — بالعبرية والعربية، خطوة بخطوة.',start:'ابدأ مسار مصلحة السجون',tracksH:'اختر مسارًا',tracksP:'كل مسار مبني حسب مراحل الامتحان، مع تمارين ومحاكاة ومتابعة للتقدم.',soon:'قريبًا',open:'متاح للتدريب',
@@ -236,7 +257,11 @@ c1:'أسئلة متكررة',c1p:'قد يظهر نفس السؤال عدة مر�
 q5Go:'تدرّب على فهم الأسئلة',meaning:'ماذا يسأل هذا السؤال فعلًا؟',
 storyH:'اكتب قصة حسب الصور الثلاث',storyP:'15 دقيقة. قصة لها بداية ووسط ونهاية، وتصف الصور حسب الترتيب. يُكتب النص بالعبرية.',startT:'ابدأ الساعة',wordsN:n=>`${n} كلمة`,linkW:'كلمات ربط من المفيد استعمالها',chkH:'فحص ذاتي في النهاية',
 k1:'توجد بداية تعرّف بالشخصيات والمكان',k2:'الصور الثلاث موجودة في القصة حسب الترتيب',k3:'استعملت ثلاث كلمات ربط على الأقل',k4:'كتبت بالزمن الماضي بشكل ثابت',k5:'توجد نهاية واضحة',k6:'فحصت علامات الترقيم والإملاء',
-signIn:'تسجيل الدخول',signOut:'خروج',lgH:'أهلًا بك في Elite Recruit',lgP:'سجّل الدخول لتبدأ التدريب. يُحفظ تقدّمك ويمكنك المتابعة من أي جهاز.',lgBtn:'تسجيل الدخول عبر Google',lgNote:'نحفظ فقط الاسم والبريد الإلكتروني ونتائج التدريب. لا نجمع أي معلومات شخصية حساسة.',lgErr:'لم ينجح تسجيل الدخول. حاول مرة أخرى، أو افتح الموقع في متصفح عادي (Chrome / Safari).',loading:'جارٍ التحميل…',or:'أو بالبريد الإلكتروني',email:'البريد الإلكتروني',pw:'كلمة المرور',name:'الاسم الكامل',doIn:'دخول',doUp:'تسجيل',toUp:'ليس لديك حساب؟ سجّل الآن',toIn:'لديك حساب؟ ادخل',forgot:'نسيت كلمة المرور',resetSent:'أرسلنا رابطًا لإعادة تعيين كلمة المرور إلى بريدك.',needEmail:'اكتب بريدك الإلكتروني أولًا.',
+part:'جزء',qs:'أسئلة',diagH:'امتحان تشخيصي',diagS:'حوالي 9 دقائق · من أين تبدأ',diagP:'امتحان قصير يفحص مستواك في المراحل المحوسبة الأربع، ويوصي بما يجب التركيز عليه.',fullH:'محاكاة كاملة',fullS:'مثل يوم الامتحان',fullP:'أربعة أجزاء متتالية، مع ساعة لكل جزء وبدون مساعدة — الأقرب إلى يوم الامتحان.',
+simTot:'الوقت الكلي',simNote:'يمكنك التوقف في أي لحظة عبر "رجوع"، لكن النتيجة لن تُحفظ.',simGo:'ابدأ',startPart:'ابدأ هذا الجزء',simAvg:'العلامة المتوسطة',simW:'محاكاة',
+recH:'توصية',recP:'الجزء الأهم لتقويته الآن:',recGo:'تدرّب على هذا الجزء',
+meH:'المنطقة الشخصية',meS:'التقدّم والسجل',meP:'كل تمارينك ومحاكاتك في مكان واحد. يُحفظ تقدّمك في حسابك.',meCount:'تمارين مكتملة',meBest:'أفضل علامة في كل مرحلة',meRec:'مراحل لم تتدرب عليها بعد أو علامتك فيها أقل من 70%:',meAllGood:'تجاوزت 70% في كل المراحل. حان وقت المحاكاة الكاملة!',meHist:'آخر التمارين',meEmpty:'لا توجد تمارين بعد. ابدأ بالامتحان التشخيصي.',
+plH:'الباقات',plS:'مجانية، كاملة وشخصية',plP:'ابدأ مجانًا. عندما تكون جاهزًا للتدريب الكامل — اختر باقة.',plFree:'مجانية',plFreeD:'تعرّف على الامتحان',plF1:'امتحان تشخيصي',plF2:'معلومات عن مراحل الامتحان',plF3:'50 سؤال تدريب',plFull:'كاملة',plFullD:'وصول لمدة 60 يومًا',plU1:'كل المراحل والتمارين',plU2:'محاكاة كاملة مع ساعة',plU3:'تقرير أخطاء وتوصيات',plPers:'شخصية',plPersD:'المسار الكامل + مرافقة',plP1:'كل ما في الباقة الكاملة',plP2:'خطة تعلّم شخصية',plP3:'مرافقة شخصية حتى الامتحان',plNow:'متاح الآن',plNote:'خلال فترة التجربة كل المحتوى متاح لكل المستخدمين. سيُضاف الدفع لاحقًا.',signIn:'تسجيل الدخول',signOut:'خروج',lgH:'أهلًا بك في Elite Recruit',lgP:'سجّل الدخول لتبدأ التدريب. يُحفظ تقدّمك ويمكنك المتابعة من أي جهاز.',lgBtn:'تسجيل الدخول عبر Google',lgNote:'نحفظ فقط الاسم والبريد الإلكتروني ونتائج التدريب. لا نجمع أي معلومات شخصية حساسة.',lgErr:'لم ينجح تسجيل الدخول. حاول مرة أخرى، أو افتح الموقع في متصفح عادي (Chrome / Safari).',loading:'جارٍ التحميل…',or:'أو بالبريد الإلكتروني',email:'البريد الإلكتروني',pw:'كلمة المرور',name:'الاسم الكامل',doIn:'دخول',doUp:'تسجيل',toUp:'ليس لديك حساب؟ سجّل الآن',toIn:'لديك حساب؟ ادخل',forgot:'نسيت كلمة المرور',resetSent:'أرسلنا رابطًا لإعادة تعيين كلمة المرور إلى بريدك.',needEmail:'اكتب بريدك الإلكتروني أولًا.',
 errs:{'auth/invalid-credential':'البريد الإلكتروني أو كلمة المرور غير صحيحة.','auth/wrong-password':'البريد الإلكتروني أو كلمة المرور غير صحيحة.','auth/user-not-found':'لا يوجد حساب بهذا البريد.','auth/email-already-in-use':'يوجد حساب بهذا البريد. حاول الدخول.','auth/weak-password':'يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل.','auth/invalid-email':'عنوان البريد غير صالح.','auth/too-many-requests':'محاولات كثيرة. حاول بعد بضع دقائق.','auth/operation-not-allowed':'طريقة الدخول هذه لم تُفعّل بعد.','auth/unauthorized-domain':'نطاق الموقع غير مصرّح له بالدخول.','auth/network-request-failed':'لا يوجد اتصال بالإنترنت.'},saved:'المسودة تُحفظ في هذا المتصفح فقط',aiSoon:'لاحقًا: ملاحظات ذكاء اصطناعي على القصة',img:'صورة',
 foot:'Elite Recruit موقع تحضير مستقل، غير تابع لمصلحة السجون أو شرطة إسرائيل أو الأجهزة الأمنية، ولا يضمن القبول. مبنى المراحل يعتمد على التجربة وليس على مواصفات رسمية. نموذج أولي — كل الأسئلة تُنشأ تلقائيًا للتدريب وليست أسئلة امتحان حقيقية.'}
 };
@@ -251,8 +276,12 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lt=s=>`<span class="ltr">${s}</span>`;
-const store={get(){try{return JSON.parse(localStorage.getItem('er_best')||'{}')}catch(e){return{}}},set(k,v){try{const b=store.get();if(!(b[k]>=v)){b[k]=v;localStorage.setItem('er_best',JSON.stringify(b));window.erCloud?.save(b)}}catch(e){}},
-  merge(c){try{const b=store.get();for(const k in c)if(!(b[k]>=c[k]))b[k]=c[k];localStorage.setItem('er_best',JSON.stringify(b));return b}catch(e){return c}}};
+const store={get(){try{return JSON.parse(localStorage.getItem('er_best')||'{}')}catch(e){return{}}},set(k,v){try{const b=store.get();if(!(b[k]>=v)){b[k]=v;localStorage.setItem('er_best',JSON.stringify(b));window.erCloud?.save({best:b})}}catch(e){}},
+  hist(){try{return JSON.parse(localStorage.getItem('er_hist')||'[]')}catch(e){return[]}},
+  log(k,pct,mode){const h=store.hist();h.push({k,pct,mode,ts:Date.now()});const out=h.slice(-60);try{localStorage.setItem('er_hist',JSON.stringify(out))}catch(e){}window.erCloud?.save({hist:out})},
+  merge(c){const b=store.get();for(const k in c.best||{})if(!(b[k]>=c.best[k]))b[k]=c.best[k];
+    const m=new Map();for(const x of [...store.hist(),...(c.hist||[])])m.set(x.ts+x.k,x);const h=[...m.values()].sort((a,z)=>a.ts-z.ts).slice(-60);
+    try{localStorage.setItem('er_best',JSON.stringify(b));localStorage.setItem('er_hist',JSON.stringify(h))}catch(e){}return{best:b,hist:h}}};
 
 /* ---------- Stage 1: instructions + math ---------- */
 const WORDS=['משטרה','ביטחון','סוהר','תמרור','מבחן','הצלחה','שמירה','מדינה','מחסום','קצין','סיור','משמרת','התגייסות','שוטר','אבטחה','מתנדב','כבאי','תחנה','בטיחות','אחריות','מקצועיות','חוק','דרך','צוות','התנדבות','סמכויות','מתגייס'];
@@ -322,9 +351,9 @@ function genShape(){
 const gen2=n=>Array.from({length:n},genShape);
 
 /* ---------- Stage 3: letter comparison ---------- */
-const LET=[...'אבגדהוזחטיכלמנסעפצקרשת'],SIM={'ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'ח','ח':'ה','ו':'ז','ז':'ו','ג':'נ','נ':'ג','ע':'צ','צ':'ע','ת':'ח','מ':'ט','ט':'מ','ש':'ע','ס':'ם'};
+const LET=[...'אבגדהוזחטיכלמנסעפצקרשת'],LSIM={'ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'ח','ח':'ה','ו':'ז','ז':'ו','ג':'נ','נ':'ג','ע':'צ','צ':'ע','ת':'ח','מ':'ט','ט':'מ','ש':'ע','ס':'ם'};
 function genLetters(){const len=7,a=Array.from({length:len},()=>pick(LET)),b=a.slice();let pos=-1;
-  if(Math.random()<.6){pos=rnd(0,len-1);b[pos]=SIM[a[pos]]&&Math.random()<.8?SIM[a[pos]]:pick(LET.filter(x=>x!==a[pos]))}
+  if(Math.random()<.6){pos=rnd(0,len-1);b[pos]=LSIM[a[pos]]&&Math.random()<.8?LSIM[a[pos]]:pick(LET.filter(x=>x!==a[pos]))}
   const opts=[{label:{he:T.he.same,ar:T.ar.same},ok:pos<0}].concat(a.map((_,i)=>({label:String(i+1),ok:i===pos})));
   return{kind:'letters',a,b,prompt:{he:T.he.lc,ar:T.ar.lc},opts,
     explain:pos<0?{he:'שתי השורות זהות לגמרי. עוברים אות אחרי אות, מימין לשמאל.',ar:'السطران متطابقان تمامًا. نمرّ حرفًا بعد حرف من اليمين إلى اليسار.'}:{he:`השינוי במקום ${pos+1}: ${a[pos]} ← ${b[pos]}. אותיות דומות (כמו ד/ר, ה/ח, ב/כ) הן המלכודת הנפוצה.`,ar:`التغيير في الموقع ${pos+1}: ${a[pos]} ← ${b[pos]}. الحروف المتشابهة (مثل ד/ר، ה/ח، ב/כ) هي الفخ الأكثر شيوعًا.`}}}
@@ -343,7 +372,7 @@ const gen5=()=>Q5.map(x=>({prompt:x.q,help:{he:'',ar:T.ar.meaning},sub:{he:T.he.
 const CFG={1:{gen:gen1,n:10,lim:360},2:{gen:gen2,n:8,lim:300},3:{gen:gen3,n:20,lim:120},5:{gen:gen5,n:5,lim:0}};
 let Q=null,tick=null;
 function stopAll(){clearInterval(tick);tick=null;if(G)G.stop()}
-function startQuiz(s,mode){stopAll();const c=CFG[s];Q={s,mode,qs:c.gen(c.n),i:0,ans:[],t0:Date.now(),lim:mode==='test'?c.lim:0,shown:false,qt:Date.now()};
+function startQuiz(s,mode,over){stopAll();const c={...CFG[s],...(over||{})};Q={s,mode,qs:CFG[s].gen(c.n),i:0,ans:[],t0:Date.now(),lim:mode==='test'?c.lim:0,shown:false,qt:Date.now()};
   if(Q.lim)tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=Q.lim-Math.floor((Date.now()-Q.t0)/1000);if(left<=0){endQuiz(true);return}el.textContent=fmt(left);el.classList.toggle('low',left<=30)},250);
   drawQ()}
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
@@ -354,7 +383,7 @@ function drawQ(){const q=Q.qs[Q.i],n=Q.qs.length;let body='';
   const help=L(q.help),sub=L(q.sub);
   app.innerHTML=`<section class="sec"><div class="wrap">
   <button class="back" data-go="ips">→ ${t('back')}</button>
-  <div class="box"><div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>${Q.lim?`<span class="tm" id="tm">${fmt(Q.lim)}</span>`:''}</div>
+  <div class="box">${SIM?`<p class="pill">${t(SIM.kind==='diag'?'diagH':'fullH')} · ${t('part')} ${SIM.idx+1}/${SIM.secs.length}</p>`:''}<div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>${Q.lim?`<span class="tm" id="tm">${fmt(Q.lim)}</span>`:''}</div>
   ${sub?`<p class="pill">${sub}</p>`:''}<p class="q">${L(q.prompt)}</p>${help?`<p class="help">${help}</p>`:''}${body}
   <div class="opts ${cls}">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.raw?o.label+`<span>${k+1}</span>`:L(o.label)}</button>`).join('')}</div>
   <div id="fb"></div></div></div></section>`;
@@ -368,7 +397,7 @@ function choose(k){if(Q.shown)return;const q=Q.qs[Q.i],o=q.opts[k];Q.ans[Q.i]=k;
 function advance(){if(Q.i<Q.qs.length-1){Q.i++;drawQ()}else endQuiz(false)}
 function endQuiz(timeUp){clearInterval(tick);tick=null;const qs=Q.qs,n=qs.length;let ok=0;const mist=[];
   qs.forEach((q,i)=>{const k=Q.ans[i],good=k!==undefined&&q.opts[k].ok;if(good)ok++;else mist.push({q,k})});
-  const pct=Math.round(ok/n*100),secs=Math.round((Date.now()-Q.t0)/1000);store.set('s'+Q.s,pct);
+  const pct=Math.round(ok/n*100),secs=Math.round((Date.now()-Q.t0)/1000);if(SIM){const s0=Q.s;Q=null;simNext({s:s0,pct,ok,n});return}store.set('s'+Q.s,pct);store.log('s'+Q.s,pct,Q.mode);
   const optTxt=(q,k)=>k===undefined?'—':q.opts[k].raw?`#${k+1}`:L(q.opts[k].label);
   const okTxt=q=>{const j=q.opts.findIndex(o=>o.ok);return q.opts[j].raw?`#${j+1}`:L(q.opts[j].label)};
   app.innerHTML=`<section class="sec"><div class="wrap"><div class="box">
@@ -393,11 +422,11 @@ function drawGameIntro(){stopAll();app.innerHTML=`<section class="sec"><div clas
   <div class="rule">${SIG.stop}<span>${t('gR1')}</span></div><div class="rule">${SIG.noentry}<span>${t('gR2')}</span></div>
   <div class="rule"><span style="display:flex;gap:4px">${SIG.yield.replace('<svg','<svg style="width:34px;height:34px"')}${SIG.speed.replace('<svg','<svg style="width:34px;height:34px"')}${SIG.right.replace('<svg','<svg style="width:34px;height:34px"')}</span><span>${t('gR3')}</span></div></div>
   <p class="lead">${t('gKeys')}</p><button class="cta" id="gstart">${t('gStart')}</button></div></div></section>`}
-function startGame(){stopAll();
-  app.innerHTML=`<section class="sec"><div class="wrap"><div class="bar"><b>${t('s4')}</b><div class="prog"><i id="gp" style="width:0%"></i></div><span class="tm" id="gtm">1:00</span></div>
+function startGame(dur=60000){stopAll();
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="bar"><b>${SIM?`${t('part')} ${SIM.idx+1}/${SIM.secs.length} · `:''}${t('s4')}</b><div class="prog"><i id="gp" style="width:0%"></i></div><span class="tm" id="gtm">${fmt(dur/1000)}</span></div>
   <div class="arena" id="arena"><div class="lane" id="laneL"><span class="lbl">${t('sL')}</span></div><div class="lane" id="laneR"><span class="lbl">${t('sR')}</span></div></div>
   <div class="pads"><button class="pad" data-pad="L">◀ ${t('sL')}</button><button class="pad" data-pad="R">${t('sR')} ▶</button></div></div></section>`;
-  const dur=60000,t0=performance.now(),H=$('#arena').clientHeight;let next=t0+700,raf=0,alive=true;
+  const t0=performance.now(),H=$('#arena').clientHeight;let next=t0+700,raf=0,alive=true;
   const st={hits:0,miss:0,fa:0,targets:0,rts:[]},signs=[];
   function spawn(now){const lane=Math.random()<.5?'L':'R',isT=Math.random()<.38;
     const types=Object.keys(SIG).filter(k=>k!==TARGET[lane]);const type=isT?TARGET[lane]:pick(types);
@@ -414,7 +443,7 @@ function startGame(){stopAll();
     else{st.fa++;if(act[0]){act[0].done=true;act[0].el.classList.add('fa')}}}
   function finish(){alive=false;cancelAnimationFrame(raf);G=null;
     const rt=st.rts.length?Math.round(st.rts.reduce((a,b)=>a+b,0)/st.rts.length):0;
-    const acc=st.targets?Math.max(0,Math.round((st.hits-st.fa*.5)/st.targets*100)):0;store.set('s4',acc);
+    const acc=st.targets?Math.max(0,Math.round((st.hits-st.fa*.5)/st.targets*100)):0;if(SIM){simNext({s:4,pct:acc,ok:st.hits,n:st.targets});return}store.set('s4',acc);store.log('s4',acc,'test');
     app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><h2>${t('resH')}</h2>
     <div class="stats"><div class="stat"><b>${acc}%</b><span>${t('acc')}</span></div><div class="stat"><b>${st.hits}/${st.targets}</b><span>${t('hits')}</span></div><div class="stat"><b>${st.miss}</b><span>${t('miss')}</span></div><div class="stat"><b>${st.fa}</b><span>${t('fa')}</span></div><div class="stat"><b>${rt} <small>${t('ms')}</small></b><span>${t('rt')}</span></div></div>
     <p class="lead">${lang==='he'?'הדיוק מחושב כפגיעות פחות חצי נקודה על כל לחיצה מיותרת. פספוסים ולחיצות מיותרות חשובים יותר ממהירות.':'تُحسب الدقة كالإصابات ناقص نصف نقطة عن كل ضغطة زائدة. التفويتات والضغطات الزائدة أهم من السرعة.'}</p>
@@ -462,14 +491,55 @@ function drawHome(){stopAll();app.innerHTML=`
   ${['pol','mgb','fire'].map(k=>`<button class="track" disabled><b>${t(k)}</b><small>${t(k+'S')}</small><span class="tag">${t('soon')}</span></button>`).join('')}</div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><h2>${t('whyH')}</h2><div class="feat">${['f1','f2','f3'].map(f=>`<div><b>${t(f)}</b><p>${t(f+'p')}</p></div>`).join('')}</div></div></section>`}
 function drawTrack(){stopAll();const b=store.get();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="">→ ${t('back')}</button><h2>${t('trackH')}</h2><p class="lead">${t('trackP')}</p>
+  <div class="acts"><button class="act a1" data-go="diag"><b>${t('diagH')}</b><small>${t('diagS')}</small></button><button class="act" data-go="full"><b>${t('fullH')}</b><small>${t('fullS')}</small></button><button class="act" data-go="me"><b>${t('meH')}</b><small>${t('meS')}</small></button><button class="act" data-go="plans"><b>${t('plH')}</b><small>${t('plS')}</small></button></div>
   <div class="stages">${[1,2,3,4,5,6].map(i=>{const v=b['s'+i];return`<button class="stage" data-go="s${i}"><span class="n">${i}</span><span><b>${t('s'+i)}</b><small>${t('s'+i+'d')}</small></span>${i===6?'':`<span class="best ${v>=80?'g':''}">${v!==undefined?`${t('best')}: ${v}%`:t('notYet')}</span>`}</button>`}).join('')}</div></div></section>`}
 function drawStage(s){stopAll();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="ips">→ ${t('back')}</button><span class="pill">${s}</span><h2>${t('s'+s)}</h2><p class="lead">${t('s'+s+'d')}</p>
   <div class="modes"><button class="mode" data-again="${s}" data-mode="learn"><b>${t('learn')}</b><span>${t('learnD')}</span></button><button class="mode t" data-again="${s}" data-mode="test"><b>${t('test')}</b><span>${t('testD')} (${CFG[s].n} · ${fmt(CFG[s].lim)})</span></button></div></div></section>`}
+
+/* ---------- simulations ---------- */
+const SIMS={diag:[{s:1,n:6,lim:240},{s:2,n:4,lim:180},{s:3,n:10,lim:75},{s:4,dur:30000}],full:[{s:1,n:20,lim:720},{s:2,n:10,lim:420},{s:3,n:30,lim:150},{s:4,dur:60000}]};
+let SIM=null;
+function drawSimIntro(kind){stopAll();SIM=null;const secs=SIMS[kind],tot=secs.reduce((a,x)=>a+(x.lim||x.dur/1000),0);
+  app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="ips">→ ${t('back')}</button><h2>${t(kind==='diag'?'diagH':'fullH')}</h2><p class="lead">${t(kind==='diag'?'diagP':'fullP')}</p>
+  <div class="box"><div class="mist">${secs.map((x,i)=>`<div><b>${t('part')} ${i+1}: ${t('s'+x.s)}</b><small>${x.n?`${x.n} ${t('qs')} · `:''}${fmt(x.lim||x.dur/1000)}</small></div>`).join('')}</div>
+  <p class="lead" style="margin-top:14px">${t('simTot')}: ${fmt(tot)} · ${t('simNote')}</p><button class="cta" data-sim="${kind}">${t('simGo')} ←</button></div></div></section>`}
+function simStart(kind){SIM={kind,secs:SIMS[kind],idx:0,res:[]};simSection()}
+function simSection(){const x=SIM.secs[SIM.idx];stopAll();
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><p class="pill">${t(SIM.kind==='diag'?'diagH':'fullH')} · ${t('part')} ${SIM.idx+1}/${SIM.secs.length}</p><h2>${t('s'+x.s)}</h2>
+  <p class="lead">${t('s'+x.s+'d')}</p>${x.s===4?`<div class="rules"><div class="rule">${SIG.stop}<span>${t('gR1')}</span></div><div class="rule">${SIG.noentry}<span>${t('gR2')}</span></div></div><p class="lead">${t('gR3')}</p>`:''}
+  <p><b>${x.n?`${x.n} ${t('qs')} · `:''}${fmt(x.lim||x.dur/1000)}</b></p><button class="cta" id="simgo">${t('startPart')} ←</button></div></div></section>`}
+function simRun(){const x=SIM.secs[SIM.idx];if(x.s===4)startGame(x.dur);else startQuiz(x.s,'test',{n:x.n,lim:x.lim});window.scrollTo(0,0)}
+function simNext(r){SIM.res.push(r);SIM.idx++;if(SIM.idx<SIM.secs.length){simSection();return}
+  const res=SIM.res,kind=SIM.kind,tot=Math.round(res.reduce((a,x)=>a+x.pct,0)/res.length);SIM=null;store.set(kind,tot);store.log(kind,tot,'sim');
+  const weak=res.slice().sort((a,z)=>a.pct-z.pct)[0];
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><h2>${t('resH')} · ${t(kind==='diag'?'diagH':'fullH')}</h2>
+  <div class="stats"><div class="stat"><b>${tot}%</b><span>${t('simAvg')}</span></div></div>
+  <div class="meters">${res.map(x=>`<div class="meter"><span>${t('s'+x.s)}</span><div><i style="width:${x.pct}%;background:${x.pct>=80?'var(--ok)':x.pct>=60?'var(--blue)':'var(--red)'}"></i></div><b>${x.pct}%</b></div>`).join('')}</div>
+  <div class="fb"><b>${t('recH')}</b>${t('recP')} <b style="display:inline">${t('s'+weak.s)}</b> (${weak.pct}%).</div>
+  <div class="row" style="margin-top:18px"><button class="cta" data-go="s${weak.s}">${t('recGo')} ←</button><button class="ghost" data-go="me">${t('meH')}</button></div></div></div></section>`;window.scrollTo(0,0)}
+
+/* ---------- personal area ---------- */
+const KNAME=k=>k==='diag'?t('diagH'):k==='full'?t('fullH'):t(k);
+function drawMe(){stopAll();const b=store.get(),h=store.hist().slice().reverse(),stg=[1,2,3,4,5];
+  const todo=stg.filter(i=>b['s'+i]===undefined||b['s'+i]<70);
+  const dt=ts=>new Date(ts).toLocaleDateString(lang==='ar'?'ar':'he-IL',{day:'numeric',month:'numeric'})+' '+new Date(ts).toLocaleTimeString(lang==='ar'?'ar':'he-IL',{hour:'2-digit',minute:'2-digit'});
+  app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="ips">→ ${t('back')}</button><h2>${t('meH')}${user&&user.name?` · ${esc(user.name)}`:''}</h2><p class="lead">${t('meP')}</p>
+  <div class="stats"><div class="stat"><b>${h.length}</b><span>${t('meCount')}</span></div><div class="stat"><b>${b.diag!==undefined?b.diag+'%':'—'}</b><span>${t('diagH')}</span></div><div class="stat"><b>${b.full!==undefined?b.full+'%':'—'}</b><span>${t('fullH')}</span></div></div>
+  <h3>${t('meBest')}</h3><div class="meters">${stg.map(i=>{const v=b['s'+i];return`<div class="meter"><span>${t('s'+i)}</span><div><i style="width:${v||0}%;background:${v>=80?'var(--ok)':v>=60?'var(--blue)':'var(--red)'}"></i></div><b>${v!==undefined?v+'%':'—'}</b></div>`}).join('')}</div>
+  <div class="fb" style="margin-bottom:22px"><b>${t('recH')}</b>${todo.length?`${t('meRec')}<div class="row" style="margin-top:10px">${todo.map(i=>`<button class="ghost" data-go="s${i}">${t('s'+i)}</button>`).join('')}</div>`:t('meAllGood')}</div>
+  <h3>${t('meHist')}</h3><div class="mist">${h.length?h.slice(0,20).map(x=>`<div><b>${KNAME(x.k)} · ${x.pct}%</b><small>${dt(x.ts)} · ${x.mode==='sim'?t('simW'):x.mode==='learn'?t('learn'):t('test')}</small></div>`).join(''):`<div>${t('meEmpty')}</div>`}</div></div></section>`}
+
+/* ---------- plans ---------- */
+function drawPlans(){stopAll();const P=[['plFree','0 ₪','plFreeD',['plF1','plF2','plF3']],['plFull','149 ₪','plFullD',['plU1','plU2','plU3']],['plPers','349 ₪','plPersD',['plP1','plP2','plP3']]];
+  app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="ips">→ ${t('back')}</button><h2>${t('plH')}</h2><p class="lead">${t('plP')}</p>
+  <div class="plans">${P.map((p,i)=>`<div class="plan ${i===1?'hot':''}"><b>${t(p[0])}</b><div class="price">${p[1]}</div><small>${t(p[2])}</small><ul>${p[3].map(k=>`<li>${t(k)}</li>`).join('')}</ul>
+  ${i===0?`<span class="tag on">${t('plNow')}</span>`:`<button class="ghost" disabled>${t('soon')}</button>`}</div>`).join('')}</div>
+  <p class="note" style="border:0">${t('plNote')}</p></div></section>`}
 let authState='pending';
-function route(){const h=location.hash.slice(1);Q=null;
+function route(){const h=location.hash.slice(1);Q=null;SIM=null;
   if(authState==='pending'){app.innerHTML=`<section class="login"><div class="wrap"><p>${t('loading')}</p></div></section>`;return}
   if(authState==='out'){drawLogin();return}
-  if(h==='ips')drawTrack();else if(h==='s4')drawGameIntro();else if(h==='s5')drawQ5Intro();else if(h==='s6')drawStory();else if(/^s[123]$/.test(h))drawStage(+h[1]);else drawHome();
+  if(h==='ips')drawTrack();else if(h==='me')drawMe();else if(h==='plans')drawPlans();else if(h==='diag'||h==='full')drawSimIntro(h);else if(h==='s4')drawGameIntro();else if(h==='s5')drawQ5Intro();else if(h==='s6')drawStory();else if(/^s[123]$/.test(h))drawStage(+h[1]);else drawHome();
   window.scrollTo(0,0)}
 function setLang(l){lang=l;try{localStorage.setItem('er_lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));drawAuth();$('#foot').textContent=t('foot');
   if(Q)drawQ();else if(!G)route()}
@@ -486,13 +556,15 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
   if(el.dataset.k!==undefined&&Q){choose(+el.dataset.k);return}
   if(el.id==='nx'){advance();return}
   if(el.id==='gstart'){startGame();return}
+  if(el.dataset.sim){simStart(el.dataset.sim);return}
+  if(el.id==='simgo'){simRun();return}
   if(el.dataset.pad&&G){G.press(el.dataset.pad)}});
 document.addEventListener('keydown',e=>{if(G&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();G.press(e.key==='ArrowLeft'?'L':'R')}});
-function go(h){stopAll();Q=null;if(location.hash.slice(1)===h)route();else location.hash=h}
+function go(h){stopAll();Q=null;SIM=null;if(location.hash.slice(1)===h)route();else location.hash=h}
 window.addEventListener('hashchange',route);
 /* ---------- cloud bridge (firebase.js) ---------- */
 let user=null;
-function drawAuth(){const b=$('#auth');if(!b)return;b.hidden=!user;if(user)b.textContent=`${t('signOut')} · ${user.name||''}`.trim()}
+function drawAuth(){const b=$('#auth');if(!b)return;b.hidden=!user;if(user)b.innerHTML=`${t('signOut')}${user.name?`<span class="nm"> · ${esc(user.name)}</span>`:''}`}
 const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 let lmode='in';
 const errMsg=c=>c?`${(t('errs')[c])||t('lgErr')}<code>${esc(c)}</code>`:'';
