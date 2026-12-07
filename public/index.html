@@ -106,6 +106,46 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .plan small{color:var(--mute)}.plan ul{margin:8px 0 14px;padding-inline-start:20px;flex:1}
 .plan .tag{align-self:flex-start;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--ok);color:#fff}
 .plan .ghost:disabled{opacity:.6;cursor:default}
+.gbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px}.gbar>b{grid-column:1/-1}
+.back{display:flex;align-items:center}
+.chh{font-size:15px;color:var(--mute);margin:22px 0 10px;font-weight:700}
+.chh:first-of-type{margin-top:4px}
+.accw{display:grid;gap:12px;margin:10px 0}
+.accw small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.accs{display:flex;gap:3px;flex-wrap:nowrap;justify-content:flex-start}
+.accs span{flex:1 1 0;max-width:34px;min-width:0;aspect-ratio:.8;display:grid;place-items:center;font-size:clamp(16px,4.6vw,24px);font-weight:700;background:var(--soft);border-radius:6px}
+.opts.acco{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mono{font-family:Heebo,"Noto Sans Arabic",sans-serif;letter-spacing:.18em;font-weight:800}
+.memseq{font-size:clamp(34px,9vw,52px);text-align:center;padding:26px 0;color:var(--ink)}
+.memt i{animation:memt 3s linear forwards;width:100%}
+@keyframes memt{from{width:100%}to{width:0}}
+.qfig{margin:10px 0;display:flex;justify-content:center}
+.passage{background:var(--soft);border-radius:12px;padding:14px 16px;line-height:1.7;margin:6px 0 12px;font-size:16px}
+.kt{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:15px}
+.kt th,.kt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}
+.kt td:not(:first-child),.kt th:not(:first-child){text-align:center;font-weight:800;font-variant-numeric:tabular-nums;width:22%}
+.kti{display:inline-block;width:30px;height:30px;vertical-align:middle;margin-inline-end:8px}.kti svg{width:100%;height:100%}
+.tg{display:flex;gap:8px;align-items:center}.tg input{width:20px;height:20px}
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;direction:ltr}
+.leg{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:6px}
+.lg{display:flex;flex-direction:column;align-items:center;font-size:13px}.lg svg{width:26px;height:26px}
+.pads2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;direction:ltr}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kp .pad{min-height:56px;font-size:22px}
+.sign.shake{animation:shk .2s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px}
+.tab[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.simg{margin:0 0 14px}.simg img{width:100%;max-width:760px;display:block;border-radius:14px;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.plist{display:grid;gap:12px}
+.pq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pq>b{display:block;font-size:17px}.pq>small{display:block;color:var(--mute);margin-top:2px}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.sopt{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;min-height:48px;font-size:14px;font-weight:600;line-height:1.25}
+.sopt small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.sopt[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent)}
+@media(max-width:520px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sup{margin:10px 0 0;font-size:14px;background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:10px;padding:8px 10px}
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px}
 </style>
 <main id="app" aria-live="polite"></main>
@@ -245,6 +285,34 @@ recH:'המלצה',recP:'החלק שהכי כדאי לחזק עכשיו:',recGo:'
 meH:'האזור האישי',meS:'התקדמות והיסטוריה',meP:'כל התרגולים והסימולציות שלך במקום אחד. ההתקדמות נשמרת בחשבון שלך.',meCount:'תרגולים שהושלמו',meBest:'הציון הכי טוב בכל שלב',meRec:'שלבים שעוד לא תרגלת או שהציון בהם מתחת ל־70%:',meAllGood:'עברת 70% בכל השלבים. הזמן לסימולציה מלאה!',meHist:'תרגולים אחרונים',meEmpty:'עוד אין תרגולים. התחילו ממבחן האבחון.',
 plH:'חבילות',plS:'חינם, מלא ואישי',plP:'מתחילים בחינם. כשמוכנים לתרגול מלא — בוחרים חבילה.',plFree:'חינמי',plFreeD:'להכיר את המבחן',plF1:'מבחן אבחון',plF2:'מידע על שלבי המבחן',plF3:'50 שאלות תרגול',plFull:'מלא',plFullD:'גישה ל־60 יום',plU1:'כל השלבים והתרגולים',plU2:'סימולציות מלאות עם שעון',plU3:'דוח טעויות והמלצות',plPers:'אישי',plPersD:'המסלול המלא + ליווי',plP1:'כל מה שבחבילה המלאה',plP2:'תוכנית לימודים אישית',plP3:'ליווי אישי עד המבחן',plNow:'פתוח עכשיו',plNote:'בתקופת הפיילוט כל התכנים פתוחים לכל המשתמשים. התשלום יתווסף בהמשך.',signIn:'התחברות',signOut:'יציאה',lgH:'ברוכים הבאים ל־Elite Recruit',lgP:'התחברו כדי להתחיל לתרגל. ההתקדמות שלכם נשמרת, ואפשר להמשיך מכל מכשיר.',lgBtn:'התחברות עם Google',lgNote:'אנחנו שומרים רק שם, אימייל ותוצאות תרגול. לא נאסף שום מידע אישי רגיש.',lgErr:'ההתחברות לא הצליחה. נסו שוב, או פתחו את האתר בדפדפן רגיל (Chrome / Safari).',loading:'טוען…',or:'או עם אימייל',email:'אימייל',pw:'סיסמה',name:'שם מלא',doIn:'כניסה',doUp:'הרשמה',toUp:'אין לך חשבון? להרשמה',toIn:'כבר יש לך חשבון? לכניסה',forgot:'שכחתי סיסמה',resetSent:'שלחנו קישור לאיפוס סיסמה לאימייל שלך.',needEmail:'כתבו קודם את האימייל שלכם.',
 errs:{'auth/invalid-credential':'אימייל או סיסמה לא נכונים.','auth/wrong-password':'אימייל או סיסמה לא נכונים.','auth/user-not-found':'לא נמצא חשבון עם האימייל הזה.','auth/email-already-in-use':'כבר קיים חשבון עם האימייל הזה. נסו להיכנס.','auth/weak-password':'הסיסמה חייבת לכלול לפחות 6 תווים.','auth/invalid-email':'כתובת האימייל לא תקינה.','auth/too-many-requests':'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.','auth/operation-not-allowed':'שיטת ההתחברות הזו עוד לא הופעלה.','auth/unauthorized-domain':'הדומיין של האתר לא מורשה להתחברות.','auth/network-request-failed':'אין חיבור לאינטרנט.'},saved:'הטיוטה נשמרת בדפדפן הזה בלבד',aiSoon:'בהמשך: משוב AI על הסיפור',img:'תמונה',
+ma:'מתמטיקה',mad:'ארבע פעולות, שברים, אחוזים, משוואות ובעיות מילוליות.',hb:'עברית',hbd:'השלמת משפטים, חיבור משפטים, הבנת הנקרא והוראות, חילוץ אותיות ממילים.',
+mem:'זיכרון חזותי',memd:'רצף אותיות מופיע לשלוש שניות ונעלם — בוחרים את הרצף שראיתם.',memLook:'הסתכלו היטב על הרצף…',
+pers:'שאלון אישיות ואמינות',persd:'90 שאלות תרגול ב־9 נושאים. התשובות לא נשמרות ולא נשלחות.',
+s3:'השוואת אותיות — מבחן דיוק',s3d:'צד ימין הוא המקור, ובצד שמאל הוחלפה אות אחת. בוחרים את האות המקורית. במצב מבחן: 30 השאלות של מבחן הדיוק.',accR:'ימין — מקור',accL:'שמאל — השוואה',
+s4d:'שני צדדים, בכל צד תמרור נופל אחד. לוחצים על המקש הנכון לפני שהתמרור מגיע לתחתית. 120 שניות, 8 רמות מהירות.',
+s5:'הבנת שאלונים',s5d:'מבינים מה כל שאלה שואלת באמת: שלילה כפולה, תקופות זמן ושאלות אימות.',
+s6d:'שלוש תמונות. לכל תמונה כותבים סיפור מקורי: מה קרה לפני, מה קורה עכשיו ומה יקרה בהמשך.',
+fm:'מתמטיקה',fmd:'מספרים במילים ולהפך (למשל 15,000 ₪), חשבון, משוואות, שברים, אחוזים ובעיות מילוליות.',fh:'עברית',fhd:'מילים קשות (כמו בדיעבד), אנלוגיות (כמו דייג : סירה), השלמת משפטים והבנת הנקרא.',
+en:'אנגלית',end:'סיפור קצר עם שאלות הבנה, והשלמת משפטים מתוך ארבע אפשרויות.',s2h:'צורות',s2hd:'סדרות ודפוסים מורכבים: שלושה כללים משתנים בכל שאלה — סיבוב, מיקום, צבע ומספר.',
+sp:'זריזות ודיוק',spd:'ספירת ספרות (כמה אפסים ב־9500), ספירת פריטים לפי צבע וצורה — מהר ובדיוק.',mc:'חשיבה מכנית',mcd:'גלגלי שיניים, גלגלות, מנופים ורצועות.',
+chMath:'פסיכוטכני — מתמטיקה',chHeb:'פסיכוטכני — עברית',chShape:'חשיבה צורנית',chDiag:'מבחן אבחנה',chPers:'אישיות ואימות נתונים',chStory:'כתיבת סיפור',
+chFm:'מתמטיקה · רמה בינונית',chFh:'עברית · רמה גבוהה',chEn:'אנגלית',chFs:'צורות · רמה גבוהה',chSp:'זריזות ודיוק',chMc:'חשיבה מכנית',
+srcA:'המיפוי מבוסס על ניסיון המייסד ועדויות מועמדים, בעיקר על שב״ס, ואינו מפרט רשמי. לפי העדויות: כ־30 שאלות בכל פרק, וסדר המבחנים: פסיכוטכני, פסיכולוגי, אבחנה ואישיות.',
+srcFire:'לפי עדויות מועמדים בלבד. יש לאמת את תכולת המבחנים, הזמנים וסדר הפרקים.',
+gR1:'בכל צד נופל תמרור. לוחצים על המקש של התמרור לפי הצד שבו הוא נמצא:',gSign:'תמרור',gRk:'צד ימין',gLk:'צד שמאל',gR2:'מקש נכון מעלים את התמרור ומופיע תמרור חדש. מקש שגוי נספר כטעות. תמרור שמגיע לתחתית בלי מענה נספר כפספוס. המהירות עולה כל 15 שניות.',
+gLeg:'להציג מקרא מקשים במהלך המשחק',gStart:'להתחיל (120 שניות)',gOk:'נכונות',gErr:'טעויות',gExplain:'הדיוק = תשובות נכונות מתוך כל התמרורים (נכונות + טעויות + פספוסים). נסו לשפר קודם את הפספוסים בצד החלש.',
+persP:'לפי עדויות, השאלון כולל כ־90 שאלות עם הסולם: מסכים, מסכים חלקית, לא מסכים, לא מסכים בכלל. כאן מתרגלים 90 שאלות מקוריות כדי להכיר את הסגנון.',
+pc1:'אין תשובות נכונות',pc1p:'עונים בכנות. המטרה כאן היא להכיר את סוגי השאלות, לא "לעבור" אותן.',pc2:'שאלות דומות חוזרות',pc2p:'אותו נושא נשאל כמה פעמים בניסוחים שונים. תשובות כנות יהיו עקביות מעצמן.',pc3:'שום דבר לא נשמר',pc3p:'התשובות שלך לא נשמרות ולא נשלחות לשום מקום, וגם לא מוצג עליהן ציון.',pc4:'קראו לאט',pc4p:'שימו לב לשלילה, לתקופת הזמן ולמילים כמו "אי פעם".',
+persGo:'להתחיל את השאלון',persNote:'שאלות תרגול מקוריות בלבד, אינן מבחן רשמי או כלי אבחון. התשובות אינן נשמרות.',nextP:'לחלק הבא',prevP:'לחלק הקודם',
+supNote:'השאלה כאן רק לתרגול. אם מחשבות כאלה מעסיקות אותך עכשיו — כדאי לדבר עם מישהו: ער״ן, קו לעזרה נפשית, בטלפון 1201, או איש מקצוע.',
+persDoneH:'סיימת את 90 השאלות',persDoneP:'התשובות שלך לא נשמרו. ביום המבחן: לקרוא כל שאלה עד הסוף, לענות בכנות, ולא לנסות לנחש מה "רוצים לשמוע".',
+pairsH:'דוגמאות לשאלות שבודקות אותו נושא',pairsP:'זוגות כמו אלה מופיעים בשאלונים כדי לבדוק עקביות. הם מוצגים כאן להכרה בלבד.',
+stB:'לפני',stBp:'מה קרה לפני הרגע שבתמונה?',stN:'עכשיו',stNp:'מה קורה בתמונה? מי הדמויות ומה הן מרגישות?',stA:'אחרי',stAp:'מה עשוי לקרות בהמשך?',stNote:'תרגיל כתיבה מקורי; אינו כלי אבחון פסיכולוגי.',
+storyP:'בחרו תמונה וכתבו סיפור מקורי. אין תשובה אחת נכונה — חשובים הרצף, אוצר המילים, הדקדוק והבהירות.',
+k1:'כתבתי מה קרה לפני האירוע',k2:'תיארתי מה קורה עכשיו ומי הדמויות',k3:'כתבתי מה עשוי לקרות בהמשך',
+ipsS:'מסלול א׳ · 6 פרקים',polS:'מסלול א׳ · 6 פרקים',mgbS:'מסלול א׳ · 6 פרקים',fireS:'6 פרקים · כולל אנגלית ומכנית',stagesW:'שלבים',
+ipsP:'שב״ס, משטרה ומג״ב חולקים בשלב זה את אותו מסלול הכנה (מסלול א׳).',polP:'שב״ס, משטרה ומג״ב חולקים בשלב זה את אותו מסלול הכנה (מסלול א׳). במשטרה השלב הראשון הוא שאלון התאמה תעסוקתית.',mgbP:'שב״ס, משטרה ומג״ב חולקים בשלב זה את אותו מסלול הכנה (מסלול א׳).',
+fireP:'מתמטיקה, עברית, אנגלית, צורות, זריזות ודיוק וחשיבה מכנית — לפי עדויות מועמדים.',
 foot:'Elite Recruit הוא אתר הכנה עצמאי, שאינו קשור לשב״ס, למשטרת ישראל, למג״ב, לכבאות והצלה או לגופי הביטחון, ואינו מבטיח קבלה. מבנה השלבים מבוסס על ניסיון ולא על מפרט רשמי. אבטיפוס — כל השאלות נוצרות אוטומטית לתרגול ואינן שאלות מבחן אמיתיות.'},
 ar:{tag:'نستعد. ننجح. نتجنّد.',heroP:'تدريب وتحضير لامتحانات القبول في مصلحة السجون والشرطة والأجهزة الأمنية — بالعبرية والعربية، خطوة بخطوة.',start:'ابدأ التدريب',tracksH:'اختر مسارًا',tracksP:'كل مسار مبني حسب مراحل الامتحان، مع تمارين ومحاكاة ومتابعة للتقدم.',soon:'قريبًا',open:'متاح للتدريب',
 ips:'مصلحة السجون',pol:'شرطة إسرائيل',mgb:'حرس الحدود',fire:'الإطفاء والإنقاذ',ipsS:'6 مراحل · تمارين ومحاكاة',polS:'مسار تحضير لامتحانات التجنيد',mgbS:'مسار تحضير لحرس الحدود',fireS:'مسار تحضير للإطفاء والإنقاذ',
@@ -283,6 +351,34 @@ recH:'توصية',recP:'الجزء الأهم لتقويته الآن:',recGo:'�
 meH:'المنطقة الشخصية',meS:'التقدّم والسجل',meP:'كل تمارينك ومحاكاتك في مكان واحد. يُحفظ تقدّمك في حسابك.',meCount:'تمارين مكتملة',meBest:'أفضل علامة في كل مرحلة',meRec:'مراحل لم تتدرب عليها بعد أو علامتك فيها أقل من 70%:',meAllGood:'تجاوزت 70% في كل المراحل. حان وقت المحاكاة الكاملة!',meHist:'آخر التمارين',meEmpty:'لا توجد تمارين بعد. ابدأ بالامتحان التشخيصي.',
 plH:'الباقات',plS:'مجانية، كاملة وشخصية',plP:'ابدأ مجانًا. عندما تكون جاهزًا للتدريب الكامل — اختر باقة.',plFree:'مجانية',plFreeD:'تعرّف على الامتحان',plF1:'امتحان تشخيصي',plF2:'معلومات عن مراحل الامتحان',plF3:'50 سؤال تدريب',plFull:'كاملة',plFullD:'وصول لمدة 60 يومًا',plU1:'كل المراحل والتمارين',plU2:'محاكاة كاملة مع ساعة',plU3:'تقرير أخطاء وتوصيات',plPers:'شخصية',plPersD:'المسار الكامل + مرافقة',plP1:'كل ما في الباقة الكاملة',plP2:'خطة تعلّم شخصية',plP3:'مرافقة شخصية حتى الامتحان',plNow:'متاح الآن',plNote:'خلال فترة التجربة كل المحتوى متاح لكل المستخدمين. سيُضاف الدفع لاحقًا.',signIn:'تسجيل الدخول',signOut:'خروج',lgH:'أهلًا بك في Elite Recruit',lgP:'سجّل الدخول لتبدأ التدريب. يُحفظ تقدّمك ويمكنك المتابعة من أي جهاز.',lgBtn:'تسجيل الدخول عبر Google',lgNote:'نحفظ فقط الاسم والبريد الإلكتروني ونتائج التدريب. لا نجمع أي معلومات شخصية حساسة.',lgErr:'لم ينجح تسجيل الدخول. حاول مرة أخرى، أو افتح الموقع في متصفح عادي (Chrome / Safari).',loading:'جارٍ التحميل…',or:'أو بالبريد الإلكتروني',email:'البريد الإلكتروني',pw:'كلمة المرور',name:'الاسم الكامل',doIn:'دخول',doUp:'تسجيل',toUp:'ليس لديك حساب؟ سجّل الآن',toIn:'لديك حساب؟ ادخل',forgot:'نسيت كلمة المرور',resetSent:'أرسلنا رابطًا لإعادة تعيين كلمة المرور إلى بريدك.',needEmail:'اكتب بريدك الإلكتروني أولًا.',
 errs:{'auth/invalid-credential':'البريد الإلكتروني أو كلمة المرور غير صحيحة.','auth/wrong-password':'البريد الإلكتروني أو كلمة المرور غير صحيحة.','auth/user-not-found':'لا يوجد حساب بهذا البريد.','auth/email-already-in-use':'يوجد حساب بهذا البريد. حاول الدخول.','auth/weak-password':'يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل.','auth/invalid-email':'عنوان البريد غير صالح.','auth/too-many-requests':'محاولات كثيرة. حاول بعد بضع دقائق.','auth/operation-not-allowed':'طريقة الدخول هذه لم تُفعّل بعد.','auth/unauthorized-domain':'نطاق الموقع غير مصرّح له بالدخول.','auth/network-request-failed':'لا يوجد اتصال بالإنترنت.'},saved:'المسودة تُحفظ في هذا المتصفح فقط',aiSoon:'لاحقًا: ملاحظات ذكاء اصطناعي على القصة',img:'صورة',
+ma:'الرياضيات',mad:'العمليات الأربع، الكسور، النسب المئوية، المعادلات والمسائل الكلامية.',hb:'العبرية',hbd:'إكمال الجمل، ربط الجمل، فهم المقروء والتعليمات، استخراج حروف من كلمات.',
+mem:'الذاكرة البصرية',memd:'يظهر تسلسل حروف لثلاث ثوانٍ ثم يختفي — اختر التسلسل الذي رأيته.',memLook:'انظر جيدًا إلى التسلسل…',
+pers:'استبيان الشخصية والمصداقية',persd:'90 سؤال تدريب في 9 مواضيع. الإجابات لا تُحفظ ولا تُرسل.',
+s3:'مقارنة الحروف — امتحان الدقة',s3d:'الجهة اليمنى هي الأصل، وفي الجهة اليسرى استُبدل حرف واحد. اختر الحرف الأصلي. في وضع الامتحان: الأسئلة الثلاثون لامتحان الدقة.',accR:'يمين — الأصل',accL:'يسار — المقارنة',
+s4d:'جهتان، في كل جهة إشارة واحدة تسقط. اضغط المفتاح الصحيح قبل أن تصل الإشارة إلى الأسفل. 120 ثانية، 8 مستويات سرعة.',
+s5:'فهم الاستبيانات',s5d:'افهم ماذا يسأل كل سؤال فعلًا: النفي المزدوج، الفترات الزمنية وأسئلة التحقق.',
+s6d:'ثلاث صور. لكل صورة اكتب قصة أصلية: ماذا حدث قبل، ماذا يحدث الآن وماذا سيحدث لاحقًا.',
+fm:'الرياضيات',fmd:'الأعداد بالكلمات وبالعكس (مثل 15,000 ₪)، حساب، معادلات، كسور، نسب مئوية ومسائل كلامية.',fh:'العبرية',fhd:'كلمات صعبة (مثل בדיעבד)، تشبيهات (مثل דייג : סירה)، إكمال جمل وفهم المقروء.',
+en:'الإنجليزية',end:'قصة قصيرة مع أسئلة فهم، وإكمال جمل من أربعة خيارات.',s2h:'الأشكال',s2hd:'سلاسل وأنماط معقدة: ثلاث قواعد تتغير في كل سؤال — دوران، موقع، لون وعدد.',
+sp:'السرعة والدقة',spd:'عدّ الأرقام (كم صفرًا في 9500)، عدّ العناصر حسب اللون والشكل — بسرعة ودقة.',mc:'التفكير الميكانيكي',mcd:'التروس، البكرات، الروافع والأحزمة.',
+chMath:'سيكوتقني — رياضيات',chHeb:'سيكوتقني — عبرية',chShape:'التفكير الشكلي',chDiag:'امتحان التمييز',chPers:'الشخصية والتحقق من البيانات',chStory:'كتابة قصة',
+chFm:'رياضيات · مستوى متوسط',chFh:'عبرية · مستوى عالٍ',chEn:'إنجليزية',chFs:'أشكال · مستوى عالٍ',chSp:'السرعة والدقة',chMc:'التفكير الميكانيكي',
+srcA:'الخريطة مبنية على خبرة المؤسس وشهادات مرشحين، وخاصة عن مصلحة السجون، وليست مواصفات رسمية. حسب الشهادات: نحو 30 سؤالًا في كل فصل، وترتيب الامتحانات: سيكوتقني، نفسي، تمييز وشخصية.',
+srcFire:'حسب شهادات المرشحين فقط. يجب التحقق من محتوى الامتحانات والأوقات وترتيب الفصول.',
+gR1:'في كل جهة تسقط إشارة. اضغط مفتاح الإشارة حسب الجهة التي هي فيها:',gSign:'الإشارة',gRk:'الجهة اليمنى',gLk:'الجهة اليسرى',gR2:'المفتاح الصحيح يُخفي الإشارة وتظهر إشارة جديدة. المفتاح الخاطئ يُحسب خطأ. الإشارة التي تصل إلى الأسفل دون رد تُحسب تفويتًا. السرعة تزداد كل 15 ثانية.',
+gLeg:'عرض دليل المفاتيح أثناء اللعبة',gStart:'ابدأ (120 ثانية)',gOk:'صحيحة',gErr:'أخطاء',gExplain:'الدقة = الإجابات الصحيحة من مجموع الإشارات (صحيحة + أخطاء + تفويتات). حاول أولًا تقليل التفويتات في الجهة الأضعف.',
+persP:'حسب الشهادات، يشمل الاستبيان نحو 90 سؤالًا بالسلم: موافق، موافق جزئيًا، غير موافق، غير موافق إطلاقًا. هنا نتدرب على 90 سؤالًا أصليًا للتعرف على الأسلوب.',
+pc1:'لا توجد إجابات صحيحة',pc1p:'أجب بصدق. الهدف هنا هو التعرف على أنواع الأسئلة، لا "اجتيازها".',pc2:'أسئلة متشابهة تتكرر',pc2p:'الموضوع نفسه يُسأل عدة مرات بصياغات مختلفة. الإجابات الصادقة تكون متسقة من تلقاء نفسها.',pc3:'لا شيء يُحفظ',pc3p:'إجاباتك لا تُحفظ ولا تُرسل إلى أي مكان، ولا تظهر عليها علامة.',pc4:'اقرأ ببطء',pc4p:'انتبه للنفي، للفترة الزمنية ولكلمات مثل "يومًا".',
+persGo:'ابدأ الاستبيان',persNote:'أسئلة تدريب أصلية فقط، ليست امتحانًا رسميًا أو أداة تشخيص. الإجابات لا تُحفظ. الامتحان الحقيقي بالعبرية.',nextP:'الجزء التالي',prevP:'الجزء السابق',
+supNote:'السؤال هنا للتدريب فقط. إذا كانت أفكار كهذه تشغلك الآن — من المفيد أن تتحدث مع أحد: خط ער״ן للدعم النفسي على الرقم 1201، أو مختص.',
+persDoneH:'أنهيت الأسئلة التسعين',persDoneP:'إجاباتك لم تُحفظ. في يوم الامتحان: اقرأ كل سؤال حتى النهاية، أجب بصدق، ولا تحاول تخمين ما "يريدون سماعه".',
+pairsH:'أمثلة على أسئلة تفحص الموضوع نفسه',pairsP:'أزواج كهذه تظهر في الاستبيانات لفحص الاتساق. تُعرض هنا للتعرّف فقط.',
+stB:'قبل',stBp:'ماذا حدث قبل اللحظة التي في الصورة؟',stN:'الآن',stNp:'ماذا يحدث في الصورة؟ من الشخصيات وبماذا تشعر؟',stA:'بعد',stAp:'ماذا قد يحدث لاحقًا؟',stNote:'تمرين كتابة أصلي؛ ليس أداة تشخيص نفسي.',
+storyP:'اختر صورة واكتب قصة أصلية بالعبرية. لا توجد إجابة واحدة صحيحة — المهم التسلسل والمفردات والقواعد والوضوح.',
+k1:'كتبت ماذا حدث قبل الحدث',k2:'وصفت ماذا يحدث الآن ومن الشخصيات',k3:'كتبت ماذا قد يحدث لاحقًا',
+ipsS:'المسار أ · 6 فصول',polS:'المسار أ · 6 فصول',mgbS:'المسار أ · 6 فصول',fireS:'6 فصول · يشمل الإنجليزية والميكانيكا',stagesW:'مراحل',
+ipsP:'مصلحة السجون والشرطة وحرس الحدود تتشارك حاليًا مسار التحضير نفسه (المسار أ).',polP:'مصلحة السجون والشرطة وحرس الحدود تتشارك حاليًا مسار التحضير نفسه (المسار أ). في الشرطة المرحلة الأولى هي استبيان الملاءمة المهنية.',mgbP:'مصلحة السجون والشرطة وحرس الحدود تتشارك حاليًا مسار التحضير نفسه (المسار أ).',
+fireP:'رياضيات، عبرية، إنجليزية، أشكال، سرعة ودقة وتفكير ميكانيكي — حسب شهادات المرشحين.',
 foot:'Elite Recruit موقع تحضير مستقل، غير تابع لمصلحة السجون أو شرطة إسرائيل أو حرس الحدود أو الإطفاء والإنقاذ أو الأجهزة الأمنية، ولا يضمن القبول. مبنى المراحل يعتمد على التجربة وليس على مواصفات رسمية. نموذج أولي — كل الأسئلة تُنشأ تلقائيًا للتدريب وليست أسئلة امتحان حقيقية.'}
 };
 let lang='he';
@@ -295,7 +391,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const lt=s=>`<span class="ltr">${s}</span>`;
+const lt=s=>`<bdi dir="ltr" class="ltr">${s}</bdi>`;
 const store={get(){try{return JSON.parse(localStorage.getItem('er_best')||'{}')}catch(e){return{}}},set(k,v){try{const b=store.get();if(!(b[k]>=v)){b[k]=v;localStorage.setItem('er_best',JSON.stringify(b));window.erCloud?.save({best:b})}}catch(e){}},
   hist(){try{return JSON.parse(localStorage.getItem('er_hist')||'[]')}catch(e){return[]}},
   log(k,pct,mode){const h=store.hist();h.push({k,pct,mode,ts:Date.now()});const out=h.slice(-60);try{localStorage.setItem('er_hist',JSON.stringify(out))}catch(e){}window.erCloud?.save({hist:out})},
@@ -354,8 +450,8 @@ const CORN=[[6,6],[82,6],[82,72],[6,72]];
 function shapeSVG(f,pal){const [x,y]=CORN[f.p];let dots='';const w=(f.n-1)*11;for(let i=0;i<f.n;i++)dots+=`<circle cx="${50-w/2+i*11}" cy="90" r="4" fill="#14212b"/>`;
   return`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="${x}" y="${y}" width="12" height="12" fill="#5b6b77"/><g transform="rotate(${f.r*45} 50 44)"><polygon points="50,14 72,40 58,40 58,72 42,72 42,40 28,40" fill="${pal[f.c]}"/></g>${dots}</svg>`}
 const key=f=>`${(f.r%8+8)%8}-${f.n}-${f.c}-${f.p}`;
-function genShape(){
-  const ch=shuffle(['r','n','c','p']).slice(0,2),rs=pick([1,2]),pal=pick(PAIRS);
+function genShape(K=2){
+  const ch=shuffle(['r','n','c','p']).slice(0,K),rs=pick([1,2]),pal=pick(PAIRS);
   const base={r:rnd(0,7),n:ch.includes('n')?rnd(1,3):rnd(1,4),c:rnd(0,1),p:rnd(0,3)};
   const at=i=>({r:ch.includes('r')?base.r+i*rs:base.r,n:ch.includes('n')?base.n+i:base.n,c:ch.includes('c')?(base.c+i)%2:base.c,p:ch.includes('p')?(base.p+i)%4:base.p});
   const fr=[0,1,2,3].map(at),ans=fr[3];
@@ -366,9 +462,10 @@ function genShape(){
   const R={r:{he:`החץ מסתובב ${rs*45}° עם כיוון השעון בכל שלב`,ar:`يدور السهم ${rs*45}° مع اتجاه عقارب الساعة في كل خطوة`},n:{he:'מספר הנקודות גדל באחת',ar:'يزداد عدد النقاط بواحدة'},c:{he:'הצבע מתחלף לסירוגין',ar:'يتبدّل اللون بالتناوب'},p:{he:'הריבוע הקטן זז לפינה הבאה עם כיוון השעון',ar:'ينتقل المربع الصغير إلى الزاوية التالية مع اتجاه عقارب الساعة'}};
   return{kind:'shape',frames:fr.slice(0,3).map(f=>shapeSVG(f,pal)),prompt:{he:T.he.shapeQ,ar:T.ar.shapeQ},
     opts:shuffle(opts).map((o,i)=>({label:shapeSVG(o.f,pal),ok:o.ok,raw:true})),
-    explain:{he:`שני כללים פועלים יחד: ${R[ch[0]].he}, ו${R[ch[1]].he}. כל השאר לא משתנה.`,ar:`قاعدتان تعملان معًا: ${R[ch[0]].ar}، و${R[ch[1]].ar}. كل الباقي لا يتغير.`}};
+    explain:{he:`${ch.length} כללים פועלים יחד: ${ch.map(c=>R[c].he).join('; ')}. כל השאר לא משתנה.`,ar:`${ch.length} قواعد تعمل معًا: ${ch.map(c=>R[c].ar).join('؛ ')}. كل الباقي لا يتغير.`}};
 }
-const gen2=n=>Array.from({length:n},genShape);
+const gen2=n=>Array.from({length:n},()=>genShape(2));
+const gen2h=n=>Array.from({length:n},()=>genShape(3));
 
 /* ---------- Stage 3: letter comparison ---------- */
 const LET=[...'אבגדהוזחטיכלמנסעפצקרשת'],LSIM={'ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'ח','ח':'ה','ו':'ז','ז':'ו','ג':'נ','נ':'ג','ע':'צ','צ':'ע','ת':'ח','מ':'ט','ט':'מ','ש':'ע','ס':'ם'};
@@ -470,24 +567,176 @@ const FK=[
 [['אדם נכווה בכוויה קלה ביד. מה עושים?','أصيب شخص بحرق خفيف في يده. ماذا نفعل؟'],[['מקררים את המקום במים זורמים כמה דקות','نبرّد المكان بماء جارٍ لعدة دقائق'],['מורחים חמאה','ندهن زبدة'],['שמים קרח ישירות על העור','نضع ثلجًا مباشرة على الجلد'],['מפוצצים את השלפוחית','نفقأ الفقاعة']],['מים זורמים בטמפרטורת החדר מקררים את הכוויה. חמאה וקרח עלולים להחמיר. בכוויה קשה — 101.','الماء الجاري بحرارة الغرفة يبرّد الحرق. الزبدة والثلج قد يزيدان الضرر. في الحرق الشديد — 101.']]];
 function genFk(n){return shuffle(FK).slice(0,n).map(([q,o,e])=>({prompt:{he:q[0],ar:q[1]},textOpts:true,opts:shuffle(o.map((x,i)=>({label:{he:x[0],ar:x[1]},ok:i===0}))),explain:{he:e[0],ar:e[1]}}))}
 
+/* ---------- math: equations + word problems ---------- */
+function genEq(){const a=rnd(2,9),x=rnd(2,15),b=rnd(1,30),c=a*x+b;
+  return{prompt:{he:`מצאו את x: ${lt(`${a}x + ${b} = ${c}`)}`,ar:`جد قيمة x: ${lt(`${a}x + ${b} = ${c}`)}`},opts:numDistract(x,[x+2,c-b,Math.round(c/a)]),
+    explain:{he:`מחסירים ${b} משני הצדדים: ${lt(`${a}x = ${c-b}`)}. מחלקים ב־${a}: ${lt(`x = ${x}`)}.`,ar:`نطرح ${b} من الطرفين: ${lt(`${a}x = ${c-b}`)}. نقسم على ${a}: ${lt(`x = ${x}`)}.`}}}
+function genWord(){const ty=rnd(0,4);
+  if(ty===0){const n=rnd(2,6),p=rnd(3,15),B=pick([50,100,200].filter(v=>v>n*p)),ans=B-n*p;
+    return{prompt:{he:`דני קנה ${n} מחברות ב־${p} ₪ כל אחת ושילם בשטר של ${B} ₪. כמה עודף קיבל?`,ar:`اشترى داني ${n} دفاتر بسعر ${p} ₪ للواحد ودفع ورقة ${B} ₪. كم الباقي؟`},opts:numDistract(ans,[n*p,B-p]),
+      explain:{he:`${n} × ${p} = ${n*p} ₪. ${B} − ${n*p} = ${ans} ₪.`,ar:`${n} × ${p} = ${n*p} ₪. ${B} − ${n*p} = ${ans} ₪.`}}}
+  if(ty===1){const tt=20*rnd(1,2),pc=pick([25,50,75,40,60]),ans=tt*(100-pc)/100;
+    return{prompt:{he:`בכיתה ${tt} תלמידים, ו־${pc}% מהם בנות. כמה בנים בכיתה?`,ar:`في الصف ${tt} طالبًا، و${pc}% منهم بنات. كم ولدًا في الصف؟`},opts:numDistract(ans,[tt*pc/100,tt-pc]),
+      explain:{he:`הבנים הם ${100-pc}% מהכיתה: ${tt} × ${100-pc} ÷ 100 = ${ans}.`,ar:`الأولاد هم ${100-pc}% من الصف: ${tt} × ${100-pc} ÷ 100 = ${ans}.`}}}
+  if(ty===2){const v=pick([40,50,60,80,90,100]),h=rnd(2,5),ans=v*h;
+    return{prompt:{he:`רכב נוסע במהירות קבועה של ${v} קמ״ש. כמה קילומטרים יעבור ב־${h} שעות?`,ar:`سيارة تسير بسرعة ثابتة ${v} كم/س. كم كيلومترًا تقطع في ${h} ساعات؟`},opts:numDistract(ans,[v+h,v*(h+1)]),
+      explain:{he:`דרך = מהירות × זמן: ${v} × ${h} = ${ans} ק״מ.`,ar:`المسافة = السرعة × الزمن: ${v} × ${h} = ${ans} كم.`}}}
+  if(ty===3){const P=20*rnd(3,25),d=pick([10,20,25,50]),ans=P*(100-d)/100;
+    return{prompt:{he:`מחיר מוצר ${P} ₪. יש הנחה של ${d}%. כמה משלמים?`,ar:`سعر منتج ${P} ₪. يوجد خصم ${d}%. كم ندفع؟`},opts:numDistract(ans,[P*d/100,P-d]),
+      explain:{he:`ההנחה: ${P} × ${d} ÷ 100 = ${P*d/100} ₪. משלמים ${P} − ${P*d/100} = ${ans} ₪.`,ar:`الخصم: ${P} × ${d} ÷ 100 = ${P*d/100} ₪. ندفع ${P} − ${P*d/100} = ${ans} ₪.`}}}
+  const w=pick([2,3,4,6]),d=pick([6,8,12]),w2=pick([2,3,4,6,8].filter(v=>v!==w&&(w*d)%v===0)),ans=w*d/w2;
+  return{prompt:{he:`${w} פועלים בונים קיר ב־${d} ימים. כמה ימים ייקח ל־${w2} פועלים (באותו קצב)?`,ar:`${w} عمال يبنون جدارًا في ${d} أيام. كم يومًا يحتاج ${w2} عمال (بنفس الوتيرة)؟`},opts:numDistract(ans,[d*w2/w,d]),
+    explain:{he:`כל העבודה = ${w} × ${d} = ${w*d} ימי עבודה. ${w*d} ÷ ${w2} = ${ans} ימים. יותר פועלים — פחות ימים.`,ar:`كل العمل = ${w} × ${d} = ${w*d} يوم عمل. ${w*d} ÷ ${w2} = ${ans} أيام. عمال أكثر — أيام أقل.`}}}
+function genMa1(){const r=Math.random();return r<.45?genMath():r<.7?genEq():genWord()}
+const genMa=n=>Array.from({length:n},genMa1);
+
+/* ---------- numbers in words (masculine, e.g. שקלים) ---------- */
+const U_M=['','אחד','שניים','שלושה','ארבעה','חמישה','שישה','שבעה','שמונה','תשעה'],TEENS=['עשרה','אחד עשר','שנים עשר','שלושה עשר','ארבעה עשר','חמישה עשר','שישה עשר','שבעה עשר','שמונה עשר','תשעה עשר'];
+const TENS=['','עשרה','עשרים','שלושים','ארבעים','חמישים','שישים','שבעים','שמונים','תשעים'],HUND=['','מאה','מאתיים','שלוש מאות','ארבע מאות','חמש מאות','שש מאות','שבע מאות','שמונה מאות','תשע מאות'];
+const TH_C=['','','','שלושת','ארבעת','חמשת','ששת','שבעת','שמונת','תשעת','עשרת'];
+function masc2(n){if(n<10)return U_M[n];if(n<20)return TEENS[n-10];return TENS[Math.floor(n/10)]+(n%10?' ו'+U_M[n%10]:'')}
+function thWord(th){if(th===1)return'אלף';if(th===2)return'אלפיים';if(th<=10)return TH_C[th]+' אלפים';return masc2(th)+' אלף'}
+function numWords(N){const th=Math.floor(N/1000),h=Math.floor(N%1000/100),te=Math.floor(N%100/10);const parts=[];if(th)parts.push(thWord(th));if(h)parts.push(HUND[h]);if(te)parts.push(TENS[te]);
+  return parts.map((p,i)=>i===parts.length-1&&i>0?'ו'+p:p).join(' ')}
+const fmtN=n=>n.toLocaleString('en-US');
+function genNumWord(){const N=pick([1000*rnd(3,60),1000*rnd(1,20)+100*rnd(1,9),100*rnd(2,9)+10*rnd(1,9),1000*rnd(2,9)+100*rnd(1,9)+10*rnd(1,9)]);
+  const alts=[N+1000,N-100,N+10,N*10,Math.floor(N/10/10)*10,N+100].filter(v=>v>=100&&v!==N&&v%10===0);
+  if(Math.random()<.5){const o=optsFrom(fmtN(N),alts.map(fmtN));
+    return{prompt:{he:`איך כותבים במספרים: "${numWords(N)} שקלים"?`,ar:`كيف نكتب بالأرقام: "${numWords(N)} שקלים"؟`},opts:o.map(x=>({...x,label:lt(x.label+' ₪')})),
+      explain:{he:`${numWords(N)} = ${lt(fmtN(N))}. מפרקים: אלפים, מאות ועשרות.`,ar:`${numWords(N)} = ${lt(fmtN(N))}. نفكّك: آلاف، مئات وعشرات.`}}}
+  const ws=[N,...shuffle(alts).slice(0,3)].map(v=>numWords(v)+' שקלים'),ans=ws[0];
+  return{prompt:{he:`איך כותבים במילים: ${lt(fmtN(N)+' ₪')}?`,ar:`كيف نكتب بالكلمات: ${lt(fmtN(N)+' ₪')}؟`},textOpts:true,opts:shuffle(ws).map(w=>({label:w,ok:w===ans})),
+    explain:{he:`${lt(fmtN(N))} = ${ans}.`,ar:`${lt(fmtN(N))} = ${ans}.`}}}
+const genFm=n=>Array.from({length:n},(_,i)=>i%2?genNumWord():genMa1());
+
+/* ---------- Hebrew: completion, joining, reading ---------- */
+const HC=[['המועמד הגיע מוקדם, ___ הספיק לקרוא את כל ההוראות.','לכן',['אבל','למרות','אולם'],'"לכן" מחבר סיבה לתוצאה.','"לכן" = لذلك: تربط السبب بالنتيجة.'],
+['למרות שהיה עייף, הוא ___ לעבוד עד סוף המשמרת.','המשיך',['הפסיק','נרדם','שכח'],'"למרות" מרמז שהוא עשה משהו בניגוד לעייפות — המשיך.','"למרות" = رغم: أي أنه فعل عكس المتوقع — استمر.'],
+['כדי לעבור את המבחן, צריך ___ היטב לפני כן.','להתכונן',['להתעייף','לאחר','לוותר'],'"כדי" מציין מטרה — ההכנה היא הדרך לעבור.','"כדי" = لكي: تدل على هدف.'],
+['הכבאים הגיעו תוך דקות, ___ השריפה כובתה במהירות.','ולכן',['אבל','למרות ש','כי'],'ההגעה המהירה היא הסיבה לכיבוי המהיר.','الوصول السريع هو سبب الإطفاء السريع.'],
+['הסוהר בדק את הדלתות ו___ שכולן נעולות.','וידא',['שכח','הפסיק','ביקש'],'"לוודא" = לבדוק ולהיות בטוח.','"לוודא" = يتأكد.'],
+['אם תקרא את השאלה בעיון, ___ את התשובה הנכונה.','תמצא',['מצאת','מוצא','למצוא'],'משפט "אם" על העתיד — צריך פועל בזמן עתיד.','جملة شرط عن المستقبل — نحتاج فعلًا في المستقبل.'],
+['היא לא הגיעה לאימון ___ הייתה חולה.','כי',['לכן','אבל','אם'],'"כי" מציג את הסיבה: היא הייתה חולה.','"כי" = لأن: تعرض السبب.'],
+['השמיים התכסו בעננים, ___ לא ירד גשם.','אבל',['לכן','כי','כדי'],'יש ניגוד: עננים, ובכל זאת אין גשם.','يوجد تناقض: غيوم، ومع ذلك لا مطر. "אבל" = لكن.'],
+['הנהג נסע ___, ולכן קיבל דוח.','מהר מדי',['לאט','בזהירות','בזמן'],'הדוח הוא תוצאה של נסיעה מהירה מדי.','المخالفة نتيجة القيادة بسرعة زائدة.'],
+['התלמידים ___ בשקט עד שהמורה סיימה לדבר.','חיכו',['חיכתה','מחכה','יחכה'],'"התלמידים" — רבים, זמן עבר: חיכו.','"התלמידים" جمع، زمن ماضٍ: חיכו.'],
+['אחרי שסיים את העבודה, הוא ___ הביתה.','חזר',['יחזור','חוזרת','לחזור'],'"אחרי שסיים" — עבר, זכר יחיד: חזר.','"אחרי שסיים" ماضٍ، مذكر مفرد: חזר.'],
+['השוטר ביקש מהנהג ___ את רישיון הנהיגה.','להציג',['הציג','מציגה','יציגו'],'אחרי "ביקש מ..." בא שם פועל: להציג.','بعد "ביקש מ..." يأتي المصدر: להציג.']];
+const HJ=[[['דני התאמן כל יום.','דני עבר את מבחן הכושר.'],'דני עבר את מבחן הכושר כי התאמן כל יום.',['דני התאמן כל יום למרות שעבר את מבחן הכושר.','דני התאמן כל יום אבל עבר את מבחן הכושר.','דני עבר את מבחן הכושר, ולכן התאמן כל יום.']],
+[['ירד גשם חזק.','המשחק נדחה.'],'המשחק נדחה בגלל שירד גשם חזק.',['ירד גשם חזק למרות שהמשחק נדחה.','המשחק נדחה, ולכן ירד גשם חזק.','ירד גשם חזק כדי שהמשחק יידחה.']],
+[['רונית למדה הרבה.','רונית לא הצליחה במבחן.'],'למרות שרונית למדה הרבה, היא לא הצליחה במבחן.',['רונית למדה הרבה, ולכן לא הצליחה במבחן.','רונית לא הצליחה במבחן כי למדה הרבה.','רונית למדה הרבה כדי לא להצליח במבחן.']],
+[['יוסי רצה להגיע בזמן.','יוסי יצא מוקדם מהבית.'],'יוסי יצא מוקדם מהבית כדי להגיע בזמן.',['יוסי רצה להגיע בזמן למרות שיצא מוקדם.','יוסי יצא מוקדם מהבית אבל רצה להגיע בזמן.','כדי לצאת מוקדם, יוסי רצה להגיע בזמן.']],
+[['השוטר הגיע למקום.','השוטר רשם את פרטי העדים.'],'כשהשוטר הגיע למקום, הוא רשם את פרטי העדים.',['השוטר רשם את פרטי העדים לפני שהגיע למקום.','השוטר הגיע למקום כי רשם את פרטי העדים.','למרות שהשוטר הגיע למקום, הוא רשם את פרטי העדים.']],
+[['המטף היה ריק.','הכבאי לא הצליח לכבות את האש.'],'הכבאי לא הצליח לכבות את האש כי המטף היה ריק.',['המטף היה ריק כי הכבאי לא הצליח לכבות את האש.','למרות שהמטף היה ריק, הכבאי לא הצליח לכבות את האש.','המטף היה ריק כדי שהכבאי לא יצליח לכבות את האש.']]];
+const HR=[{p:'בשבוע שעבר התקיים יום פתוח בתחנת הכיבוי בעיר. מאות ילדים והורים הגיעו לראות את רכבי הכיבוי ולשמוע הסבר על בטיחות בבית. הכבאים הדגימו איך משתמשים במטף, והסבירו שחשוב להתקין גלאי עשן בכל דירה. בסוף היום קיבל כל ילד דף צביעה ומדבקה.',
+ q:[['מה הדגימו הכבאים?','איך משתמשים במטף',['איך מתקינים גלאי עשן','איך נוהגים ברכב כיבוי','איך מציירים דף צביעה']],['מה קיבל כל ילד בסוף היום?','דף צביעה ומדבקה',['מטף קטן','גלאי עשן','כובע כבאי']],['מי הגיע ליום הפתוח?','ילדים והורים',['רק כבאים','רק ילדים','שוטרים']]]},
+{p:'סמיר עובד כסוהר כבר חמש שנים. בכל בוקר הוא מגיע לפני תחילת המשמרת, קורא את הדיווחים מהלילה ומתדרך את הצוות. סמיר אומר שהדבר החשוב ביותר בעבודה הוא תשומת לב לפרטים קטנים, כי טעות קטנה יכולה להפוך לבעיה גדולה.',
+ q:[['מה סמיר עושה לפני תחילת המשמרת?','קורא את הדיווחים מהלילה',['כותב את הדיווחים של הלילה','יוצא לחופשה','מאחר לעבודה']],['לפי סמיר, מה הדבר החשוב ביותר בעבודה?','תשומת לב לפרטים קטנים',['לסיים מוקדם','לעבוד לבד','לדבר הרבה']],['כמה זמן סמיר עובד כסוהר?','חמש שנים',['שנה אחת','עשר שנים','חמישה חודשים']]]}];
+function hcQ(x){return{prompt:x[0].replace('___','<u>&nbsp;?&nbsp;</u>'),help:{he:'',ar:'اختر الكلمة المناسبة لإكمال الجملة.'},opts:shuffle([x[1],...x[2]]).map(o=>({label:o,ok:o===x[1]})),explain:{he:x[3],ar:x[4]}}}
+function hjQ(x){return{prompt:`חברו את שני המשפטים למשפט אחד ששומר על המשמעות:<br>"${x[0][0]}" + "${x[0][1]}"`,help:{he:'',ar:'اختر الجملة التي تربط بين الجملتين دون تغيير المعنى (السبب والنتيجة والتناقض).'},textOpts:true,
+  opts:shuffle([x[1],...x[2]]).map(o=>({label:o,ok:o===x[1]})),explain:{he:`רק "${x[1]}" שומר על הקשר הנכון בין המשפטים. בדקו מה הסיבה ומה התוצאה.`,ar:`فقط "${x[1]}" تحافظ على العلاقة الصحيحة. افحص ما هو السبب وما هي النتيجة.`}}}
+function hrQ(){const P=pick(HR),q=pick(P.q);return{passage:P.p,prompt:q[0],help:{he:'',ar:'اقرأ النص ثم أجب عن السؤال حسب ما كُتب فيه فقط.'},textOpts:true,opts:shuffle([q[1],...q[2]]).map(o=>({label:o,ok:o===q[1]})),
+  explain:{he:`בטקסט כתוב במפורש: "${q[1]}". עונים רק לפי מה שכתוב.`,ar:`في النص مكتوب صراحة: "${q[1]}". نجيب فقط حسب المكتوب.`}}}
+function genHe(n){const pool=[...shuffle(HC).slice(0,Math.ceil(n*.35)).map(hcQ),...shuffle(HJ).slice(0,Math.ceil(n*.2)).map(hjQ)];while(pool.length<n)pool.push(Math.random()<.5?hrQ():genInstr());return shuffle(pool).slice(0,n)}
+const VO_HARD=[['בדיעבד','לאחר מעשה',['מראש','בזמן אמת','בטעות'],'بعد وقوع الأمر'],['לכתחילה','מלכתחילה, מראש',['בסוף','במקרה','אחרי הכול'],'من البداية'],['מכריע','קובע את התוצאה',['לא חשוב','מצחיק','מבולבל'],'حاسم'],['מתון','לא קיצוני',['קיצוני מאוד','מהיר מאוד','רועש'],'معتدل'],['עמימות','חוסר בהירות',['בהירות רבה','שמחה','מהירות'],'غموض'],['להפריך','להוכיח שמשהו אינו נכון',['להסכים','להסתיר','לחזור על משהו'],'يدحض'],['חיוני','הכרחי מאוד',['מיותר','מסוכן','ישן'],'ضروري / حيوي'],['נמרץ','מלא אנרגיה ופעילות',['עייף','איטי','עצוב'],'نشيط']];
+function genFh(n){const VA2=VA.concat([['דייג','סירה','טייס','מטוס',['שמיים','מסלול','נוסע'],['בעל מקצוע ← כלי הרכב שלו בעבודה','صاحب المهنة ← وسيلة عمله']]]);
+  const vo=shuffle(VO_HARD.concat(VO)).slice(0,Math.ceil(n*.35)).map(([w,m,ds,ar])=>({prompt:`מה פירוש המילה "${w}"?`,help:{he:'',ar:`ما معنى الكلمة؟ (بالعربية: ${ar})`},textOpts:true,opts:shuffle([m,...ds]).map(x=>({label:x,ok:x===m})),explain:{he:`"${w}" = ${m}.`,ar:`"${w}" = ${m} (${ar}).`}}));
+  const va=shuffle(VA2).slice(0,Math.ceil(n*.3)).map(([a,b,c,d,ds,r])=>({prompt:`${a} : ${b} = ${c} : ?`,help:{he:'',ar:'اختر الكلمة التي تُكمل العلاقة نفسها.'},opts:shuffle([d,...ds]).map(x=>({label:x,ok:x===d})),explain:{he:`הקשר: ${r[0]}. ${a} ← ${b}, ולכן ${c} ← ${d}.`,ar:`العلاقة: ${r[1]}. ${a} ← ${b}، لذلك ${c} ← ${d}.`}}));
+  const pool=[...vo,...va];while(pool.length<n)pool.push(Math.random()<.5?hcQ(pick(HC)):hrQ());return shuffle(pool).slice(0,n)}
+
+/* ---------- English ---------- */
+const EN_P='Maya is a firefighter in a small town. Every morning she checks the equipment on the fire truck. One evening, the station received a call about smoke coming from a bakery. Maya and her team arrived in five minutes. They found that an oven had overheated. Nobody was hurt, and the owner thanked the team for their quick response.';
+const EN_R=[['What does Maya check every morning?','The equipment on the fire truck',['The bakery’s oven','The town’s streets','Her phone messages'],'בטקסט: "she checks the equipment on the fire truck".','في النص: "she checks the equipment on the fire truck".'],
+['Where did the smoke come from?','A bakery',['The fire station','A school','Maya’s house'],'"smoke coming from a bakery" — עשן ממאפייה.','"smoke coming from a bakery" — دخان من مخبز.'],
+['How long did it take the team to arrive?','Five minutes',['Fifteen minutes','One hour','Five hours'],'"arrived in five minutes".','"arrived in five minutes" — خلال خمس دقائق.'],
+['Why did the owner thank the team?','Because they responded quickly',['Because they fixed the oven','Because they bought bread','Because nobody called them'],'"for their quick response" — על התגובה המהירה.','"for their quick response" — على الاستجابة السريعة.']];
+const EN_C=[['She ___ to work every day by bus.','goes',['go','going','gone'],'She + הווה פשוט → goes.','She + المضارع البسيط → goes.'],
+['If it rains, we ___ the training inside.','will do',['did','doing','done'],'If + הווה → בחלק השני עתיד: will do.','If + مضارع → في الجزء الثاني مستقبل: will do.'],
+['The firefighters arrived ___ the fire spread.','before',['between','under','behind'],'before = לפני (זמן).','before = قبل (زمن).'],
+['He was tired, ___ he finished his shift.','but',['because','so','if'],'ניגוד: עייף, ובכל זאת סיים → but.','تناقض: متعب، ومع ذلك أنهى → but.'],
+['Please ___ the door when you leave.','close',['closes','closing','closed'],'בקשה/ציווי → צורת הבסיס: close.','طلب/أمر → الصيغة الأساسية: close.'],
+['There are ___ people in the room than yesterday.','more',['most','much','many'],'השוואה עם than → more.','مقارنة مع than → more.'],
+['I have lived here ___ five years.','for',['since','at','in'],'משך זמן (five years) → for.','مدة زمنية → for.'],
+['The car was ___ fast that the police stopped it.','so',['such','very','too'],'so + תואר + that.','so + صفة + that.'],
+['My brother is ___ than me.','taller',['tall','tallest','more tall'],'השוואה של מילה קצרה: tall → taller.','مقارنة كلمة قصيرة: tall → taller.'],
+['We need ___ water to put out the fire.','more',['many','few','a'],'water לא נספר → more (לא many).','water غير معدود → more (وليس many).']];
+function genEn(n){const r=shuffle(EN_R).slice(0,Math.ceil(n*.4)).map(x=>({passage:EN_P,ltr:true,prompt:x[0],help:{he:'',ar:'اقرأ النص بالإنجليزية وأجب.'},textOpts:true,opts:shuffle([x[1],...x[2]]).map(o=>({label:o,ok:o===x[1]})),explain:{he:x[3],ar:x[4]}}));
+  const c=shuffle(EN_C).map(x=>({ltr:true,prompt:x[0].replace('___','____'),help:{he:'',ar:'اختر الكلمة المناسبة لإكمال الجملة.'},opts:shuffle([x[1],...x[2]]).map(o=>({label:o,ok:o===x[1]})),explain:{he:x[3],ar:x[4]}}));
+  return shuffle(r.concat(c).slice(0,Math.max(n,r.length))).slice(0,n)}
+
+/* ---------- speed & accuracy ---------- */
+const COLS=[['#e63946','אדומים','حمراء'],['#2f6f93','כחולים','زرقاء'],['#1f7a4d','ירוקים','خضراء'],['#e9a400','צהובים','صفراء']];
+const SHP=[['ריבועים','مربعات'],['עיגולים','دوائر'],['משולשים','مثلثات']];
+function genSp1(){const ty=rnd(0,2);
+  if(ty===0){const N=pick([9500,40030,1000500,70800,300009,25000,6000600,1050]),z=[...String(N)].filter(c=>c==='0').length;
+    return{prompt:{he:`כמה אפסים יש במספר ${lt(String(N))}?`,ar:`كم صفرًا في العدد ${lt(String(N))}؟`},opts:optsFrom(z,[z+1,z-1,z+2].filter(v=>v>=0)),explain:{he:`סופרים ספרה אחרי ספרה: יש ${z} אפסים.`,ar:`نعدّ رقمًا بعد رقم: يوجد ${z} أصفار.`}}}
+  if(ty===1){const d=rnd(1,9);let s='';for(let i=0;i<9;i++)s+=Math.random()<.3?d:pick([...'0123456789'].filter(c=>c!=String(d)));const c=[...s].filter(x=>x===String(d)).length;
+    return{prompt:{he:`כמה פעמים מופיעה הספרה ${d} במספר ${lt(s)}?`,ar:`كم مرة يظهر الرقم ${d} في العدد ${lt(s)}؟`},opts:optsFrom(c,[c+1,c-1,c+2].filter(v=>v>=0)),explain:{he:`יש ${c} פעמים ${d}.`,ar:`يوجد ${c} مرات ${d}.`}}}
+  const items=Array.from({length:20},()=>({c:rnd(0,3),s:rnd(0,2)})),tc=rnd(0,3),ts=rnd(0,2),cnt=items.filter(x=>x.c===tc&&x.s===ts).length;
+  const fig=`<svg viewBox="0 0 250 200" style="width:100%;max-width:340px;background:#fff;border-radius:12px">${items.map((x,i)=>{const cx=25+(i%5)*50,cy=25+Math.floor(i/5)*50,f=COLS[x.c][0];
+    return x.s===0?`<rect x="${cx-15}" y="${cy-15}" width="30" height="30" fill="${f}"/>`:x.s===1?`<circle cx="${cx}" cy="${cy}" r="16" fill="${f}"/>`:`<polygon points="${cx},${cy-17} ${cx+17},${cy+14} ${cx-17},${cy+14}" fill="${f}"/>`}).join('')}</svg>`;
+  return{fig,prompt:{he:`כמה ${SHP[ts][0]} ${COLS[tc][1]} יש בתמונה?`,ar:`كم ${SHP[ts][1]} ${COLS[tc][2]} في الصورة؟`},opts:optsFrom(cnt,[cnt+1,cnt-1,cnt+2].filter(v=>v>=0)),explain:{he:`עוברים שורה אחרי שורה ומסמנים רק את מה שתואם גם בצבע וגם בצורה: ${cnt}.`,ar:`نمرّ صفًا بعد صف ونعدّ فقط ما يطابق اللون والشكل معًا: ${cnt}.`}}}
+const genSp=n=>Array.from({length:n},genSp1);
+
+/* ---------- mechanical reasoning ---------- */
+function gearSVG(n){const r=26,gap=2*r-2;let g='';for(let i=0;i<n;i++){const cx=40+i*gap,cy=60;let teeth='';for(let k=0;k<12;k++){const a=k*30*Math.PI/180;teeth+=`<rect x="${cx-4}" y="${cy-r-7}" width="8" height="10" fill="#5b6b77" transform="rotate(${k*30+(i%2?15:0)} ${cx} ${cy})"/>`}
+  g+=`${teeth}<circle cx="${cx}" cy="${cy}" r="${r}" fill="#9db0bd" stroke="#5b6b77" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5" fill="#14212b"/><text x="${cx}" y="${cy+50}" text-anchor="middle" font-size="14" font-weight="700" fill="#14212b">${i+1}</text>`}
+  const ax=40;g+=`<path d="M${ax-18} ${60-40} A 30 30 0 0 1 ${ax+22} ${60-38}" stroke="#e63946" stroke-width="4" fill="none"/><polygon points="${ax+26},${60-44} ${ax+24},${60-30} ${ax+14},${60-40}" fill="#e63946"/>`;
+  return`<svg viewBox="0 0 ${80+(n-1)*gap} 125" style="width:100%;max-width:${Math.min(440,90+n*80)}px;background:#fff;border-radius:12px">${g}</svg>`}
+const CW={he:'עם כיוון השעון',ar:'مع اتجاه عقارب الساعة'},CCW={he:'נגד כיוון השעון',ar:'عكس اتجاه عقارب الساعة'},NOMOVE={he:'הוא לא מסתובב',ar:'لا يدور'};
+const MC_FIX=[
+{fig:`<svg viewBox="0 0 300 120" style="width:100%;max-width:360px;background:#fff;border-radius:12px"><rect x="20" y="70" width="260" height="8" fill="#5b6b77"/><polygon points="110,78 125,108 95,108" fill="#14212b"/><rect x="30" y="40" width="40" height="30" fill="#e63946"/><text x="50" y="60" text-anchor="middle" fill="#fff" font-weight="700">משא</text>${['A','B','C'].map((l,i)=>`<text x="${160+i*55}" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#2f6f93">${l}</text><line x1="${160+i*55}" y1="64" x2="${160+i*55}" y2="70" stroke="#2f6f93" stroke-width="3"/>`).join('')}</svg>`,
+ q:['באיזו נקודה כדאי ללחוץ כדי להרים את המשא בכוח הקטן ביותר?','في أي نقطة يُفضّل الضغط لرفع الحمل بأقل قوة؟'],o:[['C','C'],['A','A'],['B','B'],['אין הבדל','لا فرق']],e:['ככל שלוחצים רחוק יותר מנקודת המשען, צריך פחות כוח. C הכי רחוקה.','كلما ضغطنا أبعد عن نقطة الارتكاز احتجنا قوة أقل. C هي الأبعد.']},
+{q:['גלגלת קבועה אחת (תלויה בתקרה) — מה היא עושה?','بكرة ثابتة واحدة (معلقة بالسقف) — ماذا تفعل؟'],o:[['משנה את כיוון הכוח, אבל לא מקטינה אותו','تغيّر اتجاه القوة لكنها لا تقلّلها'],['מקטינה את הכוח בחצי','تقلّل القوة إلى النصف'],['מגדילה את המשא','تزيد الحمل'],['מבטלת את המשקל','تلغي الوزن']],e:['בגלגלת קבועה מושכים למטה כדי להרים למעלה — אותו כוח, כיוון נוח יותר.','في البكرة الثابتة نسحب للأسفل لنرفع للأعلى — القوة نفسها واتجاه أسهل.']},
+{q:['מרימים משא של 100 ק״ג בעזרת גלגלת נעה אחת. בערך כמה כוח צריך (בלי חיכוך)?','نرفع حملًا 100 كغ ببكرة متحركة واحدة. كم قوة نحتاج تقريبًا (بدون احتكاك)؟'],o:[['כמו 50 ק״ג','مثل 50 كغ'],['כמו 100 ק״ג','مثل 100 كغ'],['כמו 200 ק״ג','مثل 200 كغ'],['כמו 25 ק״ג','مثل 25 كغ']],e:['גלגלת נעה מחלקת את המשקל בין שני חלקי החבל, ולכן צריך כחצי כוח.','البكرة المتحركة توزّع الوزن على جزأي الحبل، لذلك نحتاج نحو نصف القوة.']},
+{q:['שני גלגלים מחוברים ברצועה ישרה (לא מוצלבת). הגלגל הראשון מסתובב עם כיוון השעון. השני:','عجلتان موصولتان بحزام مستقيم (غير متقاطع). الأولى تدور مع عقارب الساعة. الثانية:'],o:[[CW.he,CW.ar],[CCW.he,CCW.ar],[NOMOVE.he,NOMOVE.ar],['תלוי בגודל','يعتمد على الحجم']],e:['רצועה ישרה שומרת על אותו כיוון. רצועה מוצלבת הופכת אותו.','الحزام المستقيم يحافظ على الاتجاه نفسه. الحزام المتقاطع يعكسه.']}];
+function genMc1(){const ty=rnd(0,3);
+  if(ty<=1){const n=rnd(2,5),last=n%2?CW:CCW;return{fig:gearSVG(n),prompt:{he:`גלגל 1 מסתובב עם כיוון השעון (החץ האדום). לאיזה כיוון מסתובב גלגל ${n}?`,ar:`العجلة 1 تدور مع عقارب الساعة (السهم الأحمر). في أي اتجاه تدور العجلة ${n}؟`},
+    opts:shuffle([CW,CCW,NOMOVE]).map(o=>({label:o,ok:o===last})),explain:{he:`כל שני גלגלים משולבים מסתובבים בכיוונים הפוכים. גלגלים במקום אי־זוגי (1, 3, 5) — כמו הראשון; במקום זוגי — הפוך. גלגל ${n}: ${last.he}.`,ar:`كل عجلتين متشابكتين تدوران باتجاهين متعاكسين. العجلات في المواقع الفردية (1، 3، 5) مثل الأولى؛ في الزوجية عكسها. العجلة ${n}: ${last.ar}.`}}}
+  if(ty===2){const B=pick([10,12,15,20]),k=pick([2,3]),A=B*k;return{prompt:{he:`גלגל A עם ${A} שיניים מסובב גלגל B עם ${B} שיניים. כש־A עושה סיבוב אחד, כמה סיבובים עושה B?`,ar:`العجلة A بها ${A} سنًا تدير العجلة B بها ${B} سنًا. عندما تدور A دورة واحدة، كم دورة تدور B؟`},opts:optsFrom(k,[1,1/k,k+1,k*2].map(v=>+v.toFixed(2))),
+    explain:{he:`${A} ÷ ${B} = ${k}. הגלגל הקטן מסתובב מהר יותר.`,ar:`${A} ÷ ${B} = ${k}. العجلة الصغيرة تدور أسرع.`}}}
+  const x=pick(MC_FIX);return{fig:x.fig,prompt:{he:x.q[0],ar:x.q[1]},textOpts:true,opts:shuffle(x.o.map((o,i)=>({label:{he:o[0],ar:o[1]},ok:i===0}))),explain:{he:x.e[0],ar:x.e[1]}}}
+const genMc=n=>Array.from({length:n},genMc1);
+
+/* ---------- accuracy test (letters) ---------- */
+const ACC=JSON.parse('[["שדשדשדשד", "טדשדשדשד", ["ת", "ש", "ה", "ח"], 1], ["קנקנקנקנ", "אנקנקנקנ", ["ז", "ק", "ח", "ג"], 1], ["שצשצשצשצ", "שצשצשצחצ", ["ט", "ק", "ש", "ס"], 2], ["כטכטכטכט", "כטזטכטכט", ["ג", "ד", "ל", "כ"], 3], ["לרלרלרלר", "לרלרברלר", ["ד", "ק", "ע", "ל"], 3], ["שרשרשרשרש", "שרשרשקשרש", ["ב", "ז", "ר", "ג"], 2], ["חדחדחדחדח", "חדחדחדידח", ["ח", "ע", "מ", "ו"], 0], ["תטתטתטתטת", "תשתטתטתטת", ["ק", "ט", "ת", "ו"], 1], ["מטמטמטמטמ", "מטמטמטמטח", ["מ", "ח", "ב", "כ"], 0], ["טגטגטגטגט", "טגטרטגטגט", ["ל", "ח", "פ", "ג"], 3], ["הטחהטחהטחה", "הטחהטחהטקה", ["ס", "י", "ר", "ח"], 3], ["הפעהפעהפעה", "הבעהפעהפעה", ["ה", "ד", "ו", "פ"], 3], ["מרסמרסמרסמ", "מרסמרסמרטמ", ["ק", "א", "ס", "ד"], 2], ["דינדינדינד", "דיעדינדינד", ["נ", "א", "צ", "ט"], 0], ["שיפשיפשיפש", "שיפשיפשיפז", ["ש", "ל", "ו", "ה"], 0], ["שרקזברשבכבפ", "שרהזברשבכבפ", ["ע", "צ", "ק", "ו"], 2], ["טסטריובאממא", "טסטריובאממג", ["ד", "א", "ט", "ג"], 1], ["הגשמכצצהגיי", "הגשמכצצבגיי", ["ת", "ד", "ב", "ה"], 3], ["הייזושיקמבת", "גייזושיקמבת", ["ס", "ט", "ז", "ה"], 3], ["טתוצכיתתמעד", "טתוצזיתתמעד", ["כ", "ר", "ק", "ב"], 0], ["שלבלקבבקטשממ", "רלבלקבבקטשממ", ["ש", "ג", "נ", "ק"], 0], ["טסזזפבכתתבהו", "טסזזפדכתתבהו", ["ט", "כ", "ב", "מ"], 2], ["סמשגרורפדזהח", "סמשגרורפדזתח", ["צ", "ה", "י", "פ"], 1], ["אפסופמיאבררמ", "אפסופריאבררמ", ["ס", "מ", "ק", "ה"], 1], ["וגצרטנדשרתצר", "זגצרטנדשרתצר", ["ס", "ו", "ל", "ט"], 1], ["השחקרהסטזבצחל", "השחקרהסטזבקחל", ["צ", "א", "כ", "ד"], 0], ["חציתגרהאילצעש", "חציתגרהאילצזש", ["ל", "נ", "ע", "ג"], 2], ["זטטזגישסרנזמא", "זטטזחישסרנזמא", ["ס", "ל", "ר", "ג"], 3], ["צתפסזסנגשוזצד", "חתפסזסנגשוזצד", ["ג", "ע", "ש", "צ"], 3], ["סאפפגידתלבוקכ", "סאפפגידתלבוקע", ["צ", "ק", "ל", "כ"], 3]]');
+const LET2=[...'אבגדהוזחטיכלמנסעפצקרשת'];
+function accQ(a,b,o,k){const pos=[...a].findIndex((c,i)=>c!==b[i]);return{kind:'acc',a:[...a],b:[...b],pos,prompt:{he:'צד ימין הוא המקור. בצד שמאל הוחלפה אות אחת. איזו אות מהמקור הוחלפה?',ar:'الجهة اليمنى هي الأصل. في الجهة اليسرى استُبدل حرف واحد. أي حرف من الأصل استُبدل؟'},
+  opts:o.map((x,i)=>({label:`${'אבגד'[i]}. ${x}`,ok:i===k})),explain:{he:`ההבדל במקום ${pos+1} מימין: במקור ${a[pos]}, בהשוואה ${b[pos]}. התשובה: ${a[pos]}.`,ar:`الفرق في الموقع ${pos+1} من اليمين: في الأصل ${a[pos]}، في المقارنة ${b[pos]}. الجواب: ${a[pos]}.`}}}
+function genAcc1(){let a;if(Math.random()<.5){const pat=Array.from({length:rnd(2,3)},()=>pick(LET2)),len=rnd(8,11);a=Array.from({length:len},(_,i)=>pat[i%pat.length])}else a=Array.from({length:rnd(11,13)},()=>pick(LET2));
+  const pos=rnd(0,a.length-1),orig=a[pos],rep=LSIM[orig]&&Math.random()<.6?LSIM[orig]:pick(LET2.filter(x=>x!==orig)),b=a.slice();b[pos]=rep;
+  const o=shuffle([orig,...shuffle(LET2.filter(x=>x!==orig&&x!==rep)).slice(0,3)]);return accQ(a.join(''),b.join(''),o,o.indexOf(orig))}
+const genAcc=n=>Array.from({length:n},genAcc1);
+const accFixed=()=>ACC.map(x=>accQ(...x));
+
+/* ---------- visual memory ---------- */
+function genMem1(){const a=[];while(a.length<6){const c=pick(LET2);if(a[a.length-1]!==c)a.push(c)}const s=a.join(''),set=new Set([s]);
+  while(set.size<4){const b=a.slice(),i=rnd(0,5);if(Math.random()<.5&&i<5)[b[i],b[i+1]]=[b[i+1],b[i]];else b[i]=LSIM[b[i]]||pick(LET2.filter(x=>x!==b[i]));set.add(b.join(''))}
+  return{kind:'mem',seq:s,prompt:{he:'איזה רצף הופיע על המסך?',ar:'أي تسلسل ظهر على الشاشة؟'},opts:shuffle([...set]).map(x=>({label:`<span class="mono">${x}</span>`,ok:x===s})),explain:{he:`הרצף שהופיע: ${s}. טיפ: חלקו את הרצף לשתי קבוצות של שלוש אותיות.`,ar:`التسلسل الذي ظهر: ${s}. نصيحة: قسّم التسلسل إلى مجموعتين من ثلاثة أحرف.`}}}
+const genMem=n=>Array.from({length:n},genMem1);
+
 /* ---------- quiz engine ---------- */
-const CFG={s1:{gen:gen1,n:10,lim:360},s2:{gen:gen2,n:8,lim:300},s3:{gen:gen3,n:20,lim:120},s5:{gen:gen5,n:5,lim:0},va:{gen:genVA,n:10,lim:300},ns:{gen:genNS,n:10,lim:360},qm:{gen:n=>Array.from({length:n},genMath),n:10,lim:360},ins:{gen:n=>Array.from({length:n},genInstr),n:10,lim:240},vo:{gen:genVo,n:10,lim:240},fk:{gen:genFk,n:10,lim:300}};
+const CFG={ma:{gen:genMa,n:10,lim:480},hb:{gen:genHe,n:10,lim:420},s2:{gen:gen2,n:8,lim:300},s2h:{gen:gen2h,n:8,lim:420},s3:{gen:genAcc,n:15,lim:150,fixed:accFixed,flim:300},mem:{gen:genMem,n:10,lim:0},s5:{gen:gen5,n:5,lim:0},fm:{gen:genFm,n:10,lim:480},fh:{gen:genFh,n:10,lim:420},en:{gen:genEn,n:8,lim:480},sp:{gen:genSp,n:12,lim:180},mc:{gen:genMc,n:8,lim:420}};
 let Q=null,tick=null;
 function stopAll(){clearInterval(tick);tick=null;if(G)G.stop()}
-function startQuiz(s,mode,over){stopAll();const c={...CFG[s],...(over||{})};Q={s,mode,qs:CFG[s].gen(c.n),i:0,ans:[],t0:Date.now(),lim:mode==='test'?c.lim:0,shown:false,qt:Date.now()};
+function startQuiz(s,mode,over){stopAll();const c={...CFG[s],...(over||{})};const fx=mode==='test'&&!over&&CFG[s].fixed;if(fx)c.lim=CFG[s].flim;Q={s,mode,qs:fx?CFG[s].fixed():CFG[s].gen(c.n),i:0,ans:[],t0:Date.now(),lim:mode==='test'?c.lim:0,shown:false,qt:Date.now()};
   if(Q.lim)tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=Q.lim-Math.floor((Date.now()-Q.t0)/1000);if(left<=0){endQuiz(true);return}el.textContent=fmt(left);el.classList.toggle('low',left<=30)},250);
   drawQ()}
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function drawQ(){const q=Q.qs[Q.i],n=Q.qs.length;let body='';
   if(q.kind==='shape')body=`<div class="frames">${q.frames.map(f=>`<div class="fr">${f}</div>`).join('')}<div class="fr qm">?</div></div>`;
   if(q.kind==='letters')body=`<div class="lr"><div class="lrow idx">${q.a.map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="lrow">${q.a.map(x=>`<span>${x}</span>`).join('')}</div><div class="lrow">${q.b.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="help">${t('diff')}</p>`;
-  const cls=q.kind==='shape'?'sh':q.kind==='letters'?'lt':q.textOpts?'text':'';
+  if(q.kind==='acc')body=`<div class="accw"><div><small>${t('accR')}</small><div class="accs">${q.a.map(x=>`<span>${x}</span>`).join('')}</div></div><div><small>${t('accL')}</small><div class="accs">${q.b.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`;
+  if(q.fig)body+=`<div class="qfig">${q.fig}</div>`;
+  if(q.kind==='mem'&&!Q.memDone){app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div></div><p class="q">${t('memLook')}</p><div class="memseq mono">${q.seq}</div><div class="prog memt"><i></i></div></div></div></section>`;
+    clearTimeout(Q.mt);Q.mt=setTimeout(()=>{if(Q&&Q.qs[Q.i]===q){Q.memDone=true;drawQ()}},Q.mode==='test'?2500:3000);return}
+  const cls=q.kind==='shape'?'sh':q.kind==='letters'?'lt':q.kind==='acc'?'acco':q.textOpts?'text':'';
   const help=L(q.help),sub=L(q.sub);
   app.innerHTML=`<section class="sec"><div class="wrap">
   <button class="back" data-go="${curTrack}">→ ${t('back')}</button>
   <div class="box">${SIM?`<p class="pill">${t(SIM.kind==='diag'?'diagH':'fullH')} · ${t('part')} ${SIM.idx+1}/${SIM.secs.length}</p>`:''}<div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>${Q.lim?`<span class="tm" id="tm">${fmt(Q.lim)}</span>`:''}</div>
-  ${sub?`<p class="pill">${sub}</p>`:''}<p class="q">${L(q.prompt)}</p>${help?`<p class="help">${help}</p>`:''}${body}
-  <div class="opts ${cls}">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.raw?o.label+`<span>${k+1}</span>`:L(o.label)}</button>`).join('')}</div>
+  ${sub?`<p class="pill">${sub}</p>`:''}${q.passage?`<div class="passage" ${q.ltr?'dir="ltr" lang="en"':''}>${q.passage}</div>`:''}<p class="q" ${q.ltr?'dir="ltr" lang="en"':''}>${L(q.prompt)}</p>${help?`<p class="help">${help}</p>`:''}${body}
+  <div class="opts ${cls}" ${q.ltr?'dir="ltr"':''}>${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.raw?o.label+`<span>${k+1}</span>`:L(o.label)}</button>`).join('')}</div>
   <div id="fb"></div></div></div></section>`;
   Q.shown=false;Q.qt=Date.now()}
 function choose(k){if(Q.shown)return;const q=Q.qs[Q.i],o=q.opts[k];Q.ans[Q.i]=k;
@@ -496,7 +745,7 @@ function choose(k){if(Q.shown)return;const q=Q.qs[Q.i],o=q.opts[k];Q.ans[Q.i]=k;
     $('#fb').innerHTML=`<div class="fb ${o.ok?'ok':'no'}"><b>${o.ok?t('right'):t('wrong')}</b>${L(q.explain)}</div><button class="cta next" id="nx">${last?t('finish'):t('next')} ←</button>`;
     $('#nx').focus()}
   else advance()}
-function advance(){if(Q.i<Q.qs.length-1){Q.i++;drawQ()}else endQuiz(false)}
+function advance(){if(Q.i<Q.qs.length-1){Q.i++;Q.memDone=false;drawQ()}else endQuiz(false)}
 function endQuiz(timeUp){clearInterval(tick);tick=null;const qs=Q.qs,n=qs.length;let ok=0;const mist=[];
   qs.forEach((q,i)=>{const k=Q.ans[i],good=k!==undefined&&q.opts[k].ok;if(good)ok++;else mist.push({q,k})});
   const pct=Math.round(ok/n*100),secs=Math.round((Date.now()-Q.t0)/1000);if(SIM){const s0=Q.s;Q=null;simNext({s:s0,pct,ok,n});return}store.set(Q.s,pct);store.log(Q.s,pct,Q.mode);
@@ -505,53 +754,17 @@ function endQuiz(timeUp){clearInterval(tick);tick=null;const qs=Q.qs,n=qs.length
   app.innerHTML=`<section class="sec"><div class="wrap"><div class="box">
   ${timeUp?`<p class="pill">${t('timeUp')}</p>`:''}<h2>${t('resH')}</h2>
   <div class="stats"><div class="stat"><b>${pct}%</b><span>${t('score')}</span></div><div class="stat"><b>${ok}/${n}</b><span>${t('correct')}</span></div><div class="stat"><b>${fmt(secs)}</b><span>${t('time')}</span></div></div>
-  <h3>${t('mistH')}</h3><div class="mist">${mist.length?mist.map(({q,k})=>`<div><b>${q.kind==='shape'||q.kind==='letters'?L(q.prompt):L(q.prompt)}</b>${q.kind==='letters'?`<small>${q.a.join('')} / ${q.b.join('')}</small>`:''}<small>${t('yours')} ${optTxt(q,k)} · ${t('correctIs')} ${okTxt(q)}</small>${L(q.explain)}</div>`).join(''):`<div>${t('noMist')}</div>`}</div>
+  <h3>${t('mistH')}</h3><div class="mist">${mist.length?mist.map(({q,k})=>`<div><b>${q.kind==='shape'||q.kind==='letters'?L(q.prompt):L(q.prompt)}</b>${q.kind==='letters'||q.kind==='acc'?`<small>${q.a.join('')} / ${q.b.join('')}</small>`:''}${q.kind==='mem'?`<small>${q.seq}</small>`:''}<small>${t('yours')} ${optTxt(q,k)} · ${t('correctIs')} ${okTxt(q)}</small>${L(q.explain)}</div>`).join(''):`<div>${t('noMist')}</div>`}</div>
   <div class="row" style="margin-top:18px"><button class="cta" data-again="${Q.s}" data-mode="${Q.mode}">${t('again')}</button><button class="ghost" data-go="${curTrack}">${t('toTrack')}</button></div>
   </div></div></section>`;Q=null}
 
-/* ---------- Stage 4: attention game ---------- */
+/* ---------- legacy signs (hero art) ---------- */
 const SIG={
 stop:'<svg viewBox="0 0 64 64"><polygon points="19,2 45,2 62,19 62,45 45,62 19,62 2,45 2,19" fill="#e63946" stroke="#fff" stroke-width="3"/><text x="32" y="39" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" font-family="Heebo,sans-serif">עצור</text></svg>',
 noentry:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#e63946" stroke="#fff" stroke-width="3"/><rect x="12" y="27" width="40" height="10" fill="#fff"/></svg>',
 yield:'<svg viewBox="0 0 64 64"><polygon points="4,6 60,6 32,58" fill="#fff" stroke="#e63946" stroke-width="7" stroke-linejoin="round"/></svg>',
 speed:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#e63946" stroke-width="7"/><text x="32" y="41" font-size="24" font-weight="800" fill="#14212b" text-anchor="middle" font-family="Heebo,sans-serif">50</text></svg>',
 right:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#2f6f93" stroke="#fff" stroke-width="3"/><path d="M18 32h24M34 22l10 10-10 10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-const TARGET={R:'stop',L:'noentry'};
-let G=null;
-function drawGameIntro(){stopAll();app.innerHTML=`<section class="sec"><div class="wrap">
-  <button class="back" data-go="${curTrack}">→ ${t('back')}</button><span class="pill">${idxIn('s4')||''}</span><h2>${t('s4')}</h2><p class="lead">${t('s4d')}</p>
-  <div class="box"><h3>${t('gRules')}</h3><div class="rules">
-  <div class="rule">${SIG.stop}<span>${t('gR1')}</span></div><div class="rule">${SIG.noentry}<span>${t('gR2')}</span></div>
-  <div class="rule"><span style="display:flex;gap:4px">${SIG.yield.replace('<svg','<svg style="width:34px;height:34px"')}${SIG.speed.replace('<svg','<svg style="width:34px;height:34px"')}${SIG.right.replace('<svg','<svg style="width:34px;height:34px"')}</span><span>${t('gR3')}</span></div></div>
-  <p class="lead">${t('gKeys')}</p><button class="cta" id="gstart">${t('gStart')}</button></div></div></section>`}
-function startGame(dur=60000){stopAll();
-  app.innerHTML=`<section class="sec"><div class="wrap"><div class="bar"><b>${SIM?`${t('part')} ${SIM.idx+1}/${SIM.secs.length} · `:''}${t('s4')}</b><div class="prog"><i id="gp" style="width:0%"></i></div><span class="tm" id="gtm">${fmt(dur/1000)}</span></div>
-  <div class="arena" id="arena"><div class="lane" id="laneL"><span class="lbl">${t('sL')}</span></div><div class="lane" id="laneR"><span class="lbl">${t('sR')}</span></div></div>
-  <div class="pads"><button class="pad" data-pad="L">◀ ${t('sL')}</button><button class="pad" data-pad="R">${t('sR')} ▶</button></div></div></section>`;
-  const t0=performance.now(),H=$('#arena').clientHeight;let next=t0+700,raf=0,alive=true;
-  const st={hits:0,miss:0,fa:0,targets:0,rts:[]},signs=[];
-  function spawn(now){const lane=Math.random()<.5?'L':'R',isT=Math.random()<.38;
-    const types=Object.keys(SIG).filter(k=>k!==TARGET[lane]);const type=isT?TARGET[lane]:pick(types);
-    const el=document.createElement('div');el.className='sign';el.innerHTML=SIG[type];$('#lane'+lane).appendChild(el);
-    const fall=now-t0>dur/2?2000:2700;signs.push({lane,type,isT,el,born:now,fall,done:false});if(isT)st.targets++}
-  function loop(now){if(!alive)return;const el=now-t0;
-    if(el>=dur){finish();return}
-    if(now>=next){spawn(now);next=now+(el>dur/2?rnd(650,1100):rnd(900,1500))}
-    for(const s of signs){if(s.gone)continue;const p=(now-s.born)/s.fall;s.el.style.top=(p*(H+70)-70)+'px';
-      if(p>=1){s.gone=true;s.el.remove();if(s.isT&&!s.done)st.miss++}}
-    $('#gp').style.width=(el/dur*100)+'%';$('#gtm').textContent=fmt(Math.ceil((dur-el)/1000));raf=requestAnimationFrame(loop)}
-  function press(lane){const now=performance.now();const act=signs.filter(s=>!s.gone&&!s.done&&s.lane===lane);
-    const tg=act.find(s=>s.isT);if(tg){tg.done=true;st.hits++;st.rts.push(now-tg.born);tg.el.classList.add('hit')}
-    else{st.fa++;if(act[0]){act[0].done=true;act[0].el.classList.add('fa')}}}
-  function finish(){alive=false;cancelAnimationFrame(raf);G=null;
-    const rt=st.rts.length?Math.round(st.rts.reduce((a,b)=>a+b,0)/st.rts.length):0;
-    const acc=st.targets?Math.max(0,Math.round((st.hits-st.fa*.5)/st.targets*100)):0;if(SIM){simNext({s:'s4',pct:acc,ok:st.hits,n:st.targets});return}store.set('s4',acc);store.log('s4',acc,'test');
-    app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><h2>${t('resH')}</h2>
-    <div class="stats"><div class="stat"><b>${acc}%</b><span>${t('acc')}</span></div><div class="stat"><b>${st.hits}/${st.targets}</b><span>${t('hits')}</span></div><div class="stat"><b>${st.miss}</b><span>${t('miss')}</span></div><div class="stat"><b>${st.fa}</b><span>${t('fa')}</span></div><div class="stat"><b>${rt} <small>${t('ms')}</small></b><span>${t('rt')}</span></div></div>
-    <p class="lead">${lang==='he'?'הדיוק מחושב כפגיעות פחות חצי נקודה על כל לחיצה מיותרת. פספוסים ולחיצות מיותרות חשובים יותר ממהירות.':'تُحسب الدقة كالإصابات ناقص نصف نقطة عن كل ضغطة زائدة. التفويتات والضغطات الزائدة أهم من السرعة.'}</p>
-    <div class="row"><button class="cta" id="gstart">${t('again')}</button><button class="ghost" data-go="${curTrack}">${t('toTrack')}</button></div></div></div></section>`}
-  G={press,stop(){alive=false;cancelAnimationFrame(raf);G=null}};raf=requestAnimationFrame(loop)}
-
 /* ---------- Stage 6: story ---------- */
 const P='#14212b';
 const fig=(x,y,s=1,c='#2f6f93')=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-58" r="10" fill="#f2c9a0" stroke="${P}" stroke-width="2"/><rect x="-9" y="-46" width="18" height="26" rx="6" fill="${c}"/><path d="M-5 -20l-5 22M5 -20l6 22" stroke="${P}" stroke-width="4" stroke-linecap="round"/></g>`;
@@ -561,15 +774,97 @@ const SCN=[
 `<svg viewBox="0 0 240 160"><rect width="240" height="160" fill="#cfe8f5"/><rect y="118" width="240" height="42" fill="#8cc084"/>${house(140,true)}<circle cx="186" cy="78" r="7" fill="#fff" stroke="${P}" stroke-width="2"/><path d="M110 120q30-50 68-44" stroke="${P}" stroke-dasharray="4 4" fill="none"/>${fig(80,140,1,'#e63946')}<path d="M70 92l-6-10M90 92l6-10" stroke="${P}" stroke-width="4" stroke-linecap="round"/></svg>`,
 `<svg viewBox="0 0 240 160"><rect width="240" height="160" fill="#cfe8f5"/><rect y="118" width="240" height="42" fill="#8cc084"/>${house(140,false)}${fig(110,140,1,'#e63946')}${fig(140,140,1.2,'#5b6b77')}<rect x="60" y="124" width="30" height="16" fill="#e9a400" stroke="${P}" stroke-width="2"/><rect x="70" y="120" width="10" height="5" fill="${P}"/></svg>`];
 const LINKW=[['בהתחלה','في البداية'],['לאחר מכן','بعد ذلك'],['פתאום','فجأة'],['בגלל ש','لأنّ'],['לכן','لذلك'],['כעבור כמה דקות','بعد بضع دقائق'],['למרות ש','رغم أنّ'],['בסוף','في النهاية']];
-let draft='';try{draft=localStorage.getItem('er_story')||''}catch(e){}
-function drawStory(){stopAll();const cnt=s=>s.trim()?s.trim().split(/\s+/).length:0;
+/* ---------- personality & integrity practice (90) ---------- */
+const PERS=[
+[['אמינות ויושרה','الأمانة والنزاهة'],[['האם שיקרת בעבר כדי להימנע מעונש?','هل كذبت في الماضي لتتجنب عقابًا؟'],['האם הסתרת טעות שעשית בעבודה?','هل أخفيت خطأً ارتكبته في العمل؟'],['האם דיווחת על מידע שלא בדקת?','هل أبلغت عن معلومات لم تتحقق منها؟'],['האם הבטחת דבר שלא יכולת לקיים?','هل وعدت بشيء لم تستطع الوفاء به؟'],['האם לקחת חפץ שאינו שייך לך ללא רשות?','هل أخذت غرضًا ليس لك دون إذن؟'],['האם מסרת מידע לא מדויק בטופס?','هل قدّمت معلومات غير دقيقة في استمارة؟'],['האם הודית בטעות גם כשהדבר היה לא נעים?','هل اعترفت بخطأ حتى عندما كان الأمر مزعجًا؟'],['האם החזרת חפץ ששאלת במועד?','هل أعدت غرضًا استعرته في موعده؟'],['האם תיקנת מידע שגוי שמסרת?','هل صحّحت معلومات خاطئة قدّمتها؟'],['האם ביקשת רשות לפני שימוש ברכוש של אחרים?','هل طلبت إذنًا قبل استعمال ممتلكات الآخرين؟']]],
+[['שליטה עצמית','ضبط النفس'],[['האם פעלת מתוך כעס?','هل تصرفت بدافع الغضب؟'],['האם התקשית להמתין לתורך?','هل صعب عليك انتظار دورك؟'],['האם קטעת אדם באמצע דבריו?','هل قاطعت شخصًا في منتصف كلامه؟'],['האם קיבלת החלטה לפני שבחנת את ההשלכות?','هل اتخذت قرارًا قبل أن تفحص عواقبه؟'],['האם הרמת את קולך במהלך ויכוח?','هل رفعت صوتك أثناء جدال؟'],['האם התקשית לעצור פעולה שכבר התחלת?','هل صعب عليك إيقاف عمل بدأته؟'],['האם הקדשת זמן למחשבה לפני תגובה?','هل خصصت وقتًا للتفكير قبل الرد؟'],['האם התחרטת על תגובה מיידית?','هل ندمت على رد فوري؟'],['האם הצלחת להמתין גם כשהיית ממהר?','هل نجحت في الانتظار حتى عندما كنت مستعجلًا؟'],['האם שינית את תגובתך לאחר מחשבה נוספת?','هل غيّرت ردّك بعد تفكير إضافي؟']]],
+[['ויסות רגשי','تنظيم المشاعر'],[['האם התקשית להירגע לאחר ויכוח?','هل صعب عليك الهدوء بعد جدال؟'],['האם הרגשת כעס בעקבות ביקורת?','هل شعرت بالغضب بسبب انتقاد؟'],['האם דיברת עם אדם אחר על תחושותיך?','هل تحدثت مع شخص آخر عن مشاعرك؟'],['האם התקשית לבטא את רגשותיך?','هل صعب عليك التعبير عن مشاعرك؟'],['האם הרגשת תסכול בעקבות טעות?','هل شعرت بالإحباط بسبب خطأ؟'],['האם ביקשת הפסקה כשחשת מוצף?','هل طلبت استراحة عندما شعرت بالضغط الشديد؟'],['האם מצב רוחך השפיע על עבודתך?','هل أثّر مزاجك على عملك؟'],['האם התקשית להתמודד עם אכזבה?','هل صعب عليك التعامل مع خيبة أمل؟'],['האם חשת מוטרד לאחר אי הסכמה?','هل شعرت بالانزعاج بعد خلاف؟'],['האם מצאת דרך להירגע לאחר יום קשה?','هل وجدت طريقة للهدوء بعد يوم صعب؟']]],
+[['התמודדות עם לחץ','التعامل مع الضغط'],[['האם התקשית להתרכז כשמיהרת?','هل صعب عليك التركيز عندما كنت مستعجلًا؟'],['האם הרגשת לחץ לפני מבחן?','هل شعرت بالضغط قبل امتحان؟'],['האם ביקשת עזרה כשהמשימות הצטברו?','هل طلبت مساعدة عندما تراكمت المهام؟'],['האם שכחת פרט חשוב בזמן לחץ?','هل نسيت تفصيلًا مهمًا وقت الضغط؟'],['האם הצלחת להשלים משימה בזמן קצר?','هل نجحت في إنهاء مهمة في وقت قصير؟'],['האם דחית משימה בגלל חשש מכישלון?','هل أجّلت مهمة خوفًا من الفشل؟'],['האם חילקת משימה גדולה לחלקים?','هل قسّمت مهمة كبيرة إلى أجزاء؟'],['האם התקשית להחליט תחת לחץ?','هل صعب عليك اتخاذ قرار تحت الضغط؟'],['האם הרגשת עומס כשקיבלת מספר הוראות?','هل شعرت بعبء عندما تلقيت عدة تعليمات؟'],['האם בדקת שוב את עבודתך למרות לחץ הזמן?','هل راجعت عملك مرة أخرى رغم ضغط الوقت؟']]],
+[['משמעת וסמכות','الانضباط والسلطة'],[['האם איחרת למועד שנקבע מראש?','هل تأخرت عن موعد محدد مسبقًا؟'],['האם פעלת בניגוד להוראה שקיבלת?','هل تصرفت خلافًا لتعليمات تلقيتها؟'],['האם ביקשת הבהרה להוראה לא ברורה?','هل طلبت توضيحًا لتعليمات غير واضحة؟'],['האם התקשית לקבל ביקורת מממונה?','هل صعب عليك تقبّل انتقاد من مسؤول؟'],['האם שמרת על נוהל גם כשלא היה מי שיפקח?','هل التزمت بالإجراء حتى عندما لم يكن هناك من يراقب؟'],['האם שכחת לבצע משימה שהוטלה עליך?','هل نسيت تنفيذ مهمة أُوكلت إليك؟'],['האם העלית אי הסכמה עם ממונה בצורה מכבדת?','هل عبّرت عن خلاف مع مسؤول بشكل محترم؟'],['האם קראת את ההוראות לפני תחילת משימה?','هل قرأت التعليمات قبل بدء مهمة؟'],['האם הודעת מראש שלא תוכל להגיע בזמן?','هل أبلغت مسبقًا أنك لن تستطيع الوصول في الوقت؟'],['האם ביקשת אישור לפני שינוי בתוכנית העבודה?','هل طلبت موافقة قبل تغيير خطة العمل؟']]],
+[['הרגלים והתנהגות אישית','العادات والسلوك الشخصي'],[['האם השתמשת אי פעם בסמים?','هل استعملت المخدرات يومًا؟','yn'],['האם חשבת אי פעם לפגוע בעצמך?','هل فكرت يومًا في إيذاء نفسك؟','yn','sup'],['האם חשבת אי פעם לפגוע באדם אחר?','هل فكرت يومًا في إيذاء شخص آخر؟','yn'],['האם התנהגת באלימות במהלך ויכוח?','هل تصرفت بعنف أثناء جدال؟'],['האם שתית אלכוהול לפני פעילות הדורשת ריכוז?','هل شربت الكحول قبل نشاط يتطلب تركيزًا؟'],['האם נהגת ברכב כאשר היית עייף מאוד?','هل قدت سيارة وأنت متعب جدًا؟'],['האם השתתפת בפעילות שידעת שהיא מסוכנת?','هل شاركت في نشاط كنت تعرف أنه خطير؟'],['האם התעלמת מכלל בטיחות?','هل تجاهلت قاعدة سلامة؟'],['האם לקחת סיכון ללא צורך?','هل خاطرت دون حاجة؟'],['האם ביקשת סיוע כאשר התמודדת עם קושי אישי?','هل طلبت مساعدة عندما واجهت صعوبة شخصية؟']]],
+[['אחריות וקבלת החלטות','المسؤولية واتخاذ القرارات'],[['האם בדקת מידע לפני קבלת החלטה?','هل تحققت من المعلومات قبل اتخاذ قرار؟'],['האם לקחת אחריות על טעות שלך?','هل تحمّلت مسؤولية خطئك؟'],['האם דחית החלטה עד לקבלת מידע נוסף?','هل أجّلت قرارًا حتى تحصل على معلومات إضافية؟'],['האם השלמת משימה שהתחייבת לבצע?','هل أكملت مهمة التزمت بتنفيذها؟'],['האם שכחת התחייבות שנתת?','هل نسيت التزامًا قطعته؟'],['האם התייעצת לפני החלטה מורכבת?','هل استشرت قبل قرار معقّد؟'],['האם שינית החלטה בעקבות מידע חדש?','هل غيّرت قرارًا بسبب معلومات جديدة؟'],['האם הערכת את הסיכונים לפני פעולה?','هل قيّمت المخاطر قبل التصرف؟'],['האם דיווחת על תקלה שזיהית?','هل أبلغت عن عطل اكتشفته؟'],['האם תכננת מראש את סדר המשימות שלך?','هل خططت مسبقًا لترتيب مهامك؟']]],
+[['יחסי אנוש','العلاقات الإنسانية'],[['האם הקשבת לאדם שדעתו שונה משלך?','هل أصغيت لشخص رأيه مختلف عن رأيك؟'],['האם התקשית לעבוד עם אדם שלא הכרת?','هل صعب عليك العمل مع شخص لا تعرفه؟'],['האם ביקשת סליחה לאחר שפגעת במישהו?','هل اعتذرت بعد أن آذيت شخصًا؟'],['האם סייעת לעמית שהתקשה במשימה?','هل ساعدت زميلًا واجه صعوبة في مهمة؟'],['האם נמנעת משיחה בגלל אי הסכמה?','هل تجنبت حديثًا بسبب خلاف؟'],['האם ביקשת משוב על עבודתך?','هل طلبت ملاحظات على عملك؟'],['האם שיתפת פעולה במשימה קבוצתית?','هل تعاونت في مهمة جماعية؟'],['האם התקשית לקבל הצעה של אדם אחר?','هل صعب عليك قبول اقتراح من شخص آخر؟'],['האם הסברת את עמדתך בזמן מחלוקת?','هل شرحت موقفك أثناء خلاف؟'],['האם ביקשת עזרה מאדם בצוות?','هل طلبت مساعدة من شخص في الفريق؟']]],
+[['דיווח עצמי והערכת התנהגות','التقرير الذاتي وتقييم السلوك'],[['האם אתה נוהג לבדוק את עבודתך?','هل تعتاد مراجعة عملك؟'],['האם אתה נוטה לדחות משימות?','هل تميل إلى تأجيل المهام؟'],['האם אתה משתף אחרים כשאינך מבין הוראה?','هل تخبر الآخرين عندما لا تفهم تعليمات؟'],['האם אתה מתקשה להתרכז בסביבה רועשת?','هل يصعب عليك التركيز في بيئة صاخبة؟'],['האם אתה נוהג להגיע בזמן לפגישות?','هل تعتاد الوصول في الوقت إلى المواعيد؟'],['האם אתה מקבל בקלות שינוי בתוכנית?','هل تتقبل بسهولة تغييرًا في الخطة؟'],['האם אתה מתלבט לפני בחירה חשובה?','هل تتردد قبل اختيار مهم؟'],['האם אתה נוהג להודות כשאינך יודע דבר מה?','هل تعترف عادةً عندما لا تعرف شيئًا؟'],['האם אתה מתקשה לסיים משימות שגרתיות?','هل يصعب عليك إنهاء المهام الروتينية؟'],['האם אתה לומד מטעויות שעשית?','هل تتعلم من أخطاء ارتكبتها؟']]]];
+const SC4=[['אף פעם','أبدًا'],['לעיתים רחוקות','نادرًا'],['לפעמים','أحيانًا'],['לעיתים קרובות','غالبًا']],SCYN=[['כן','نعم'],['לא','لا'],['לא בטוח','غير متأكد'],['מעדיף לא להשיב בתרגול','أفضّل عدم الإجابة في التدريب']];
+let PSEL={},PCAT=0;
+function drawPers(intro){stopAll();if(intro){PSEL={};PCAT=0;
+  app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="${curTrack}">→ ${t('back')}</button><span class="pill">${idxIn('pers')||''}</span><h2>${t('pers')}</h2><p class="lead">${t('persP')}</p>
+  <div class="cards"><div><b>${t('pc1')}</b>${t('pc1p')}</div><div><b>${t('pc2')}</b>${t('pc2p')}</div><div><b>${t('pc3')}</b>${t('pc3p')}</div><div><b>${t('pc4')}</b>${t('pc4p')}</div>${curTrack==='pol'?`<div><b>${t('c5')}</b>${t('c5p')}</div>`:''}</div>
+  <button class="cta" id="pgo">${t('persGo')} ←</button></div></section>`;return}
+  const [nm,qs]=PERS[PCAT],base=PCAT*10;
+  app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="${curTrack}">→ ${t('back')}</button>
+  <div class="bar"><span>${t('part')} ${PCAT+1}/9 · <b>${nm[lang==='ar'?1:0]}</b></span><div class="prog"><i style="width:${PCAT/9*100}%"></i></div></div>
+  <p class="lead" style="font-size:14px">${t('persNote')}</p>
+  <div class="plist">${qs.map((q,i)=>{const n=base+i+1,sc=q[2]==='yn'?SCYN:SC4;return`<div class="pq"><b>${n}. ${q[0]}</b>${lang==='ar'?`<small>${q[1]}</small>`:''}
+    <div class="scale">${sc.map((o,j)=>`<button class="sopt" data-pq="${n}" data-v="${j}" aria-pressed="${PSEL[n]===j}">${o[0]}${lang==='ar'?`<small>${o[1]}</small>`:''}</button>`).join('')}</div>
+    ${q[3]==='sup'?`<p class="sup">${t('supNote')}</p>`:''}</div>`}).join('')}</div>
+  <div class="row" style="margin-top:16px">${PCAT>0?`<button class="ghost" id="pprev">${t('prevP')}</button>`:''}<button class="cta" id="pnext">${PCAT<8?t('nextP'):t('finish')} ←</button></div></div></section>`}
+function persEnd(){PSEL={};store.log('pers',100,'learn');
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><h2>${t('persDoneH')}</h2><p class="lead">${t('persDoneP')}</p>
+  <h3>${t('pairsH')}</h3><p class="lead">${t('pairsP')}</p><div class="mist">${[[2,62],[41,85],[36,82],[46,65],[7,88],[42,45]].map(([a,b])=>{const q=n=>PERS[Math.floor((n-1)/10)][1][(n-1)%10];return`<div><b>${a}. ${q(a)[0]}</b><b>${b}. ${q(b)[0]}</b>${lang==='ar'?`<small>${q(a)[1]} · ${q(b)[1]}</small>`:''}</div>`}).join('')}</div>
+  <div class="row" style="margin-top:18px"><button class="cta" data-go="${curTrack}">${t('toTrack')}</button><button class="ghost" data-go="s5">${t('s5')}</button></div></div></div></section>`;window.scrollTo(0,0)}
+
+/* ---------- signs & divided attention (spec) ---------- */
+const TRI=(inner)=>`<svg viewBox="0 0 64 60"><polygon points="32,4 61,55 3,55" fill="#fff" stroke="#e63946" stroke-width="6" stroke-linejoin="round"/>${inner}</svg>`;
+const SG={
+train:TRI('<rect x="17" y="30" width="26" height="12" rx="2" fill="#14212b"/><rect x="34" y="24" width="9" height="8" fill="#14212b"/><rect x="21" y="25" width="4" height="6" fill="#14212b"/><circle cx="22" cy="45" r="3" fill="#14212b"/><circle cx="38" cy="45" r="3" fill="#14212b"/><rect x="14" y="48" width="34" height="2" fill="#14212b"/>'),
+slip:TRI('<rect x="23" y="27" width="18" height="9" rx="3" fill="#14212b" transform="rotate(-12 32 31)"/><circle cx="25" cy="38" r="2.5" fill="#14212b"/><circle cx="38" cy="35" r="2.5" fill="#14212b"/><path d="M20 49c3-4 5 0 8-4M30 50c3-4 5 0 8-4" stroke="#14212b" stroke-width="2" fill="none"/>'),
+light:TRI('<rect x="26" y="20" width="12" height="30" rx="3" fill="#14212b"/><circle cx="32" cy="26" r="3.2" fill="#e63946"/><circle cx="32" cy="35" r="3.2" fill="#e9a400"/><circle cx="32" cy="44" r="3.2" fill="#1f9d55"/>'),
+noent:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#e63946" stroke="#fff" stroke-width="3"/><rect x="12" y="27" width="40" height="10" fill="#fff"/></svg>'};
+const SGK=['train','slip','light','noent'],SGKEY={R:{train:8,slip:6,light:7,noent:9},L:{train:1,slip:4,light:2,noent:3}};
+const SGN={train:['רכבת','قطار'],slip:['זהירות, כביש מחליק','احذر طريق زلق'],light:['רמזור','إشارة ضوئية'],noent:['אין כניסה','ممنوع الدخول']};
+let G=null,gLegend=true;
+function legendHTML(side){return SGK.map(k=>`<span class="lg">${SG[k]}<b>${SGKEY[side][k]}</b></span>`).join('')}
+function drawGameIntro(){stopAll();app.innerHTML=`<section class="sec"><div class="wrap">
+  <button class="back" data-go="${curTrack}">→ ${t('back')}</button><span class="pill">${idxIn('s4')||''}</span><h2>${t('s4')}</h2><p class="lead">${t('s4d')}</p>
+  <div class="box"><h3>${t('gRules')}</h3><p>${t('gR1')}</p>
+  <table class="kt"><thead><tr><th>${t('gSign')}</th><th>${t('gRk')}</th><th>${t('gLk')}</th></tr></thead><tbody>${SGK.map(k=>`<tr><td><span class="kti">${SG[k]}</span>${SGN[k][lang==='ar'?1:0]}</td><td>${SGKEY.R[k]}</td><td>${SGKEY.L[k]}</td></tr>`).join('')}</tbody></table>
+  <p class="lead">${t('gR2')}</p><label class="tg"><input type="checkbox" id="glg" ${gLegend?'checked':''}> ${t('gLeg')}</label>
+  <div class="row" style="margin-top:12px"><button class="cta" id="gstart">${t('gStart')}</button></div></div></div></section>`;
+  $('#glg').addEventListener('change',e=>{gLegend=e.target.checked})}
+function startGame(dur=120000){stopAll();
+  const pad=side=>`<div class="kp">${(side==='L'?[1,2,3,4]:[6,7,8,9]).map(d=>`<button class="pad" data-key="${d}">${d}</button>`).join('')}</div>`;
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="bar gbar"><b>${SIM?`${t('part')} ${SIM.idx+1}/${SIM.secs.length} · `:''}${t('s4')}</b><span class="pill" id="glv" style="margin:0">1/8</span><div class="prog"><i id="gp" style="width:0%"></i></div><span class="tm" id="gtm">${fmt(dur/1000)}</span></div>
+  <div class="arena" id="arena"><div class="lane" id="laneL"><span class="lbl">${t('sL')}</span></div><div class="lane" id="laneR"><span class="lbl">${t('sR')}</span></div></div>
+  ${gLegend?`<div class="legs"><div class="leg">${legendHTML('L')}</div><div class="leg">${legendHTML('R')}</div></div>`:''}
+  <div class="pads2">${pad('L')}${pad('R')}</div></div></section>`;
+  const t0=performance.now(),H=$('#arena').clientHeight,lvlMs=dur/8;let raf=0,alive=true;
+  const st={L:{ok:0,err:0,miss:0,rts:[]},R:{ok:0,err:0,miss:0,rts:[]}},cur={L:null,R:null};
+  const fallMs=lv=>6000-(lv-1)*(3600/7);
+  function spawn(side,now,delay=0){const type=pick(SGK.filter(k=>!cur[side]||k!==cur[side].type||Math.random()<.3)),el=document.createElement('div');el.className='sign';el.innerHTML=SG[type];$('#lane'+side).appendChild(el);
+    const lv=Math.min(8,Math.floor((now-t0)/lvlMs)+1);cur[side]={type,el,born:now+delay,fall:fallMs(lv)};el.style.top='-70px'}
+  function flash(el,c){el.classList.add(c);setTimeout(()=>el.remove(),180)}
+  function loop(now){if(!alive)return;const e=now-t0;if(e>=dur){finish();return}
+    const lv=Math.min(8,Math.floor(e/lvlMs)+1);$('#glv').textContent=lv+'/8';
+    for(const side of ['L','R']){const c=cur[side];if(!c){spawn(side,now,side==='R'?400:0);continue}const p=(now-c.born)/c.fall;if(p<0)continue;c.el.style.top=(p*(H+70)-70)+'px';
+      if(p>=1){st[side].miss++;flash(c.el,'fa');cur[side]=null}}
+    $('#gp').style.width=(e/dur*100)+'%';$('#gtm').textContent=fmt(Math.ceil((dur-e)/1000));raf=requestAnimationFrame(loop)}
+  function press(d){d=+d;const side=d<=4?'L':d>=6?'R':null;if(!side)return;const c=cur[side],now=performance.now();if(!c||now<c.born)return;
+    if(SGKEY[side][c.type]===d){st[side].ok++;st[side].rts.push(now-c.born);flash(c.el,'hit');cur[side]=null}else{st[side].err++;c.el.classList.add('shake');setTimeout(()=>c.el.classList.remove('shake'),200)}}
+  function finish(){alive=false;cancelAnimationFrame(raf);G=null;
+    const tot=s=>s.ok+s.err+s.miss,all={ok:st.L.ok+st.R.ok,err:st.L.err+st.R.err,miss:st.L.miss+st.R.miss},rts=st.L.rts.concat(st.R.rts);
+    const acc=tot(all)?Math.round(all.ok/tot(all)*100):0,rt=rts.length?Math.round(rts.reduce((a,b)=>a+b,0)/rts.length):0;
+    if(SIM){simNext({s:'s4',pct:acc,ok:all.ok,n:tot(all)});return}store.set('s4',acc);store.log('s4',acc,'test');
+    app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><h2>${t('resH')}</h2>
+    <div class="stats"><div class="stat"><b>${acc}%</b><span>${t('acc')}</span></div><div class="stat"><b>${rt} <small>${t('ms')}</small></b><span>${t('rt')}</span></div></div>
+    <table class="kt"><thead><tr><th></th><th>${t('gOk')}</th><th>${t('gErr')}</th><th>${t('miss')}</th></tr></thead><tbody>${['R','L'].map(s=>`<tr><td><b>${t(s==='R'?'sR':'sL')}</b></td><td>${st[s].ok}</td><td>${st[s].err}</td><td>${st[s].miss}</td></tr>`).join('')}</tbody></table>
+    <p class="lead">${t('gExplain')}</p>
+    <div class="row"><button class="cta" id="gstart">${t('again')}</button><button class="ghost" data-go="${curTrack}">${t('toTrack')}</button></div></div></div></section>`}
+  G={press,stop(){alive=false;cancelAnimationFrame(raf);G=null}};raf=requestAnimationFrame(loop)}
+
+/* ---------- story writing (3 pictures) ---------- */
+let storyI=0;
+function stDraft(){try{return JSON.parse(localStorage.getItem('er_story3')||'{}')}catch(e){return{}}}
+function drawStory(){stopAll();const cnt=s=>s.trim()?s.trim().split(/\s+/).length:0,d=stDraft(),cur=d[storyI]||'';
   app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="${curTrack}">→ ${t('back')}</button><span class="pill">${idxIn('s6')||''}</span><h2>${t('storyH')}</h2><p class="lead">${t('storyP')}</p>
-  <div class="scenes">${SCN.map((s,i)=>`<figure>${s}${t('img')} ${i+1}</figure>`).join('')}</div>
-  <div class="box"><h3>${t('linkW')}</h3><div class="words">${LINKW.map(w=>`<span>${w[0]}${lang==='ar'?` · ${w[1]}`:''}</span>`).join('')}</div>
-  <div class="bar"><button class="ghost" id="st">${t('startT')}</button><span class="tm" id="tm">15:00</span><span id="wc" style="color:var(--mute)">${T[lang].wordsN(cnt(draft))}</span></div>
-  <textarea id="story" dir="rtl" lang="he" aria-label="${t('storyH')}">${esc(draft)}</textarea><small style="color:var(--mute)">${t('saved')} · ${t('aiSoon')}</small>
+  <div class="tabs">${[0,1,2].map(i=>`<button class="tab" data-st="${i}" aria-pressed="${i===storyI}">${t('img')} ${i+1}${d[i]&&d[i].trim()?' ✓':''}</button>`).join('')}</div>
+  <figure class="simg"><img src="story${storyI+1}.webp" alt="${t('img')} ${storyI+1}" loading="lazy"></figure>
+  <div class="box"><div class="cards" style="margin-top:0"><div><b>${t('stB')}</b>${t('stBp')}</div><div><b>${t('stN')}</b>${t('stNp')}</div><div><b>${t('stA')}</b>${t('stAp')}</div></div>
+  <h3>${t('linkW')}</h3><div class="words">${LINKW.map(w=>`<span>${w[0]}${lang==='ar'?` · ${w[1]}`:''}</span>`).join('')}</div>
+  <div class="bar"><button class="ghost" id="st">${t('startT')}</button><span class="tm" id="tm">15:00</span><span id="wc" style="color:var(--mute)">${T[lang].wordsN(cnt(cur))}</span></div>
+  <textarea id="story" dir="rtl" lang="he" aria-label="${t('storyH')}">${esc(cur)}</textarea><small style="color:var(--mute)">${t('saved')} · ${t('stNote')}</small>
   <h3 style="margin-top:20px">${t('chkH')}</h3><div class="chk">${['k1','k2','k3','k4','k5','k6'].map(k=>`<label><input type="checkbox">${t(k)}</label>`).join('')}</div></div></div></section>`;
-  $('#story').addEventListener('input',e=>{draft=e.target.value;$('#wc').textContent=T[lang].wordsN(cnt(draft));try{localStorage.setItem('er_story',draft)}catch(_){}});
+  $('#story').addEventListener('input',e=>{const d2=stDraft();d2[storyI]=e.target.value;$('#wc').textContent=T[lang].wordsN(cnt(e.target.value));try{localStorage.setItem('er_story3',JSON.stringify(d2))}catch(_){}});
   $('#st').addEventListener('click',()=>{clearInterval(tick);const t0=Date.now();tick=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(tick);return}const left=900-Math.floor((Date.now()-t0)/1000);el.textContent=fmt(Math.max(0,left));el.classList.toggle('low',left<=60);if(left<=0)clearInterval(tick)},500)})}
 
 /* ---------- Stage 5 intro ---------- */
@@ -578,14 +873,17 @@ function drawQ5Intro(){stopAll();app.innerHTML=`<section class="sec"><div class=
   <button class="cta" data-again="s5" data-mode="learn">${t('q5Go')} ←</button></div></section>`}
 
 /* ---------- tracks ---------- */
-const TRACKS={
-ips:{mods:['s1','s2','s3','s4','s5','s6'],diag:[{s:'s1',n:6,lim:240},{s:'s2',n:4,lim:180},{s:'s3',n:10,lim:75},{s:'s4',dur:30000}],full:[{s:'s1',n:20,lim:720},{s:'s2',n:10,lim:420},{s:'s3',n:30,lim:150},{s:'s4',dur:60000}]},
-pol:{mods:['s1','va','s2','s3','s5','iv'],diag:[{s:'s1',n:6,lim:240},{s:'va',n:6,lim:180},{s:'s2',n:4,lim:180},{s:'s3',n:10,lim:75}],full:[{s:'s1',n:20,lim:720},{s:'va',n:15,lim:450},{s:'s2',n:10,lim:420},{s:'s3',n:30,lim:150}]},
-mgb:{mods:['va','qm','ns','ins','s2','vo','fit'],diag:[{s:'va',n:6,lim:180},{s:'qm',n:6,lim:240},{s:'ins',n:6,lim:180},{s:'s2',n:4,lim:180}],full:[{s:'va',n:15,lim:450},{s:'qm',n:12,lim:540},{s:'ns',n:8,lim:360},{s:'ins',n:15,lim:450},{s:'s2',n:10,lim:420}]},
-fire:{mods:['s1','s4','fk','vo','fit','iv'],diag:[{s:'s1',n:6,lim:240},{s:'s4',dur:30000},{s:'fk',n:6,lim:180},{s:'vo',n:6,lim:150}],full:[{s:'s1',n:15,lim:600},{s:'s4',dur:60000},{s:'fk',n:15,lim:450},{s:'vo',n:15,lim:360}]}};
+/* ---------- tracks ---------- */
+const CH_A=[['chMath',['ma']],['chHeb',['hb']],['chShape',['s2']],['chDiag',['s3','mem','s4']],['chPers',['pers','s5']],['chStory',['s6']]];
+const SIM_A={diag:[{s:'ma',n:8,lim:480},{s:'hb',n:8,lim:420},{s:'s2',n:6,lim:360},{s:'s3',n:10,lim:120},{s:'s4',dur:60000}],full:[{s:'ma',n:30,lim:1500},{s:'hb',n:30,lim:1200},{s:'s2',n:30,lim:1200},{s:'s3',n:30,lim:300},{s:'s4',dur:120000}]};
+const TRACKS={ips:{ch:CH_A,...SIM_A},pol:{ch:CH_A,...SIM_A},mgb:{ch:CH_A,...SIM_A},
+fire:{ch:[['chFm',['fm']],['chFh',['fh']],['chEn',['en']],['chFs',['s2h']],['chSp',['sp']],['chMc',['mc']]],
+ diag:[{s:'fm',n:5,lim:300},{s:'fh',n:5,lim:240},{s:'en',n:4,lim:240},{s:'s2h',n:4,lim:300},{s:'sp',n:5,lim:150},{s:'mc',n:4,lim:240}],
+ full:[{s:'fm',n:20,lim:1200},{s:'fh',n:20,lim:1000},{s:'en',n:10,lim:600},{s:'s2h',n:15,lim:900},{s:'sp',n:20,lim:400},{s:'mc',n:10,lim:600}]}};
+for(const k in TRACKS)TRACKS[k].mods=TRACKS[k].ch.flatMap(c=>c[1]);
 let curTrack='ips';try{curTrack=localStorage.getItem('er_track')||'ips'}catch(e){}
 if(!TRACKS[curTrack])curTrack='ips';
-const SCORED=id=>!!CFG[id]&&id!=='s5'||id==='s4';
+const SCORED=id=>!!CFG[id]&&id!=='s5'&&id!=='mem'||id==='s4'||id==='mem';
 const idxIn=id=>TRACKS[curTrack].mods.indexOf(id)+1;
 const simKey=k=>`${k}-${curTrack}`;
 
@@ -637,10 +935,11 @@ function drawHome(){stopAll();app.innerHTML=`
 function drawTrack(tr){stopAll();curTrack=tr;try{localStorage.setItem('er_track',tr)}catch(e){}const b=store.get();
   app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="">→ ${t('back')}</button><h2>${t('trk')} ${t(tr)}</h2><p class="lead">${t(tr+'P')}</p>
   <div class="acts"><button class="act a1" data-go="diag"><b>${t('diagH')}</b><small>${t('diagS')}</small></button><button class="act" data-go="full"><b>${t('fullH')}</b><small>${t('fullS')}</small></button><button class="act" data-go="me"><b>${t('meH')}</b><small>${t('meS')}</small></button><button class="act" data-go="plans"><b>${t('plH')}</b><small>${t('plS')}</small></button></div>
-  <div class="stages">${TRACKS[tr].mods.map((id,i)=>{const v=b[id];return`<button class="stage" data-go="${id}"><span class="n">${i+1}</span><span><b>${t(id)}</b><small>${t(id+'d')}</small></span>${SCORED(id)?`<span class="best ${v>=80?'g':''}">${v!==undefined?`${t('best')}: ${v}%`:t('notYet')}</span>`:''}</button>`}).join('')}</div></div></section>`}
+  ${(()=>{let n=0;return TRACKS[tr].ch.map(([ck,ms])=>`<h3 class="chh">${t(ck)}</h3><div class="stages">${ms.map(id=>{n++;const v=b[id];return`<button class="stage" data-go="${id}"><span class="n">${n}</span><span><b>${t(id)}</b><small>${t(id+'d')}</small></span>${SCORED(id)?`<span class="best ${v>=80?'g':''}">${v!==undefined?`${t('best')}: ${v}%`:t('notYet')}</span>`:''}</button>`}).join('')}</div>`).join('')})()}
+  <p class="note" style="border:0;padding-top:16px">${t(tr==='fire'?'srcFire':'srcA')}</p></div></section>`}
 function drawStage(s){stopAll();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="${curTrack}">→ ${t('back')}</button><span class="pill">${idxIn(s)||''}</span><h2>${t(s)}</h2><p class="lead">${t(s+'d')}</p>
   <div class="modes"><button class="mode" data-again="${s}" data-mode="learn"><b>${t('learn')}</b><span>${t('learnD')}</span></button><button class="mode t" data-again="${s}" data-mode="test"><b>${t('test')}</b><span>${t('testD')} (${CFG[s].n} · ${fmt(CFG[s].lim)})</span></button></div></div></section>`}
-function drawModule(id){if(id==='s4')drawGameIntro();else if(id==='s5')drawQ5Intro();else if(id==='s6')drawStory();else if(id==='fit')drawFit();else if(id==='iv')drawIv();else drawStage(id)}
+function drawModule(id){if(id==='pers')drawPers(true);else if(id==='s4')drawGameIntro();else if(id==='s5')drawQ5Intro();else if(id==='s6')drawStory();else if(id==='fit')drawFit();else if(id==='iv')drawIv();else drawStage(id)}
 
 /* ---------- simulations ---------- */
 let SIM=null;
@@ -652,7 +951,7 @@ function drawSimIntro(kind){stopAll();SIM=null;const secs=TRACKS[curTrack][kind]
 function simStart(kind){SIM={kind,secs:TRACKS[curTrack][kind],idx:0,res:[]};simSection()}
 function simSection(){const x=SIM.secs[SIM.idx];stopAll();
   app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><p class="pill">${simName(SIM.kind)} · ${t('part')} ${SIM.idx+1}/${SIM.secs.length}</p><h2>${t(x.s)}</h2>
-  <p class="lead">${t(x.s+'d')}</p>${x.s==='s4'?`<div class="rules"><div class="rule">${SIG.stop}<span>${t('gR1')}</span></div><div class="rule">${SIG.noentry}<span>${t('gR2')}</span></div></div><p class="lead">${t('gR3')}</p>`:''}
+  <p class="lead">${t(x.s+'d')}</p>${x.s==='s4'?`<table class="kt"><thead><tr><th>${t('gSign')}</th><th>${t('gRk')}</th><th>${t('gLk')}</th></tr></thead><tbody>${SGK.map(k=>`<tr><td><span class="kti">${SG[k]}</span>${SGN[k][lang==='ar'?1:0]}</td><td>${SGKEY.R[k]}</td><td>${SGKEY.L[k]}</td></tr>`).join('')}</tbody></table>`:''}
   <p><b>${x.n?`${x.n} ${t('qs')} · `:''}${fmt(x.lim||x.dur/1000)}</b></p><button class="cta" id="simgo">${t('startPart')} ←</button></div></div></section>`}
 function simRun(){const x=SIM.secs[SIM.idx];if(x.s==='s4')startGame(x.dur);else startQuiz(x.s,'test',{n:x.n,lim:x.lim});window.scrollTo(0,0)}
 function simNext(r){SIM.res.push(r);SIM.idx++;if(SIM.idx<SIM.secs.length){simSection();return}
@@ -686,7 +985,7 @@ let authState='pending';
 function route(){const h=location.hash.slice(1);Q=null;SIM=null;
   if(authState==='pending'){app.innerHTML=`<section class="login"><div class="wrap"><p>${t('loading')}</p></div></section>`;return}
   if(authState==='out'){drawLogin();return}
-  if(TRACKS[h])drawTrack(h);else if(h==='me')drawMe();else if(h==='plans')drawPlans();else if(h==='diag'||h==='full')drawSimIntro(h);else if(t(h)!==undefined&&(CFG[h]||['s4','s6','fit','iv'].includes(h)))drawModule(h);else drawHome();
+  if(TRACKS[h])drawTrack(h);else if(h==='me')drawMe();else if(h==='plans')drawPlans();else if(h==='diag'||h==='full')drawSimIntro(h);else if(t(h)!==undefined&&(CFG[h]||['s4','s6','fit','iv','pers'].includes(h)))drawModule(h);else drawHome();
   window.scrollTo(0,0)}
 function setLang(l){lang=l;try{localStorage.setItem('er_lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));drawAuth();$('#foot').textContent=t('foot');
   if(Q)drawQ();else if(!G)route()}
@@ -703,10 +1002,16 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
   if(el.dataset.k!==undefined&&Q){choose(+el.dataset.k);return}
   if(el.id==='nx'){advance();return}
   if(el.id==='gstart'){startGame();return}
+  if(el.dataset.key&&G){G.press(el.dataset.key);return}
+  if(el.id==='pgo'){drawPers(false);window.scrollTo(0,0);return}
+  if(el.dataset.pq){PSEL[el.dataset.pq]=+el.dataset.v;el.parentNode.querySelectorAll('.sopt').forEach(b=>b.setAttribute('aria-pressed',b===el));return}
+  if(el.id==='pnext'){if(PCAT<8){PCAT++;drawPers(false);window.scrollTo(0,0)}else persEnd();return}
+  if(el.id==='pprev'){PCAT--;drawPers(false);window.scrollTo(0,0);return}
+  if(el.dataset.st!==undefined){storyI=+el.dataset.st;drawStory();return}
   if(el.dataset.sim){simStart(el.dataset.sim);return}
   if(el.id==='simgo'){simRun();return}
-  if(el.dataset.pad&&G){G.press(el.dataset.pad)}});
-document.addEventListener('keydown',e=>{if(G&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();G.press(e.key==='ArrowLeft'?'L':'R')}});
+});
+document.addEventListener('keydown',e=>{if(G&&/^[1-46-9]$/.test(e.key)){e.preventDefault();G.press(e.key)}});
 function go(h){stopAll();Q=null;SIM=null;if(location.hash.slice(1)===h)route();else location.hash=h}
 window.addEventListener('hashchange',route);
 /* ---------- cloud bridge (firebase.js) ---------- */
