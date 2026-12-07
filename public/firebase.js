@@ -1,7 +1,7 @@
 // Firebase: Google sign-in + saving each user's best scores to Firestore.
 // If Auth or Firestore are not enabled yet, the site keeps working with local storage only.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -15,6 +15,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+auth.languageCode = "he";
 const db = getFirestore(app);
 let uid = null;
 
@@ -22,6 +23,7 @@ window.erCloud = {
   // Returns null on success, or an error code.
   async signIn() {
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     try { await signInWithPopup(auth, provider); return null; }
     catch (e) {
       if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
@@ -33,6 +35,25 @@ window.erCloud = {
     }
   },
   async signOut() { await signOut(auth); },
+  // Email + password. Each returns null on success, or an error code.
+  async signUpEmail(name, email, password) {
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      if (name) {
+        await updateProfile(cred.user, { displayName: name });
+        window.erApp?.onUser({ name: name.split(" ")[0] }, null);
+      }
+      return null;
+    } catch (e) { return e.code || "error"; }
+  },
+  async signInEmail(email, password) {
+    try { await signInWithEmailAndPassword(auth, email, password); return null; }
+    catch (e) { return e.code || "error"; }
+  },
+  async resetPassword(email) {
+    try { await sendPasswordResetEmail(auth, email); return null; }
+    catch (e) { return e.code || "error"; }
+  },
   async save(best) {
     if (!uid) return;
     try { await setDoc(doc(db, "users", uid), { best, updatedAt: serverTimestamp() }, { merge: true }); }
