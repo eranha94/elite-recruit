@@ -1,7 +1,7 @@
 // Firebase: Google sign-in + saving each user's best scores to Firestore.
 // If Auth or Firestore are not enabled yet, the site keeps working with local storage only.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -19,9 +19,18 @@ const db = getFirestore(app);
 let uid = null;
 
 window.erCloud = {
+  // Returns null on success, or an error code.
   async signIn() {
-    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-    catch (e) { console.warn("sign-in failed", e.code || e); }
+    const provider = new GoogleAuthProvider();
+    try { await signInWithPopup(auth, provider); return null; }
+    catch (e) {
+      if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
+        try { await signInWithRedirect(auth, provider); return null; } catch (e2) { return e2.code || "error"; }
+      }
+      if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return null;
+      console.warn("sign-in failed", e.code || e);
+      return e.code || "error";
+    }
   },
   async signOut() { await signOut(auth); },
   async save(best) {
