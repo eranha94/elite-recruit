@@ -146,6 +146,17 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .sopt[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent)}
 @media(max-width:520px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sup{margin:10px 0 0;font-size:14px;background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:10px;padding:8px 10px}
+.lt2{color:#fff;border-color:#ffffff55}
+.eyebrow{font-weight:700;color:#ffb3b9;margin:0 0 10px;font-size:15px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.vtxt{font-size:18px;line-height:1.75;max-width:62ch;margin:8px 0 0}
+.vquote{background:var(--road);color:#fff;border-radius:18px;padding:24px;display:grid;gap:6px}
+.vquote b{font-size:56px;line-height:1;color:#ffb3b9}.vquote span{color:#c9d6df}
+.vband{background:var(--soft)}
+.vtr{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.vtr span{background:var(--card);border:2px solid var(--road);border-radius:999px;padding:8px 16px;font-weight:700}
+.vfeat div{border-top-color:var(--red)}
+.vcards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(max-width:700px){.vgrid{grid-template-columns:1fr}}
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px}
 </style>
 <main id="app" aria-live="polite"></main>
@@ -313,6 +324,17 @@ k1:'כתבתי מה קרה לפני האירוע',k2:'תיארתי מה קורה
 ipsS:'מסלול א׳ · 6 פרקים',polS:'מסלול א׳ · 6 פרקים',mgbS:'מסלול א׳ · 6 פרקים',fireS:'6 פרקים · כולל אנגלית ומכנית',stagesW:'שלבים',
 ipsP:'שב״ס, משטרה ומג״ב חולקים בשלב זה את אותו מסלול הכנה (מסלול א׳).',polP:'שב״ס, משטרה ומג״ב חולקים בשלב זה את אותו מסלול הכנה (מסלול א׳). במשטרה השלב הראשון הוא שאלון התאמה תעסוקתית.',mgbP:'שב״ס, משטרה ומג״ב חולקים בשלב זה את אותו מסלול הכנה (מסלול א׳).',
 fireP:'מתמטיקה, עברית, אנגלית, צורות, זריזות ודיוק וחשיבה מכנית — לפי עדויות מועמדים.',
+vLink:'החזון שלנו',vEye:'החזון של Elite Recruit',vJoin:'להצטרפות ולהתחלת תרגול',
+vLead:'פלטפורמה דיגיטלית עצמאית להכנה למבחני המיון והגיוס של שירות בתי הסוהר, משטרת ישראל, מג״ב וכבאות והצלה.',
+vIdeaH:'הרעיון',vIdea:'המטרה היא להנגיש את הידע שעוזר לעבור את מבחני המיון — באמצעות קורסים מקצועיים, תרגול וליווי, במחיר נגיש. לא עוד מאגר שאלות, אלא דרך מסודרת לשפר מיומנויות: להבין את ההוראות, לתרגל בהדרגה ולהגיע ליום המבחן מוכנים.',
+vFounder:'מועמדים שהמייסד מספר שסייע להם בעבר לעבור את המבחנים ולהתגייס. מהניסיון הזה נולד המיזם.',
+vForH:'למי זה מיועד',vFor:'לכל מועמד ומועמדת — ובדגש על צעירים מהעדה הדרוזית ודוברי ערבית, שמתקשים בשפה העברית או במבחנים ממוחשבים. בשבילם כל הסבר קיים גם בערבית.',
+vAdvH:'מה מבדל אותנו',vAdvP:'שיפור מיומנויות — ולא רק מאגר שאלות.',
+vA1:'עברית וערבית',vA1p:'כל ההסברים בשתי השפות, כדי להבין את ההוראות ולא רק לנחש.',vA2:'הסברים בשפה פשוטה',vA2p:'כל תשובה מגיעה עם הסבר קצר: למה זו התשובה, ואיך פותרים מהר.',
+vA3:'תרגול הדרגתי',vA3p:'מתחילים בלי שעון ועם משוב מיידי, ועוברים בהדרגה למצב מבחן.',vA4:'סימולציות',vA4p:'משחק תמרורים, מבחן דיוק וסימולציות מלאות עם שעון — כמו ביום האמת.',
+vA5:'מעקב אישי',vA5p:'אזור אישי עם ציונים, היסטוריה והמלצה על מה לתרגל עכשיו.',vA6:'מחיר נגיש',vA6p:'מתחילים בחינם, וממשיכים לתרגול מלא בחבילה במחיר נגיש.',
+vPrinH:'העקרונות שלנו',vP1:'עצמאיים',vP1p:'האתר אינו קשור לגופים המגייסים ואינו מבטיח קבלה לשירות.',vP2:'תוכן מקורי',vP2p:'כל השאלות נכתבות לתרגול ואינן לקוחות מהמבחנים הרשמיים.',
+vP3:'כנות בשאלונים',vP3p:'אנחנו מכינים להבין את השאלות — לא לשנן תשובות או להסתיר מידע.',vP4:'פרטיות',vP4p:'לא אוספים מידע אישי רגיש. תשובות לשאלוני האישיות לא נשמרות.',
 foot:'Elite Recruit הוא אתר הכנה עצמאי, שאינו קשור לשב״ס, למשטרת ישראל, למג״ב, לכבאות והצלה או לגופי הביטחון, ואינו מבטיח קבלה. מבנה השלבים מבוסס על ניסיון ולא על מפרט רשמי. אבטיפוס — כל השאלות נוצרות אוטומטית לתרגול ואינן שאלות מבחן אמיתיות.'},
 ar:{tag:'نستعد. ننجح. نتجنّد.',heroP:'تدريب وتحضير لامتحانات القبول في مصلحة السجون والشرطة والأجهزة الأمنية — بالعبرية والعربية، خطوة بخطوة.',start:'ابدأ التدريب',tracksH:'اختر مسارًا',tracksP:'كل مسار مبني حسب مراحل الامتحان، مع تمارين ومحاكاة ومتابعة للتقدم.',soon:'قريبًا',open:'متاح للتدريب',
 ips:'مصلحة السجون',pol:'شرطة إسرائيل',mgb:'حرس الحدود',fire:'الإطفاء والإنقاذ',ipsS:'6 مراحل · تمارين ومحاكاة',polS:'مسار تحضير لامتحانات التجنيد',mgbS:'مسار تحضير لحرس الحدود',fireS:'مسار تحضير للإطفاء والإنقاذ',
@@ -379,6 +401,17 @@ k1:'كتبت ماذا حدث قبل الحدث',k2:'وصفت ماذا يحدث �
 ipsS:'المسار أ · 6 فصول',polS:'المسار أ · 6 فصول',mgbS:'المسار أ · 6 فصول',fireS:'6 فصول · يشمل الإنجليزية والميكانيكا',stagesW:'مراحل',
 ipsP:'مصلحة السجون والشرطة وحرس الحدود تتشارك حاليًا مسار التحضير نفسه (المسار أ).',polP:'مصلحة السجون والشرطة وحرس الحدود تتشارك حاليًا مسار التحضير نفسه (المسار أ). في الشرطة المرحلة الأولى هي استبيان الملاءمة المهنية.',mgbP:'مصلحة السجون والشرطة وحرس الحدود تتشارك حاليًا مسار التحضير نفسه (المسار أ).',
 fireP:'رياضيات، عبرية، إنجليزية، أشكال، سرعة ودقة وتفكير ميكانيكي — حسب شهادات المرشحين.',
+vLink:'رؤيتنا',vEye:'رؤية Elite Recruit',vJoin:'انضم وابدأ التدريب',
+vLead:'منصة رقمية مستقلة للتحضير لامتحانات الفرز والتجنيد في مصلحة السجون، شرطة إسرائيل، حرس الحدود والإطفاء والإنقاذ.',
+vIdeaH:'الفكرة',vIdea:'الهدف هو إتاحة المعرفة التي تساعد على اجتياز امتحانات الفرز — عبر دورات مهنية، تدريب ومرافقة، بسعر في متناول اليد. ليس مجرد بنك أسئلة، بل طريقة منظمة لتحسين المهارات: فهم التعليمات، التدرّب تدريجيًا والوصول إلى يوم الامتحان بجاهزية.',
+vFounder:'مرشحًا يقول المؤسس إنه ساعدهم في الماضي على اجتياز الامتحانات والتجنّد. من هذه التجربة وُلد المشروع.',
+vForH:'لمن هذا المشروع',vFor:'لكل مرشح ومرشحة — مع تركيز على الشباب من الطائفة الدرزية والناطقين بالعربية الذين يواجهون صعوبة في اللغة العبرية أو في الامتحانات المحوسبة. لهم كل شرح موجود بالعربية أيضًا.',
+vAdvH:'ما الذي يميّزنا',vAdvP:'تحسين المهارات — وليس مجرد بنك أسئلة.',
+vA1:'العبرية والعربية',vA1p:'كل الشروحات باللغتين، لتفهم التعليمات ولا تخمّن فقط.',vA2:'شرح بلغة بسيطة',vA2p:'كل إجابة مع شرح قصير: لماذا هذه هي الإجابة، وكيف نحلّ بسرعة.',
+vA3:'تدريب تدريجي',vA3p:'نبدأ بدون ساعة ومع ملاحظات فورية، وننتقل تدريجيًا إلى وضع الامتحان.',vA4:'محاكاة',vA4p:'لعبة الإشارات، امتحان الدقة ومحاكاة كاملة مع ساعة — كما في اليوم الحقيقي.',
+vA5:'متابعة شخصية',vA5p:'منطقة شخصية مع العلامات، السجل وتوصية بما يجب التدرب عليه الآن.',vA6:'سعر في متناول اليد',vA6p:'نبدأ مجانًا، ونكمل التدريب الكامل بباقة بسعر مناسب.',
+vPrinH:'مبادئنا',vP1:'مستقلون',vP1p:'الموقع غير تابع للجهات المجنِّدة ولا يضمن القبول للخدمة.',vP2:'محتوى أصلي',vP2p:'كل الأسئلة مكتوبة للتدريب وليست مأخوذة من الامتحانات الرسمية.',
+vP3:'الصدق في الاستبيانات',vP3p:'نحضّرك لفهم الأسئلة — لا لحفظ الإجابات أو إخفاء المعلومات.',vP4:'الخصوصية',vP4p:'لا نجمع معلومات شخصية حساسة. إجابات استبيانات الشخصية لا تُحفظ.',
 foot:'Elite Recruit موقع تحضير مستقل، غير تابع لمصلحة السجون أو شرطة إسرائيل أو حرس الحدود أو الإطفاء والإنقاذ أو الأجهزة الأمنية، ولا يضمن القبول. مبنى المراحل يعتمد على التجربة وليس على مواصفات رسمية. نموذج أولي — كل الأسئلة تُنشأ تلقائيًا للتدريب وليست أسئلة امتحان حقيقية.'}
 };
 let lang='he';
@@ -928,7 +961,7 @@ ${[0,1,2,3,4].map(i=>{const y=60+i*i*10+i*28,h=8+i*5,w=3+i*2.2;return`<rect x="$
 <g transform="translate(335 100)"><rect x="-2" y="20" width="4" height="56" fill="#9db0bd"/><g transform="translate(-15 -12) scale(.48)">${SIG.speed.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')}</g></g>
 <rect x="200" y="210" width="120" height="14" rx="3" fill="#e63946"/><rect x="200" y="210" width="20" height="14" fill="#fff"/><rect x="240" y="210" width="20" height="14" fill="#fff"/><rect x="280" y="210" width="20" height="14" fill="#fff"/><rect x="204" y="224" width="5" height="40" fill="#9db0bd"/><rect x="311" y="224" width="5" height="40" fill="#9db0bd"/></svg>`;
 function drawHome(){stopAll();app.innerHTML=`
-  <section class="hero"><div class="wrap"><div class="txt"><h1>${t('tag')}</h1><p>${t('heroP')}</p><button class="cta" data-go="${curTrack}">${t('start')} ←</button></div>${HERO}</div></section>
+  <section class="hero"><div class="wrap"><div class="txt"><h1>${t('tag')}</h1><p>${t('heroP')}</p><div class="row"><button class="cta" data-go="${curTrack}">${t('start')} ←</button><button class="ghost lt2" data-go="vision">${t('vLink')}</button></div></div>${HERO}</div></section>
   <section class="sec"><div class="wrap"><h2>${t('tracksH')}</h2><p class="lead">${t('tracksP')}</p><div class="tracks">
   ${Object.keys(TRACKS).map(k=>`<button class="track ${k===curTrack?'on':''}" data-go="${k}"><b>${t(k)}</b><small>${t(k+'S')}</small><span class="tag">${TRACKS[k].mods.length} ${t('stagesW')}</span></button>`).join('')}</div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><h2>${t('whyH')}</h2><div class="feat">${['f1','f2','f3'].map(f=>`<div><b>${t(f)}</b><p>${t(f+'p')}</p></div>`).join('')}</div></div></section>`}
@@ -981,11 +1014,24 @@ function drawPlans(){stopAll();const P=[['plFree','0 ₪','plFreeD',['plF1','plF
   <div class="plans">${P.map((p,i)=>`<div class="plan ${i===1?'hot':''}"><b>${t(p[0])}</b><div class="price">${p[1]}</div><small>${t(p[2])}</small><ul>${p[3].map(k=>`<li>${t(k)}</li>`).join('')}</ul>
   ${i===0?`<span class="tag on">${t('plNow')}</span>`:`<button class="ghost" disabled>${t('soon')}</button>`}</div>`).join('')}</div>
   <p class="note" style="border:0">${t('plNote')}</p></div></section>`}
+
+/* ---------- vision ---------- */
+const VIS_ADV=[['vA1','vA1p'],['vA2','vA2p'],['vA3','vA3p'],['vA4','vA4p'],['vA5','vA5p'],['vA6','vA6p']];
+function drawVision(){stopAll();app.innerHTML=`
+  <section class="hero vis"><div class="wrap"><div class="txt"><p class="eyebrow">${t('vEye')}</p><h1>${t('tag')}</h1><p>${t('vLead')}</p>
+  <div class="row"><button class="cta" data-go="${authState==='out'?'':curTrack}">${t(authState==='out'?'vJoin':'start')} ←</button></div></div>${HERO}</div></section>
+  <section class="sec"><div class="wrap vgrid"><div><h2>${t('vIdeaH')}</h2><p class="vtxt">${t('vIdea')}</p></div>
+  <div class="vquote"><b>15</b><span>${t('vFounder')}</span></div></div></section>
+  <section class="sec vband"><div class="wrap"><h2>${t('vForH')}</h2><p class="vtxt">${t('vFor')}</p>
+  <div class="vtr">${['ips','pol','mgb','fire'].map(k=>`<span>${t(k)}</span>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap"><h2>${t('vAdvH')}</h2><p class="lead">${t('vAdvP')}</p><div class="feat vfeat">${VIS_ADV.map(([h,p])=>`<div><b>${t(h)}</b><p>${t(p)}</p></div>`).join('')}</div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><h2>${t('vPrinH')}</h2><div class="cards vcards">${['vP1','vP2','vP3','vP4'].map(k=>`<div><b>${t(k)}</b>${t(k+'p')}</div>`).join('')}</div>
+  <div class="row" style="margin-top:20px"><button class="cta" data-go="${authState==='out'?'':curTrack}">${t(authState==='out'?'vJoin':'start')} ←</button></div></div></section>`;window.scrollTo(0,0)}
 let authState='pending';
 function route(){const h=location.hash.slice(1);Q=null;SIM=null;
   if(authState==='pending'){app.innerHTML=`<section class="login"><div class="wrap"><p>${t('loading')}</p></div></section>`;return}
-  if(authState==='out'){drawLogin();return}
-  if(TRACKS[h])drawTrack(h);else if(h==='me')drawMe();else if(h==='plans')drawPlans();else if(h==='diag'||h==='full')drawSimIntro(h);else if(t(h)!==undefined&&(CFG[h]||['s4','s6','fit','iv','pers'].includes(h)))drawModule(h);else drawHome();
+  if(authState==='out'){if(h==='vision')drawVision();else drawLogin();return}
+  if(TRACKS[h])drawTrack(h);else if(h==='vision')drawVision();else if(h==='me')drawMe();else if(h==='plans')drawPlans();else if(h==='diag'||h==='full')drawSimIntro(h);else if(t(h)!==undefined&&(CFG[h]||['s4','s6','fit','iv','pers'].includes(h)))drawModule(h);else drawHome();
   window.scrollTo(0,0)}
 function setLang(l){lang=l;try{localStorage.setItem('er_lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));drawAuth();$('#foot').textContent=t('foot');
   if(Q)drawQ();else if(!G)route()}
@@ -1028,7 +1074,7 @@ function drawLogin(err,ok){const up=lmode==='up';app.innerHTML=`<section class="
   <input id="epw" type="password" dir="ltr" autocomplete="${up?'new-password':'current-password'}" placeholder="${t('pw')}" required>
   <button class="cta" type="submit">${up?t('doUp'):t('doIn')}</button></form>
   <div class="lks"><button class="lk" id="lswap">${up?t('toIn'):t('toUp')}</button>${up?'':`<button class="lk" id="lforgot">${t('forgot')}</button>`}</div>
-  ${err?`<p class="lerr">${err===true?t('lgErr'):errMsg(err)}</p>`:''}${ok?`<p class="lerr okm">${ok}</p>`:''}<small>${t('lgNote')}</small></div><div class="pic">${HERO}</div></div></section>`;
+  ${err?`<p class="lerr">${err===true?t('lgErr'):errMsg(err)}</p>`:''}${ok?`<p class="lerr okm">${ok}</p>`:''}<small>${t('lgNote')}</small><button class="lk" data-go="vision" style="margin-top:10px">${t('vLink')} ←</button></div><div class="pic">${HERO}</div></div></section>`;
   $('#ef').addEventListener('submit',async e=>{e.preventDefault();const em=$('#email').value.trim(),pw=$('#epw').value,nm=$('#ename')?.value.trim();if(!window.erCloud)return;
     e.target.querySelector('button').disabled=true;
     const c=up?await window.erCloud.signUpEmail(nm,em,pw):await window.erCloud.signInEmail(em,pw);
