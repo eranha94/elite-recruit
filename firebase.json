@@ -1,0 +1,7 @@
+{
+  "hosting": [
+    { "target": "test", "public": "public", "ignore": ["firebase.json", "**/.*"] },
+    { "target": "live", "public": "public", "ignore": ["firebase.json", "**/.*"] }
+  ],
+  "firestore": { "rules": "firestore.rules" }
+}

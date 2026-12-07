@@ -1,0 +1,28 @@
+name: Deploy
+
+# Every push to main goes to the TEST site.
+# The LIVE site is deployed only by hand: Actions -> Deploy -> Run workflow -> target: live
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to deploy"
+        type: choice
+        options: [test, live]
+        default: test
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write service account
+        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
+      - name: Deploy hosting + Firestore rules
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+        run: |
+          TARGET="${{ github.event.inputs.target || 'test' }}"
+          npx --yes firebase-tools@13 deploy --only "hosting:$TARGET,firestore:rules" --project elite-recruit-df682 --non-interactive

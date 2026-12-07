@@ -1,0 +1,11 @@
+{
+  "projects": { "default": "elite-recruit-df682" },
+  "targets": {
+    "elite-recruit-df682": {
+      "hosting": {
+        "test": ["elite-recruit-test"],
+        "live": ["elite-recruit-df682"]
+      }
+    }
+  }
+}

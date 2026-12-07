@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Recruit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a serious, encouraging coach — clear instructions, no fluff.
+   IDEA: a training ground road: lanes, signs and checkpoints the candidate passes through.
+   PICTURE: a road receding into the distance, signs on both sides, stages as checkpoints.
+   COLOUR and TYPE: deep road-asphalt slate, signal red accent, steel-blue support; Heebo + Noto Sans Arabic.
+   LAYOUT: one calm column of stage cards; practice screens full-width, controls big for the phone. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#0f171d);--card:light-dark(#ffffff,#18232b);--ink:light-dark(#14212b,#e8edf1);--mute:light-dark(#5b6b77,#9db0bd);--line:light-dark(#dde3e7,#2a3843);--road:#1f2d38;--red:#e63946;--blue:light-dark(#2f6f93,#7fb6d6);--ok:light-dark(#1f7a4d,#5fd39a);--soft:light-dark(#eef3f6,#1c2a34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,body:lang(ar){font-family:"Noto Sans Arabic",Heebo,system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--road);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px;background:none;border:0;padding:0;color:#fff}
+.brand svg{width:30px;height:30px}
+.auth{margin-inline-start:auto;background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;min-height:36px;font-size:14px;white-space:nowrap}
+.auth+.langs{margin-inline-start:0}
+.langs{margin-inline-start:auto;display:flex;background:#ffffff1a;border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:#fff;padding:6px 14px;border-radius:999px;font-weight:600;min-height:36px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--road)}
+</style>
+<header class="top"><div class="wrap">
+  <button class="brand" id="home-btn" aria-label="Elite Recruit">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e63946"/><path d="M8 21l8-6 8 6M8 15l8-6 8 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Elite Recruit
+  </button>
+  <button class="auth" id="auth" hidden></button>
+  <div class="langs" role="group" aria-label="language">
+    <button data-lang="he" aria-pressed="true">עברית</button>
+    <button data-lang="ar" aria-pressed="false">العربية</button>
+  </div>
+</div></header>
+
+<style>
+.hero{background:var(--road);color:#fff;padding:clamp(24px,4vw,48px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:end}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.hero p{color:#c9d6df;font-size:17px;max-width:46ch;margin:14px 0 22px}
+.hero .txt{padding-bottom:clamp(24px,4vw,48px)}
+.hero svg{display:block;width:100%;height:auto}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:17px;min-height:48px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+.sec{padding:clamp(28px,4vw,52px) 0}
+.sec h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 22px}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.track{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:start;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.track b{font-size:19px}
+.track small{color:var(--mute)}
+.track .tag{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.track.on{border:2px solid var(--red)}
+.track.on .tag{background:var(--red);color:#fff}
+.track:disabled{cursor:default;opacity:.75}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:8px}
+.feat div{border-top:3px solid var(--ink);padding-top:12px}
+.feat b{display:block;font-size:17px;margin-bottom:4px}
+.feat p{margin:0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.stages{display:grid;gap:12px}
+.stage{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:start;width:100%}
+.stage .n{width:56px;height:56px;border-radius:14px;background:var(--road);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.stage b{font-size:18px;display:block}
+.stage small{color:var(--mute);display:block;line-height:1.45}
+.stage .best{font-weight:700;font-size:14px;white-space:nowrap;color:var(--mute)}
+.stage .best.g{color:var(--ok)}
+.back{background:none;border:0;color:var(--blue);font-weight:600;padding:8px 0;margin-bottom:8px;min-height:44px}
+.pill{display:inline-block;font-size:13px;font-weight:700;background:var(--soft);color:var(--mute);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:start;min-height:120px}
+.mode b{font-size:18px;display:block;margin-bottom:4px}
+.mode span{color:var(--mute)}
+.mode.t{border:2px solid var(--road)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px)}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.bar .prog{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden;min-width:120px}
+.bar .prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.bar .tm{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--road);color:#fff;border-radius:8px;padding:4px 10px}
+.bar .tm.low{background:var(--red)}
+.q{font-size:clamp(19px,2.6vw,23px);font-weight:700;margin:4px 0 8px;line-height:1.4}
+.help{background:var(--soft);border-radius:10px;padding:8px 12px;color:var(--ink);font-size:16px;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-size:18px;font-weight:600;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.opt:disabled{cursor:default}
+.opts.text .opt{text-align:start;font-size:16px;font-weight:500}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--soft)}
+.fb b{display:block;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--red)}
+.next{margin-top:14px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+
+<style>
+.frames{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fr{width:92px;height:92px;border:2px solid var(--line);border-radius:12px;background:#fff;flex:none}
+.fr.qm{display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--red);background:var(--soft)}
+.opts.sh{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opts.sh .opt{padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
+.opts.sh svg{width:100%;max-width:92px;aspect-ratio:1;background:#fff;border-radius:8px}
+@media(max-width:520px){.opts.sh{grid-template-columns:repeat(3,minmax(0,1fr))}.fr{width:72px;height:72px}}
+.lr{display:grid;gap:10px;margin:10px 0}
+.lrow{display:flex;gap:6px;justify-content:center}
+.lrow span{width:clamp(32px,8vw,46px);height:clamp(40px,9vw,54px);display:grid;place-items:center;font-size:clamp(22px,5vw,30px);font-weight:700;background:var(--soft);border-radius:8px}
+.lrow.idx span{background:none;height:auto;font-size:13px;color:var(--mute)}
+.opts.lt{grid-template-columns:repeat(8,minmax(0,1fr))}
+.opts.lt .opt:first-child{grid-column:1/-1}
+@media(max-width:520px){.opts.lt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+
+<style>
+.arena{position:relative;height:min(420px,58vh);border-radius:16px;overflow:hidden;background:var(--road);display:grid;grid-template-columns:1fr 1fr;direction:ltr}
+.lane{position:relative;border-inline-end:4px dashed #ffffff40}
+.lane:last-child{border:0}
+.lane .lbl{position:absolute;top:8px;inset-inline:0;text-align:center;color:#c9d6df;font-size:13px;direction:rtl}
+.sign{position:absolute;left:50%;width:64px;height:64px;margin-left:-32px;transition:filter .15s}
+.sign.hit{filter:drop-shadow(0 0 10px #5fd39a)}
+.sign.fa{filter:drop-shadow(0 0 10px #e63946)}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;direction:ltr}
+.pad{min-height:72px;border-radius:14px;border:0;background:var(--road);color:#fff;font-weight:800;font-size:18px}
+.pad:active{background:var(--red)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.rule{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px}
+.rule svg{width:48px;height:48px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--soft);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+.mist{display:grid;gap:10px;margin-top:12px}
+.mist div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.mist small{color:var(--mute);display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 22px}
+.cards div{background:var(--soft);border-radius:12px;padding:14px}
+.cards b{display:block;margin-bottom:4px}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.scenes figure{margin:0;text-align:center;font-weight:700;color:var(--mute)}
+.scenes svg{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:4px}
+@media(max-width:520px){.scenes{grid-template-columns:1fr}}
+textarea{width:100%;min-height:220px;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.words span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:15px}
+.chk{display:grid;gap:8px;margin:12px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:10px 12px}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ghost{background:none;border:2px solid var(--line);border-radius:12px;padding:10px 18px;font-weight:700;min-height:48px}
+</style>
+
+<footer class="wrap note" id="foot"></footer>
+
+<script>
+{
+/* ---------- i18n ---------- */
+const T={
+he:{tag:'מתכוננים. מצליחים. מתגייסים.',heroP:'תרגול והכנה למבחני הקבלה של שב״ס, המשטרה וגופי הביטחון — בעברית ובערבית, צעד אחר צעד.',start:'להתחיל את מסלול שב״ס',tracksH:'בחרו מסלול',tracksP:'כל מסלול בנוי לפי שלבי המבחן, עם תרגול, סימולציות ומעקב התקדמות.',soon:'בקרוב',open:'פתוח לתרגול',
+ips:'שירות בתי הסוהר',pol:'משטרת ישראל',mgb:'מג״ב',fire:'כבאות והצלה',ipsS:'6 שלבים · תרגול וסימולציות',polS:'מסלול הכנה למבחני הגיוס',mgbS:'מסלול הכנה למשמר הגבול',fireS:'מסלול הכנה לכבאות והצלה',
+whyH:'מה מקבלים כאן',f1:'הסברים בשפה שלך',f1p:'כל שאלה עם הסבר בעברית ובערבית, כדי להבין את ההוראות ולא רק לנחש.',f2:'תרגול הדרגתי',f2p:'מצב לימוד עם משוב מיידי, ומצב מבחן עם שעון כמו ביום האמת.',f3:'סימולציות אמיתיות',f3p:'משחק תמרורים וקשב, השוואת אותיות בזמן ותרגול צורות.',
+trackH:'מסלול שב״ס',trackP:'שישה שלבים, לפי הסדר המשוער של המבחן. התחילו מהשלב הראשון או קפצו לנושא שקשה לכם.',back:'חזרה',best:'הכי טוב',notYet:'טרם תורגל',
+s1:'הבנת הוראות וחשבון מהיר',s1d:'אותיות במילים ומשפטים לפי הוראות; ארבע פעולות, שברים ואחוזים.',
+s2:'סדרות צורניות',s2d:'מוצאים את הצורה הרביעית לפי סיבוב, צבע, מיקום ומספר פריטים.',
+s3:'השוואת אותיות',s3d:'שני רצפי אותיות — זהים או שונים, ובאיזה מקום השינוי.',
+s4:'תמרורים וחלוקת קשב',s4d:'תמרורים נעים בשני צדדים. מגיבים רק לתמרור הנכון, מהר ובדיוק.',
+s5:'שאלון אישי ואמינות',s5d:'מבינים מה כל שאלה שואלת באמת, ולמה חשוב לענות בכנות.',
+s6:'כתיבת סיפור',s6d:'כותבים סיפור על סמך שלוש תמונות, עם רצף, מילות קישור ודקדוק.',
+learn:'מצב לימוד',learnD:'בלי שעון. אחרי כל שאלה רואים את התשובה הנכונה והסבר.',test:'מצב מבחן',testD:'עם שעון ובלי עזרה. בסוף מקבלים ציון ודוח טעויות.',
+qOf:(i,n)=>`שאלה ${i} מתוך ${n}`,next:'לשאלה הבאה',finish:'לסיום',right:'נכון!',wrong:'לא נכון',correctIs:'התשובה הנכונה:',
+resH:'התוצאה שלך',score:'ציון',time:'זמן',correct:'תשובות נכונות',mistH:'הטעויות שלך והסבר',noMist:'אין טעויות — כל הכבוד!',again:'לתרגל שוב',toTrack:'חזרה למסלול',yours:'ענית:',timeUp:'נגמר הזמן',
+same:'זהים',diff:'אם שונים — באיזה מקום?',lc:'האם שתי השורות זהות?',shapeQ:'איזו צורה מתאימה למקום של סימן השאלה?',
+gRules:'הכללים',gR1:'תמרור עצור בצד ימין → לוחצים על הכפתור הימני',gR2:'תמרור אין כניסה בצד שמאל → לוחצים על הכפתור השמאלי',gR3:'כל תמרור אחר → לא לוחצים',gKeys:'במחשב אפשר גם עם החצים ← →',gStart:'להתחיל (60 שניות)',sL:'שמאל',sR:'ימין',
+hits:'פגיעות',miss:'פספוסים',fa:'לחיצות מיותרות',rt:'זמן תגובה ממוצע',ms:'מ״ש',acc:'דיוק',
+q5H:'מה חשוב לדעת',q5P:'בשלב הזה אין תשובה "נכונה" על החיים שלך — יש רק תשובה כנה. התרגול כאן בודק אם הבנת מה השאלה שואלת. אנחנו לא שואלים ולא שומרים שום פרט אישי.',
+c1:'שאלות חוזרות',c1p:'אותה שאלה יכולה להופיע כמה פעמים בניסוח אחר. זו בדיקת עקביות — תשובות כנות יהיו עקביות מעצמן.',c2:'שלילה כפולה',c2p:'"האם אי פעם לא..." — קראו לאט, ודאו שהבנתם על מה שואלים לפני שעונים.',c3:'תקופת זמן',c3p:'שימו לב לתקופה שבשאלה: "בשלוש השנים האחרונות" שונה מ"אי פעם".',c4:'כנות לפני הכל',c4p:'הסתרה או שינון תשובות מתגלים בבדיקות ההמשך ופוגעים במועמדות יותר מהאמת עצמה.',
+q5Go:'לתרגל הבנת שאלות',meaning:'מה השאלה הזאת באמת שואלת?',
+storyH:'כתבו סיפור לפי שלוש התמונות',storyP:'15 דקות. סיפור עם התחלה, אמצע וסוף, שמתאר את התמונות לפי הסדר.',startT:'להתחיל שעון',wordsN:n=>`${n} מילים`,linkW:'מילות קישור שכדאי להשתמש בהן',chkH:'בדיקה עצמית בסיום',
+k1:'יש פתיחה שמציגה את הדמויות ואת המקום',k2:'כל שלוש התמונות מופיעות בסיפור, לפי הסדר',k3:'השתמשתי לפחות בשלוש מילות קישור',k4:'כתבתי בזמן עבר באופן עקבי',k5:'יש סוף ברור',k6:'בדקתי פיסוק וכתיב',
+signIn:'התחברות',signOut:'יציאה',saved:'הטיוטה נשמרת בדפדפן הזה בלבד',aiSoon:'בהמשך: משוב AI על הסיפור',img:'תמונה',
+foot:'Elite Recruit הוא אתר הכנה עצמאי, שאינו קשור לשב״ס, למשטרת ישראל או לגופי הביטחון, ואינו מבטיח קבלה. מבנה השלבים מבוסס על ניסיון ולא על מפרט רשמי. אבטיפוס — כל השאלות נוצרות אוטומטית לתרגול ואינן שאלות מבחן אמיתיות.'},
+ar:{tag:'نستعد. ننجح. نتجنّد.',heroP:'تدريب وتحضير لامتحانات القبول في مصلحة السجون والشرطة والأجهزة الأمنية — بالعبرية والعربية، خطوة بخطوة.',start:'ابدأ مسار مصلحة السجون',tracksH:'اختر مسارًا',tracksP:'كل مسار مبني حسب مراحل الامتحان، مع تمارين ومحاكاة ومتابعة للتقدم.',soon:'قريبًا',open:'متاح للتدريب',
+ips:'مصلحة السجون',pol:'شرطة إسرائيل',mgb:'حرس الحدود',fire:'الإطفاء والإنقاذ',ipsS:'6 مراحل · تمارين ومحاكاة',polS:'مسار تحضير لامتحانات التجنيد',mgbS:'مسار تحضير لحرس الحدود',fireS:'مسار تحضير للإطفاء والإنقاذ',
+whyH:'ماذا تحصل هنا',f1:'شرح بلغتك',f1p:'كل سؤال مع شرح بالعبرية والعربية، لتفهم التعليمات ولا تخمّن فقط.',f2:'تدريب تدريجي',f2p:'وضع تعلّم مع ملاحظات فورية، ووضع امتحان مع ساعة مثل يوم الامتحان.',f3:'محاكاة حقيقية',f3p:'لعبة الإشارات والانتباه، مقارنة الحروف بالوقت، وتمارين الأشكال.',
+trackH:'مسار مصلحة السجون',trackP:'ست مراحل حسب الترتيب المتوقع للامتحان. ابدأ من المرحلة الأولى أو انتقل إلى الموضوع الصعب عليك.',back:'رجوع',best:'أفضل نتيجة',notYet:'لم تتدرب بعد',
+s1:'فهم التعليمات والحساب السريع',s1d:'حروف في كلمات وجمل حسب التعليمات؛ العمليات الأربع، الكسور والنسب المئوية.',
+s2:'سلاسل الأشكال',s2d:'جد الشكل الرابع حسب الدوران، اللون، الموقع وعدد العناصر.',
+s3:'مقارنة الحروف',s3d:'سطران من الحروف — هل هما متطابقان، وأين التغيير.',
+s4:'الإشارات وتوزيع الانتباه',s4d:'إشارات تتحرك في الجانبين. تتفاعل فقط مع الإشارة الصحيحة، بسرعة ودقة.',
+s5:'الاستبيان الشخصي والمصداقية',s5d:'افهم ماذا يسأل كل سؤال فعلًا، ولماذا من المهم أن تجيب بصدق.',
+s6:'كتابة قصة',s6d:'اكتب قصة حسب ثلاث صور، مع تسلسل وكلمات ربط وقواعد.',
+learn:'وضع التعلّم',learnD:'بدون ساعة. بعد كل سؤال ترى الإجابة الصحيحة والشرح.',test:'وضع الامتحان',testD:'مع ساعة وبدون مساعدة. في النهاية تحصل على علامة وتقرير أخطاء.',
+qOf:(i,n)=>`سؤال ${i} من ${n}`,next:'السؤال التالي',finish:'إنهاء',right:'صحيح!',wrong:'غير صحيح',correctIs:'الإجابة الصحيحة:',
+resH:'نتيجتك',score:'العلامة',time:'الوقت',correct:'إجابات صحيحة',mistH:'أخطاؤك مع الشرح',noMist:'لا توجد أخطاء — أحسنت!',again:'تدرّب مرة أخرى',toTrack:'العودة إلى المسار',yours:'إجابتك:',timeUp:'انتهى الوقت',
+same:'متطابقان',diff:'إذا كانا مختلفين — في أي موقع؟',lc:'هل السطران متطابقان؟',shapeQ:'أي شكل يناسب مكان علامة السؤال؟',
+gRules:'القواعد',gR1:'إشارة قف في الجهة اليمنى ← اضغط على الزر الأيمن',gR2:'إشارة ممنوع الدخول في الجهة اليسرى ← اضغط على الزر الأيسر',gR3:'أي إشارة أخرى ← لا تضغط',gKeys:'في الحاسوب يمكن أيضًا استعمال الأسهم ← →',gStart:'ابدأ (60 ثانية)',sL:'يسار',sR:'يمين',
+hits:'إصابات',miss:'تفويتات',fa:'ضغطات زائدة',rt:'متوسط زمن الاستجابة',ms:'ملّي ث',acc:'الدقة',
+q5H:'ما المهم أن تعرفه',q5P:'في هذه المرحلة لا توجد إجابة "صحيحة" عن حياتك — توجد فقط إجابة صادقة. التمرين هنا يفحص إن كنت فهمت ماذا يسأل السؤال. نحن لا نسأل ولا نحفظ أي معلومة شخصية.',
+c1:'أسئلة متكررة',c1p:'قد يظهر نفس السؤال عدة مرات بصياغة مختلفة. هذا فحص للاتساق — الإجابات الصادقة تكون متسقة من تلقاء نفسها.',c2:'النفي المزدوج',c2p:'"هل حدث يومًا أنك لم..." — اقرأ ببطء، وتأكد أنك فهمت عمّا يسأل قبل أن تجيب.',c3:'الفترة الزمنية',c3p:'انتبه إلى الفترة في السؤال: "في السنوات الثلاث الأخيرة" تختلف عن "في أي وقت".',c4:'الصدق قبل كل شيء',c4p:'الإخفاء أو حفظ الإجابات يُكتشف في الفحوصات اللاحقة ويضر بالترشح أكثر من الحقيقة نفسها.',
+q5Go:'تدرّب على فهم الأسئلة',meaning:'ماذا يسأل هذا السؤال فعلًا؟',
+storyH:'اكتب قصة حسب الصور الثلاث',storyP:'15 دقيقة. قصة لها بداية ووسط ونهاية، وتصف الصور حسب الترتيب. يُكتب النص بالعبرية.',startT:'ابدأ الساعة',wordsN:n=>`${n} كلمة`,linkW:'كلمات ربط من المفيد استعمالها',chkH:'فحص ذاتي في النهاية',
+k1:'توجد بداية تعرّف بالشخصيات والمكان',k2:'الصور الثلاث موجودة في القصة حسب الترتيب',k3:'استعملت ثلاث كلمات ربط على الأقل',k4:'كتبت بالزمن الماضي بشكل ثابت',k5:'توجد نهاية واضحة',k6:'فحصت علامات الترقيم والإملاء',
+signIn:'تسجيل الدخول',signOut:'خروج',saved:'المسودة تُحفظ في هذا المتصفح فقط',aiSoon:'لاحقًا: ملاحظات ذكاء اصطناعي على القصة',img:'صورة',
+foot:'Elite Recruit موقع تحضير مستقل، غير تابع لمصلحة السجون أو شرطة إسرائيل أو الأجهزة الأمنية، ولا يضمن القبول. مبنى المراحل يعتمد على التجربة وليس على مواصفات رسمية. نموذج أولي — كل الأسئلة تُنشأ تلقائيًا للتدريب وليست أسئلة امتحان حقيقية.'}
+};
+let lang='he';
+try{lang=localStorage.getItem('er_lang')||'he'}catch(e){}
+const t=k=>T[lang][k]??T.he[k];
+const L=o=>o&&typeof o==='object'&&'he' in o?o[lang]:o;
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lt=s=>`<span class="ltr">${s}</span>`;
+const store={get(){try{return JSON.parse(localStorage.getItem('er_best')||'{}')}catch(e){return{}}},set(k,v){try{const b=store.get();if(!(b[k]>=v)){b[k]=v;localStorage.setItem('er_best',JSON.stringify(b));window.erCloud?.save(b)}}catch(e){}},
+  merge(c){try{const b=store.get();for(const k in c)if(!(b[k]>=c[k]))b[k]=c[k];localStorage.setItem('er_best',JSON.stringify(b));return b}catch(e){return c}}};
+
+/* ---------- Stage 1: instructions + math ---------- */
+const WORDS=['משטרה','ביטחון','סוהר','תמרור','מבחן','הצלחה','שמירה','מדינה','מחסום','קצין','סיור','משמרת','התגייסות','שוטר','אבטחה','מתנדב','כבאי','תחנה','בטיחות','אחריות','מקצועיות','חוק','דרך','צוות','התנדבות','סמכויות','מתגייס'];
+const SENT=['השוטר שמר על השער של התחנה כל הלילה','הסוהר בדק את הדלתות לפני סוף המשמרת','המתגייס הגיע מוקדם למבחן וקרא את ההוראות','הכבאי מיהר להגיע אל הבית הבוער','המפקד ביקש מכל הצוות לשמור על השקט'];
+const ORD_HE=['ראשונה','שנייה','שלישית','רביעית','חמישית'],ORD_AR=['الأول','الثاني','الثالث','الرابع','الخامس'];
+const chars=w=>[...w];
+function optsFrom(ans,pool){const s=new Set([String(ans)]);for(const p of shuffle(pool)){if(s.size>=4)break;s.add(String(p))}return shuffle([...s]).map(v=>({label:v,ok:v===String(ans)}))}
+function numDistract(ans,extra=[]){const c=[ans+1,ans-1,ans+10,ans-10,ans+2,ans*2,Math.round(ans/2),...extra].filter(x=>x>=0&&x!==ans);return optsFrom(ans,c)}
+function genInstr(){
+  const type=rnd(0,3);
+  if(type===0){const w=pick(WORDS.filter(w=>chars(w).length>=4)),cs=chars(w),i=rnd(0,Math.min(4,cs.length-1)),ans=cs[i];
+    return{prompt:`מהי האות ה${ORD_HE[i]} במילה "${w}"?`,help:{he:'',ar:`ما هو الحرف ${ORD_AR[i]} في الكلمة "${w}"؟ (نعدّ من اليمين)`},
+      opts:optsFrom(ans,cs.filter(c=>c!==ans).concat(['ש','ל','נ'])),
+      explain:{he:`סופרים מימין לשמאל: ${cs.join(' · ')}. האות ה${ORD_HE[i]} היא ${ans}.`,ar:`نعدّ من اليمين إلى اليسار: ${cs.join(' · ')}. الحرف ${ORD_AR[i]} هو ${ans}.`}}}
+  if(type===1){const w=pick(WORDS.filter(w=>chars(w).length>=4)),cs=chars(w),ans=cs[cs.length-2];
+    return{prompt:`מהי האות שלפני האחרונה במילה "${w}"?`,help:{he:'',ar:`ما هو الحرف الذي قبل الأخير في الكلمة "${w}"؟`},
+      opts:optsFrom(ans,cs.filter(c=>c!==ans).concat(['ב','מ'])),
+      explain:{he:`האות האחרונה היא ${cs[cs.length-1]}, והאות שלפניה היא ${ans}.`,ar:`الحرف الأخير هو ${cs[cs.length-1]}، والحرف الذي قبله هو ${ans}.`}}}
+  if(type===2){const s=pick(SENT),cnt={};for(const c of chars(s.replace(/ /g,'')))cnt[c]=(cnt[c]||0)+1;
+    const L2=pick(Object.keys(cnt).filter(c=>cnt[c]>=2)),ans=cnt[L2];
+    return{prompt:`כמה פעמים מופיעה האות ${L2} במשפט: "${s}"?`,help:{he:'',ar:`كم مرة يظهر الحرف ${L2} في الجملة؟`},
+      opts:optsFrom(ans,[ans+1,ans-1,ans+2,ans-2].filter(x=>x>0)),
+      explain:{he:`עוברים מילה אחרי מילה ומסמנים כל ${L2}. בסך הכול: ${ans} פעמים.`,ar:`نمرّ كلمة بعد كلمة ونعلّم كل ${L2}. المجموع: ${ans} مرات.`}}}
+  const byLen={};for(const w of WORDS){const n=chars(w).length;(byLen[n]=byLen[n]||[]).push(w)}
+  const lens=shuffle(Object.keys(byLen)).slice(0,4).map(Number),ws=lens.map(n=>pick(byLen[n])),max=Math.max(...lens),ans=ws[lens.indexOf(max)];
+  return{prompt:'איזו מילה היא הארוכה ביותר (יש בה הכי הרבה אותיות)?',help:{he:'',ar:'أي كلمة هي الأطول (فيها أكبر عدد من الحروف)؟'},
+    opts:shuffle(ws).map(w=>({label:w,ok:w===ans})),
+    explain:{he:`"${ans}" — ${max} אותיות. סופרים אותיות, לא מעריכים לפי העין.`,ar:`"${ans}" — ${max} حروف. نعدّ الحروف ولا نقدّر بالعين.`}}
+}
+function genMath(){
+  const type=rnd(0,5);let a,b,ans,expr,ex;
+  if(type===0){a=rnd(120,899);b=rnd(45,399);ans=a+b;expr=`${a} + ${b}`;ex={he:`מחברים בשלבים: ${a} + ${b-b%100} = ${a+b-b%100}, ועוד ${b%100} = ${ans}.`,ar:`نجمع بمراحل: ${a} + ${b-b%100} = ${a+b-b%100}، ثم + ${b%100} = ${ans}.`}}
+  else if(type===1){a=rnd(300,999);b=rnd(45,299);ans=a-b;expr=`${a} − ${b}`;ex={he:`${a} − ${b} = ${ans}. בדיקה: ${ans} + ${b} = ${a}.`,ar:`${a} − ${b} = ${ans}. للتحقق: ${ans} + ${b} = ${a}.`}}
+  else if(type===2){a=rnd(12,49);b=rnd(3,9);ans=a*b;const tn=a-a%10,on=a%10;expr=`${a} × ${b}`;ex={he:`מפרקים: ${tn}×${b} = ${tn*b}, ועוד ${on}×${b} = ${on*b}. ביחד ${ans}.`,ar:`نفكّك: ${tn}×${b} = ${tn*b}، و ${on}×${b} = ${on*b}. المجموع ${ans}.`}}
+  else if(type===3){b=rnd(3,9);ans=rnd(6,25);a=b*ans;expr=`${a} ÷ ${b}`;ex={he:`שואלים: ${b} כפול כמה שווה ${a}? ${b} × ${ans} = ${a}.`,ar:`نسأل: ${b} ضرب كم يساوي ${a}؟ ${b} × ${ans} = ${a}.`}}
+  else if(type===4){const d=pick([2,3,4,5,8]),n=rnd(1,d-1),B=d*rnd(3,15);ans=B/d*n;expr=`${n}/${d}`;
+    return{prompt:{he:`כמה זה ${lt(n+'/'+d)} מתוך ${B}?`,ar:`كم يساوي ${lt(n+'/'+d)} من ${B}؟`},opts:numDistract(ans,[B/d,B-ans]),
+      explain:{he:`מחלקים למכנה: ${B} ÷ ${d} = ${B/d}. כופלים במונה: ${B/d} × ${n} = ${ans}.`,ar:`نقسم على المقام: ${B} ÷ ${d} = ${B/d}. نضرب بالبسط: ${B/d} × ${n} = ${ans}.`}}}
+  else{const p=pick([10,20,25,50,75,15,30]),B=20*rnd(2,20);ans=B*p/100;
+    const tip={10:{he:'10% = מחלקים ב־10.',ar:'10% = نقسم على 10.'},25:{he:'25% = רבע.',ar:'25% = ربع.'},50:{he:'50% = חצי.',ar:'50% = نصف.'},75:{he:'75% = שלושה רבעים.',ar:'75% = ثلاثة أرباع.'}}[p]||{he:`${p}% = ${p/10} פעמים 10%.`,ar:`${p}% = ${p/10} مرات 10%.`};
+    return{prompt:{he:`כמה זה ${lt(p+'%')} מתוך ${B}?`,ar:`كم يساوي ${lt(p+'%')} من ${B}؟`},opts:numDistract(ans,[B/10,B-ans]),
+      explain:{he:`${tip.he} ${lt(`${B} × ${p} ÷ 100 = ${ans}`)}`,ar:`${tip.ar} ${lt(`${B} × ${p} ÷ 100 = ${ans}`)}`}}}
+  return{prompt:{he:`כמה זה ${lt(expr)}?`,ar:`كم يساوي ${lt(expr)}؟`},opts:numDistract(ans),explain:ex};
+}
+const gen1=n=>Array.from({length:n},(_,i)=>i%2?genMath():genInstr());
+
+/* ---------- Stage 2: shape series ---------- */
+const PAIRS=[['#14212b','#e63946'],['#2f6f93','#e9a400'],['#1f7a4d','#7b4bb7']];
+const CORN=[[6,6],[82,6],[82,72],[6,72]];
+function shapeSVG(f,pal){const [x,y]=CORN[f.p];let dots='';const w=(f.n-1)*11;for(let i=0;i<f.n;i++)dots+=`<circle cx="${50-w/2+i*11}" cy="90" r="4" fill="#14212b"/>`;
+  return`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="${x}" y="${y}" width="12" height="12" fill="#5b6b77"/><g transform="rotate(${f.r*45} 50 44)"><polygon points="50,14 72,40 58,40 58,72 42,72 42,40 28,40" fill="${pal[f.c]}"/></g>${dots}</svg>`}
+const key=f=>`${(f.r%8+8)%8}-${f.n}-${f.c}-${f.p}`;
+function genShape(){
+  const ch=shuffle(['r','n','c','p']).slice(0,2),rs=pick([1,2]),pal=pick(PAIRS);
+  const base={r:rnd(0,7),n:ch.includes('n')?rnd(1,3):rnd(1,4),c:rnd(0,1),p:rnd(0,3)};
+  const at=i=>({r:ch.includes('r')?base.r+i*rs:base.r,n:ch.includes('n')?base.n+i:base.n,c:ch.includes('c')?(base.c+i)%2:base.c,p:ch.includes('p')?(base.p+i)%4:base.p});
+  const fr=[0,1,2,3].map(at),ans=fr[3];
+  const cands=[];const v=(o)=>cands.push({...ans,...o});
+  v({r:ans.r+1});v({r:ans.r-rs});v({r:ans.r+2});v({n:ans.n+1});v({n:Math.max(1,ans.n-1)});v({c:1-ans.c});v({p:(ans.p+1)%4});v({p:(ans.p+3)%4});v({p:(ans.p+2)%4});
+  const seen=new Set([key(ans)]),opts=[{f:ans,ok:true}];
+  for(const c of shuffle(cands)){if(opts.length>=5)break;if(!seen.has(key(c))){seen.add(key(c));opts.push({f:c,ok:false})}}
+  const R={r:{he:`החץ מסתובב ${rs*45}° עם כיוון השעון בכל שלב`,ar:`يدور السهم ${rs*45}° مع اتجاه عقارب الساعة في كل خطوة`},n:{he:'מספר הנקודות גדל באחת',ar:'يزداد عدد النقاط بواحدة'},c:{he:'הצבע מתחלף לסירוגין',ar:'يتبدّل اللون بالتناوب'},p:{he:'הריבוע הקטן זז לפינה הבאה עם כיוון השעון',ar:'ينتقل المربع الصغير إلى الزاوية التالية مع اتجاه عقارب الساعة'}};
+  return{kind:'shape',frames:fr.slice(0,3).map(f=>shapeSVG(f,pal)),prompt:{he:T.he.shapeQ,ar:T.ar.shapeQ},
+    opts:shuffle(opts).map((o,i)=>({label:shapeSVG(o.f,pal),ok:o.ok,raw:true})),
+    explain:{he:`שני כללים פועלים יחד: ${R[ch[0]].he}, ו${R[ch[1]].he}. כל השאר לא משתנה.`,ar:`قاعدتان تعملان معًا: ${R[ch[0]].ar}، و${R[ch[1]].ar}. كل الباقي لا يتغير.`}};
+}
+const gen2=n=>Array.from({length:n},genShape);
+
+/* ---------- Stage 3: letter comparison ---------- */
+const LET=[...'אבגדהוזחטיכלמנסעפצקרשת'],SIM={'ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'ח','ח':'ה','ו':'ז','ז':'ו','ג':'נ','נ':'ג','ע':'צ','צ':'ע','ת':'ח','מ':'ט','ט':'מ','ש':'ע','ס':'ם'};
+function genLetters(){const len=7,a=Array.from({length:len},()=>pick(LET)),b=a.slice();let pos=-1;
+  if(Math.random()<.6){pos=rnd(0,len-1);b[pos]=SIM[a[pos]]&&Math.random()<.8?SIM[a[pos]]:pick(LET.filter(x=>x!==a[pos]))}
+  const opts=[{label:{he:T.he.same,ar:T.ar.same},ok:pos<0}].concat(a.map((_,i)=>({label:String(i+1),ok:i===pos})));
+  return{kind:'letters',a,b,prompt:{he:T.he.lc,ar:T.ar.lc},opts,
+    explain:pos<0?{he:'שתי השורות זהות לגמרי. עוברים אות אחרי אות, מימין לשמאל.',ar:'السطران متطابقان تمامًا. نمرّ حرفًا بعد حرف من اليمين إلى اليسار.'}:{he:`השינוי במקום ${pos+1}: ${a[pos]} ← ${b[pos]}. אותיות דומות (כמו ד/ר, ה/ח, ב/כ) הן המלכודת הנפוצה.`,ar:`التغيير في الموقع ${pos+1}: ${a[pos]} ← ${b[pos]}. الحروف المتشابهة (مثل ד/ר، ה/ח، ב/כ) هي الفخ الأكثر شيوعًا.`}}}
+const gen3=n=>Array.from({length:n},genLetters);
+
+/* ---------- Stage 5: questionnaire comprehension ---------- */
+const Q5=[
+{q:'האם אי פעם לא הגעת לעבודה בלי להודיע מראש?',o:[['שואלים אם אי פעם נעדרת מהעבודה בלי להודיע','يسألون إن كنت قد تغيبت عن العمل يومًا دون إبلاغ مسبق',1],['שואלים אם תמיד הודעת לפני שהגעת לעבודה','يسألون إن كنت تُبلغ دائمًا قبل وصولك إلى العمل',0],['שואלים אם אי פעם עבדת בלי חוזה','يسألون إن كنت قد عملت يومًا بدون عقد',0]],e:['"לא הגעת" + "בלי להודיע" = נעדרת בלי הודעה. זו שאלה על היעדרות.','"لم تصل" + "دون إبلاغ" = تغيبت دون إبلاغ. هذا سؤال عن الغياب.']},
+{q:'אני לא נוטה לדחות משימות לרגע האחרון. (מסכים / לא מסכים)',o:[['אם אתה בדרך כלל מסיים משימות בזמן — אתה מסכים עם המשפט','إذا كنت عادةً تُنهي المهام في وقتها — فأنت توافق على الجملة',1],['אם אתה בדרך כלל דוחה משימות — אתה מסכים עם המשפט','إذا كنت عادةً تؤجل المهام — فأنت توافق على الجملة',0],['המשפט שואל על משימות בצבא בלבד','الجملة تسأل عن المهام في الجيش فقط',0]],e:['המשפט כבר כולל שלילה ("לא נוטה לדחות"). מי שמסיים בזמן — מסכים איתו.','الجملة تحتوي على نفي ("لا أميل إلى التأجيل"). من يُنهي في الوقت — يوافق عليها.']},
+{q:'במהלך שלוש השנים האחרונות, האם השתמשת בסם כלשהו, כולל קנאביס?',o:[['השאלה כוללת גם קנאביס, ומתייחסת רק לשלוש השנים האחרונות','السؤال يشمل القنب أيضًا، ويتعلق بالسنوات الثلاث الأخيرة فقط',1],['השאלה שואלת רק על סמים קשים','السؤال يسأل عن المخدرات القوية فقط',0],['השאלה מתייחסת לכל החיים','السؤال يتعلق بكل الحياة',0]],e:['שני פרטים חשובים: "כולל קנאביס" ו"שלוש השנים האחרונות". עונים בדיוק על מה שנשאל — בכנות.','تفصيلتان مهمتان: "بما في ذلك القنب" و"السنوات الثلاث الأخيرة". نجيب على ما سُئل بالضبط — بصدق.']},
+{q:'שאלה 12: "אני תמיד אומר את האמת." · שאלה 48: "קרה שאמרתי שקר קטן כדי לא לפגוע במישהו."',o:[['השאלות בודקות עקביות. לרוב האנשים זה קרה, ותשובה כנה לשתיהן היא החשובה','الأسئلة تفحص الاتساق. معظم الناس حدث لهم ذلك، والمهم هو إجابة صادقة على الاثنين',1],['צריך לענות "מסכים" על שתיהן כדי להיראות טוב','يجب أن تجيب "موافق" على الاثنين لتبدو جيدًا',0],['אלה שתי שאלות על נושאים שונים לגמרי','هذان سؤالان عن موضوعين مختلفين تمامًا',0]],e:['זה זוג שאלות בדיקה. מי שעונה "תמיד" על הראשונה ו"קרה" על השנייה — סותר את עצמו.','هذان سؤالا فحص. من يجيب "دائمًا" على الأول و"حدث" على الثاني — يناقض نفسه.']},
+{q:'האם נחקרת אי פעם במשטרה, גם אם לא הוגש נגדך כתב אישום?',o:[['השאלה כוללת כל חקירה, גם כזו שנסגרה בלי כתב אישום','السؤال يشمل أي تحقيق، حتى لو أُغلق بدون لائحة اتهام',1],['השאלה שואלת רק אם הורשעת','السؤال يسأل فقط إن كنت قد أُدنت',0],['השאלה שואלת אם עבדת במשטרה','السؤال يسأل إن كنت قد عملت في الشرطة',0]],e:['"גם אם לא הוגש כתב אישום" מרחיב את השאלה: כל חקירה נחשבת.','"حتى لو لم تُقدَّم لائحة اتهام" توسّع السؤال: كل تحقيق يُحسب.']}];
+const gen5=()=>Q5.map(x=>({prompt:x.q,help:{he:'',ar:T.ar.meaning},sub:{he:T.he.meaning,ar:''},textOpts:true,opts:shuffle(x.o.map(o=>({label:{he:o[0],ar:o[1]},ok:!!o[2]}))),explain:{he:x.e[0],ar:x.e[1]}}));
+
+/* ---------- quiz engine ---------- */
+const CFG={1:{gen:gen1,n:10,lim:360},2:{gen:gen2,n:8,lim:300},3:{gen:gen3,n:20,lim:120},5:{gen:gen5,n:5,lim:0}};
+let Q=null,tick=null;
+function stopAll(){clearInterval(tick);tick=null;if(G)G.stop()}
+function startQuiz(s,mode){stopAll();const c=CFG[s];Q={s,mode,qs:c.gen(c.n),i:0,ans:[],t0:Date.now(),lim:mode==='test'?c.lim:0,shown:false,qt:Date.now()};
+  if(Q.lim)tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=Q.lim-Math.floor((Date.now()-Q.t0)/1000);if(left<=0){endQuiz(true);return}el.textContent=fmt(left);el.classList.toggle('low',left<=30)},250);
+  drawQ()}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function drawQ(){const q=Q.qs[Q.i],n=Q.qs.length;let body='';
+  if(q.kind==='shape')body=`<div class="frames">${q.frames.map(f=>`<div class="fr">${f}</div>`).join('')}<div class="fr qm">?</div></div>`;
+  if(q.kind==='letters')body=`<div class="lr"><div class="lrow idx">${q.a.map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="lrow">${q.a.map(x=>`<span>${x}</span>`).join('')}</div><div class="lrow">${q.b.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="help">${t('diff')}</p>`;
+  const cls=q.kind==='shape'?'sh':q.kind==='letters'?'lt':q.textOpts?'text':'';
+  const help=L(q.help),sub=L(q.sub);
+  app.innerHTML=`<section class="sec"><div class="wrap">
+  <button class="back" data-go="ips">→ ${t('back')}</button>
+  <div class="box"><div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>${Q.lim?`<span class="tm" id="tm">${fmt(Q.lim)}</span>`:''}</div>
+  ${sub?`<p class="pill">${sub}</p>`:''}<p class="q">${L(q.prompt)}</p>${help?`<p class="help">${help}</p>`:''}${body}
+  <div class="opts ${cls}">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.raw?o.label+`<span>${k+1}</span>`:L(o.label)}</button>`).join('')}</div>
+  <div id="fb"></div></div></div></section>`;
+  Q.shown=false;Q.qt=Date.now()}
+function choose(k){if(Q.shown)return;const q=Q.qs[Q.i],o=q.opts[k];Q.ans[Q.i]=k;
+  if(Q.mode==='learn'){Q.shown=true;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+    const last=Q.i===Q.qs.length-1;
+    $('#fb').innerHTML=`<div class="fb ${o.ok?'ok':'no'}"><b>${o.ok?t('right'):t('wrong')}</b>${L(q.explain)}</div><button class="cta next" id="nx">${last?t('finish'):t('next')} ←</button>`;
+    $('#nx').focus()}
+  else advance()}
+function advance(){if(Q.i<Q.qs.length-1){Q.i++;drawQ()}else endQuiz(false)}
+function endQuiz(timeUp){clearInterval(tick);tick=null;const qs=Q.qs,n=qs.length;let ok=0;const mist=[];
+  qs.forEach((q,i)=>{const k=Q.ans[i],good=k!==undefined&&q.opts[k].ok;if(good)ok++;else mist.push({q,k})});
+  const pct=Math.round(ok/n*100),secs=Math.round((Date.now()-Q.t0)/1000);store.set('s'+Q.s,pct);
+  const optTxt=(q,k)=>k===undefined?'—':q.opts[k].raw?`#${k+1}`:L(q.opts[k].label);
+  const okTxt=q=>{const j=q.opts.findIndex(o=>o.ok);return q.opts[j].raw?`#${j+1}`:L(q.opts[j].label)};
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="box">
+  ${timeUp?`<p class="pill">${t('timeUp')}</p>`:''}<h2>${t('resH')}</h2>
+  <div class="stats"><div class="stat"><b>${pct}%</b><span>${t('score')}</span></div><div class="stat"><b>${ok}/${n}</b><span>${t('correct')}</span></div><div class="stat"><b>${fmt(secs)}</b><span>${t('time')}</span></div></div>
+  <h3>${t('mistH')}</h3><div class="mist">${mist.length?mist.map(({q,k})=>`<div><b>${q.kind==='shape'||q.kind==='letters'?L(q.prompt):L(q.prompt)}</b>${q.kind==='letters'?`<small>${q.a.join('')} / ${q.b.join('')}</small>`:''}<small>${t('yours')} ${optTxt(q,k)} · ${t('correctIs')} ${okTxt(q)}</small>${L(q.explain)}</div>`).join(''):`<div>${t('noMist')}</div>`}</div>
+  <div class="row" style="margin-top:18px"><button class="cta" data-again="${Q.s}" data-mode="${Q.mode}">${t('again')}</button><button class="ghost" data-go="ips">${t('toTrack')}</button></div>
+  </div></div></section>`;Q=null}
+
+/* ---------- Stage 4: attention game ---------- */
+const SIG={
+stop:'<svg viewBox="0 0 64 64"><polygon points="19,2 45,2 62,19 62,45 45,62 19,62 2,45 2,19" fill="#e63946" stroke="#fff" stroke-width="3"/><text x="32" y="39" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" font-family="Heebo,sans-serif">עצור</text></svg>',
+noentry:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#e63946" stroke="#fff" stroke-width="3"/><rect x="12" y="27" width="40" height="10" fill="#fff"/></svg>',
+yield:'<svg viewBox="0 0 64 64"><polygon points="4,6 60,6 32,58" fill="#fff" stroke="#e63946" stroke-width="7" stroke-linejoin="round"/></svg>',
+speed:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#e63946" stroke-width="7"/><text x="32" y="41" font-size="24" font-weight="800" fill="#14212b" text-anchor="middle" font-family="Heebo,sans-serif">50</text></svg>',
+right:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#2f6f93" stroke="#fff" stroke-width="3"/><path d="M18 32h24M34 22l10 10-10 10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const TARGET={R:'stop',L:'noentry'};
+let G=null;
+function drawGameIntro(){stopAll();app.innerHTML=`<section class="sec"><div class="wrap">
+  <button class="back" data-go="ips">→ ${t('back')}</button><span class="pill">4</span><h2>${t('s4')}</h2><p class="lead">${t('s4d')}</p>
+  <div class="box"><h3>${t('gRules')}</h3><div class="rules">
+  <div class="rule">${SIG.stop}<span>${t('gR1')}</span></div><div class="rule">${SIG.noentry}<span>${t('gR2')}</span></div>
+  <div class="rule"><span style="display:flex;gap:4px">${SIG.yield.replace('<svg','<svg style="width:34px;height:34px"')}${SIG.speed.replace('<svg','<svg style="width:34px;height:34px"')}${SIG.right.replace('<svg','<svg style="width:34px;height:34px"')}</span><span>${t('gR3')}</span></div></div>
+  <p class="lead">${t('gKeys')}</p><button class="cta" id="gstart">${t('gStart')}</button></div></div></section>`}
+function startGame(){stopAll();
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="bar"><b>${t('s4')}</b><div class="prog"><i id="gp" style="width:0%"></i></div><span class="tm" id="gtm">1:00</span></div>
+  <div class="arena" id="arena"><div class="lane" id="laneL"><span class="lbl">${t('sL')}</span></div><div class="lane" id="laneR"><span class="lbl">${t('sR')}</span></div></div>
+  <div class="pads"><button class="pad" data-pad="L">◀ ${t('sL')}</button><button class="pad" data-pad="R">${t('sR')} ▶</button></div></div></section>`;
+  const dur=60000,t0=performance.now(),H=$('#arena').clientHeight;let next=t0+700,raf=0,alive=true;
+  const st={hits:0,miss:0,fa:0,targets:0,rts:[]},signs=[];
+  function spawn(now){const lane=Math.random()<.5?'L':'R',isT=Math.random()<.38;
+    const types=Object.keys(SIG).filter(k=>k!==TARGET[lane]);const type=isT?TARGET[lane]:pick(types);
+    const el=document.createElement('div');el.className='sign';el.innerHTML=SIG[type];$('#lane'+lane).appendChild(el);
+    const fall=now-t0>dur/2?2000:2700;signs.push({lane,type,isT,el,born:now,fall,done:false});if(isT)st.targets++}
+  function loop(now){if(!alive)return;const el=now-t0;
+    if(el>=dur){finish();return}
+    if(now>=next){spawn(now);next=now+(el>dur/2?rnd(650,1100):rnd(900,1500))}
+    for(const s of signs){if(s.gone)continue;const p=(now-s.born)/s.fall;s.el.style.top=(p*(H+70)-70)+'px';
+      if(p>=1){s.gone=true;s.el.remove();if(s.isT&&!s.done)st.miss++}}
+    $('#gp').style.width=(el/dur*100)+'%';$('#gtm').textContent=fmt(Math.ceil((dur-el)/1000));raf=requestAnimationFrame(loop)}
+  function press(lane){const now=performance.now();const act=signs.filter(s=>!s.gone&&!s.done&&s.lane===lane);
+    const tg=act.find(s=>s.isT);if(tg){tg.done=true;st.hits++;st.rts.push(now-tg.born);tg.el.classList.add('hit')}
+    else{st.fa++;if(act[0]){act[0].done=true;act[0].el.classList.add('fa')}}}
+  function finish(){alive=false;cancelAnimationFrame(raf);G=null;
+    const rt=st.rts.length?Math.round(st.rts.reduce((a,b)=>a+b,0)/st.rts.length):0;
+    const acc=st.targets?Math.max(0,Math.round((st.hits-st.fa*.5)/st.targets*100)):0;store.set('s4',acc);
+    app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><h2>${t('resH')}</h2>
+    <div class="stats"><div class="stat"><b>${acc}%</b><span>${t('acc')}</span></div><div class="stat"><b>${st.hits}/${st.targets}</b><span>${t('hits')}</span></div><div class="stat"><b>${st.miss}</b><span>${t('miss')}</span></div><div class="stat"><b>${st.fa}</b><span>${t('fa')}</span></div><div class="stat"><b>${rt} <small>${t('ms')}</small></b><span>${t('rt')}</span></div></div>
+    <p class="lead">${lang==='he'?'הדיוק מחושב כפגיעות פחות חצי נקודה על כל לחיצה מיותרת. פספוסים ולחיצות מיותרות חשובים יותר ממהירות.':'تُحسب الدقة كالإصابات ناقص نصف نقطة عن كل ضغطة زائدة. التفويتات والضغطات الزائدة أهم من السرعة.'}</p>
+    <div class="row"><button class="cta" id="gstart">${t('again')}</button><button class="ghost" data-go="ips">${t('toTrack')}</button></div></div></div></section>`}
+  G={press,stop(){alive=false;cancelAnimationFrame(raf);G=null}};raf=requestAnimationFrame(loop)}
+
+/* ---------- Stage 6: story ---------- */
+const P='#14212b';
+const fig=(x,y,s=1,c='#2f6f93')=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-58" r="10" fill="#f2c9a0" stroke="${P}" stroke-width="2"/><rect x="-9" y="-46" width="18" height="26" rx="6" fill="${c}"/><path d="M-5 -20l-5 22M5 -20l6 22" stroke="${P}" stroke-width="4" stroke-linecap="round"/></g>`;
+const house=(x,broken)=>`<rect x="${x}" y="40" width="90" height="80" fill="#e9e2d6" stroke="${P}" stroke-width="2"/><polygon points="${x-6},42 ${x+45},10 ${x+96},42" fill="#e63946"/><rect x="${x+25}" y="62" width="40" height="30" fill="#bfe0f2" stroke="${P}" stroke-width="3"/>${broken?`<path d="M${x+45} 77l-12-10M${x+45} 77l14-12M${x+45} 77l-8 13M${x+45} 77l13 9" stroke="${P}" stroke-width="2"/>`:''}`;
+const SCN=[
+`<svg viewBox="0 0 240 160"><rect width="240" height="160" fill="#cfe8f5"/><rect y="118" width="240" height="42" fill="#8cc084"/>${house(140,false)}<circle cx="45" cy="70" r="26" fill="#4f9a5a"/><rect x="41" y="88" width="8" height="32" fill="#7a5230"/>${fig(80,140,1,'#e63946')}<circle cx="104" cy="134" r="7" fill="#fff" stroke="${P}" stroke-width="2"/></svg>`,
+`<svg viewBox="0 0 240 160"><rect width="240" height="160" fill="#cfe8f5"/><rect y="118" width="240" height="42" fill="#8cc084"/>${house(140,true)}<circle cx="186" cy="78" r="7" fill="#fff" stroke="${P}" stroke-width="2"/><path d="M110 120q30-50 68-44" stroke="${P}" stroke-dasharray="4 4" fill="none"/>${fig(80,140,1,'#e63946')}<path d="M70 92l-6-10M90 92l6-10" stroke="${P}" stroke-width="4" stroke-linecap="round"/></svg>`,
+`<svg viewBox="0 0 240 160"><rect width="240" height="160" fill="#cfe8f5"/><rect y="118" width="240" height="42" fill="#8cc084"/>${house(140,false)}${fig(110,140,1,'#e63946')}${fig(140,140,1.2,'#5b6b77')}<rect x="60" y="124" width="30" height="16" fill="#e9a400" stroke="${P}" stroke-width="2"/><rect x="70" y="120" width="10" height="5" fill="${P}"/></svg>`];
+const LINKW=[['בהתחלה','في البداية'],['לאחר מכן','بعد ذلك'],['פתאום','فجأة'],['בגלל ש','لأنّ'],['לכן','لذلك'],['כעבור כמה דקות','بعد بضع دقائق'],['למרות ש','رغم أنّ'],['בסוף','في النهاية']];
+let draft='';try{draft=localStorage.getItem('er_story')||''}catch(e){}
+function drawStory(){stopAll();const cnt=s=>s.trim()?s.trim().split(/\s+/).length:0;
+  app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="ips">→ ${t('back')}</button><span class="pill">6</span><h2>${t('storyH')}</h2><p class="lead">${t('storyP')}</p>
+  <div class="scenes">${SCN.map((s,i)=>`<figure>${s}${t('img')} ${i+1}</figure>`).join('')}</div>
+  <div class="box"><h3>${t('linkW')}</h3><div class="words">${LINKW.map(w=>`<span>${w[0]}${lang==='ar'?` · ${w[1]}`:''}</span>`).join('')}</div>
+  <div class="bar"><button class="ghost" id="st">${t('startT')}</button><span class="tm" id="tm">15:00</span><span id="wc" style="color:var(--mute)">${T[lang].wordsN(cnt(draft))}</span></div>
+  <textarea id="story" dir="rtl" lang="he" aria-label="${t('storyH')}">${esc(draft)}</textarea><small style="color:var(--mute)">${t('saved')} · ${t('aiSoon')}</small>
+  <h3 style="margin-top:20px">${t('chkH')}</h3><div class="chk">${['k1','k2','k3','k4','k5','k6'].map(k=>`<label><input type="checkbox">${t(k)}</label>`).join('')}</div></div></div></section>`;
+  $('#story').addEventListener('input',e=>{draft=e.target.value;$('#wc').textContent=T[lang].wordsN(cnt(draft));try{localStorage.setItem('er_story',draft)}catch(_){}});
+  $('#st').addEventListener('click',()=>{clearInterval(tick);const t0=Date.now();tick=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(tick);return}const left=900-Math.floor((Date.now()-t0)/1000);el.textContent=fmt(Math.max(0,left));el.classList.toggle('low',left<=60);if(left<=0)clearInterval(tick)},500)})}
+
+/* ---------- Stage 5 intro ---------- */
+function drawQ5Intro(){stopAll();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="ips">→ ${t('back')}</button><span class="pill">5</span><h2>${t('s5')}</h2><p class="lead">${t('q5P')}</p>
+  <h3>${t('q5H')}</h3><div class="cards">${['c1','c2','c3','c4'].map(c=>`<div><b>${t(c)}</b>${t(c+'p')}</div>`).join('')}</div>
+  <button class="cta" data-again="5" data-mode="learn">${t('q5Go')} ←</button></div></section>`}
+
+/* ---------- pages ---------- */
+const HERO=`<svg viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3e4c"/><stop offset="1" stop-color="#1f2d38"/></linearGradient></defs>
+<rect width="520" height="300" fill="url(#sky)"/><polygon points="230,40 290,40 470,300 50,300" fill="#14212b"/><polygon points="230,40 290,40 470,300 50,300" fill="none" stroke="#ffffff30" stroke-width="2"/>
+${[0,1,2,3,4].map(i=>{const y=60+i*i*10+i*28,h=8+i*5,w=3+i*2.2;return`<rect x="${260-w/2}" y="${y}" width="${w}" height="${h}" fill="#fff" opacity=".85"/>`}).join('')}
+<g transform="translate(70 120)"><rect x="-3" y="40" width="6" height="140" fill="#9db0bd"/><g transform="translate(-34 -26) scale(1.06)">${SIG.stop.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')}</g></g>
+<g transform="translate(430 140)"><rect x="-3" y="34" width="6" height="130" fill="#9db0bd"/><g transform="translate(-30 -28) scale(.95)">${SIG.noentry.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')}</g></g>
+<g transform="translate(190 96)"><rect x="-2" y="20" width="4" height="50" fill="#9db0bd"/><g transform="translate(-14 -10) scale(.44)">${SIG.yield.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')}</g></g>
+<g transform="translate(335 100)"><rect x="-2" y="20" width="4" height="56" fill="#9db0bd"/><g transform="translate(-15 -12) scale(.48)">${SIG.speed.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')}</g></g>
+<rect x="200" y="210" width="120" height="14" rx="3" fill="#e63946"/><rect x="200" y="210" width="20" height="14" fill="#fff"/><rect x="240" y="210" width="20" height="14" fill="#fff"/><rect x="280" y="210" width="20" height="14" fill="#fff"/><rect x="204" y="224" width="5" height="40" fill="#9db0bd"/><rect x="311" y="224" width="5" height="40" fill="#9db0bd"/></svg>`;
+function drawHome(){stopAll();app.innerHTML=`
+  <section class="hero"><div class="wrap"><div class="txt"><h1>${t('tag')}</h1><p>${t('heroP')}</p><button class="cta" data-go="ips">${t('start')} ←</button></div>${HERO}</div></section>
+  <section class="sec"><div class="wrap"><h2>${t('tracksH')}</h2><p class="lead">${t('tracksP')}</p><div class="tracks">
+  <button class="track on" data-go="ips"><b>${t('ips')}</b><small>${t('ipsS')}</small><span class="tag">${t('open')}</span></button>
+  ${['pol','mgb','fire'].map(k=>`<button class="track" disabled><b>${t(k)}</b><small>${t(k+'S')}</small><span class="tag">${t('soon')}</span></button>`).join('')}</div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><h2>${t('whyH')}</h2><div class="feat">${['f1','f2','f3'].map(f=>`<div><b>${t(f)}</b><p>${t(f+'p')}</p></div>`).join('')}</div></div></section>`}
+function drawTrack(){stopAll();const b=store.get();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="">→ ${t('back')}</button><h2>${t('trackH')}</h2><p class="lead">${t('trackP')}</p>
+  <div class="stages">${[1,2,3,4,5,6].map(i=>{const v=b['s'+i];return`<button class="stage" data-go="s${i}"><span class="n">${i}</span><span><b>${t('s'+i)}</b><small>${t('s'+i+'d')}</small></span>${i===6?'':`<span class="best ${v>=80?'g':''}">${v!==undefined?`${t('best')}: ${v}%`:t('notYet')}</span>`}</button>`}).join('')}</div></div></section>`}
+function drawStage(s){stopAll();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="ips">→ ${t('back')}</button><span class="pill">${s}</span><h2>${t('s'+s)}</h2><p class="lead">${t('s'+s+'d')}</p>
+  <div class="modes"><button class="mode" data-again="${s}" data-mode="learn"><b>${t('learn')}</b><span>${t('learnD')}</span></button><button class="mode t" data-again="${s}" data-mode="test"><b>${t('test')}</b><span>${t('testD')} (${CFG[s].n} · ${fmt(CFG[s].lim)})</span></button></div></div></section>`}
+function route(){const h=location.hash.slice(1);Q=null;
+  if(h==='ips')drawTrack();else if(h==='s4')drawGameIntro();else if(h==='s5')drawQ5Intro();else if(h==='s6')drawStory();else if(/^s[123]$/.test(h))drawStage(+h[1]);else drawHome();
+  window.scrollTo(0,0)}
+function setLang(l){lang=l;try{localStorage.setItem('er_lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));drawAuth();$('#foot').textContent=t('foot');
+  if(Q)drawQ();else if(!G)route()}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
+  if(el.dataset.lang){setLang(el.dataset.lang);return}
+  if(el.id==='home-btn'){go('');return}
+  if(el.id==='auth'){window.erCloud&&(user?window.erCloud.signOut():window.erCloud.signIn());return}
+  if(el.dataset.go!==undefined){go(el.dataset.go);return}
+  if(el.dataset.again){const s=+el.dataset.again;startQuiz(s,el.dataset.mode);window.scrollTo(0,0);return}
+  if(el.dataset.k!==undefined&&Q){choose(+el.dataset.k);return}
+  if(el.id==='nx'){advance();return}
+  if(el.id==='gstart'){startGame();return}
+  if(el.dataset.pad&&G){G.press(el.dataset.pad)}});
+document.addEventListener('keydown',e=>{if(G&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();G.press(e.key==='ArrowLeft'?'L':'R')}});
+function go(h){stopAll();Q=null;if(location.hash.slice(1)===h)route();else location.hash=h}
+window.addEventListener('hashchange',route);
+/* ---------- cloud bridge (firebase.js) ---------- */
+let user=null;
+function drawAuth(){const b=$('#auth');if(!b||!window.erCloud)return;b.hidden=false;b.textContent=user?`${t('signOut')} · ${user.name||''}`.trim():t('signIn')}
+window.erApp={ready(){drawAuth()},onUser(u,cloudBest){user=u;if(u&&cloudBest){const m=store.merge(cloudBest);window.erCloud.save(m)}drawAuth();if(!Q&&!G&&location.hash==='#ips')drawTrack()}};
+if(window.erCloud)drawAuth();
+setLang(lang);
+}
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
