@@ -960,12 +960,12 @@ ${[0,1,2,3,4].map(i=>{const y=60+i*i*10+i*28,h=8+i*5,w=3+i*2.2;return`<rect x="$
 <g transform="translate(190 96)"><rect x="-2" y="20" width="4" height="50" fill="#9db0bd"/><g transform="translate(-14 -10) scale(.44)">${SIG.yield.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')}</g></g>
 <g transform="translate(335 100)"><rect x="-2" y="20" width="4" height="56" fill="#9db0bd"/><g transform="translate(-15 -12) scale(.48)">${SIG.speed.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')}</g></g>
 <rect x="200" y="210" width="120" height="14" rx="3" fill="#e63946"/><rect x="200" y="210" width="20" height="14" fill="#fff"/><rect x="240" y="210" width="20" height="14" fill="#fff"/><rect x="280" y="210" width="20" height="14" fill="#fff"/><rect x="204" y="224" width="5" height="40" fill="#9db0bd"/><rect x="311" y="224" width="5" height="40" fill="#9db0bd"/></svg>`;
-function drawHome(){stopAll();app.innerHTML=`
+function drawHome(){delete document.body.dataset.unit;stopAll();app.innerHTML=`
   <section class="hero"><div class="wrap"><div class="txt"><h1>${t('tag')}</h1><p>${t('heroP')}</p><div class="row"><button class="cta" data-go="${curTrack}">${t('start')} ←</button><button class="ghost lt2" data-go="vision">${t('vLink')}</button></div></div>${HERO}</div></section>
   <section class="sec"><div class="wrap"><h2>${t('tracksH')}</h2><p class="lead">${t('tracksP')}</p><div class="tracks">
-  ${Object.keys(TRACKS).map(k=>`<button class="track ${k===curTrack?'on':''}" data-go="${k}"><b>${t(k)}</b><small>${t(k+'S')}</small><span class="tag">${TRACKS[k].mods.length} ${t('stagesW')}</span></button>`).join('')}</div></div></section>
+  ${Object.keys(TRACKS).map(k=>`<button class="track ${k===curTrack?'on':''}" data-code="${({pol:'POLICE',mgb:'BORDER POLICE',fire:'FIRE & RESCUE',ips:'PRISON SERVICE'})[k]}" data-go="${k}"><b>${t(k)}</b><small>${t(k+'S')}</small><span class="tag">${TRACKS[k].mods.length} ${t('stagesW')}</span></button>`).join('')}</div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><h2>${t('whyH')}</h2><div class="feat">${['f1','f2','f3'].map(f=>`<div><b>${t(f)}</b><p>${t(f+'p')}</p></div>`).join('')}</div></div></section>`}
-function drawTrack(tr){stopAll();curTrack=tr;try{localStorage.setItem('er_track',tr)}catch(e){}const b=store.get();
+function drawTrack(tr){document.body.dataset.unit=tr;stopAll();curTrack=tr;try{localStorage.setItem('er_track',tr)}catch(e){}const b=store.get();
   app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="">→ ${t('back')}</button><h2>${t('trk')} ${t(tr)}</h2><p class="lead">${t(tr+'P')}</p>
   <div class="acts"><button class="act a1" data-go="diag"><b>${t('diagH')}</b><small>${t('diagS')}</small></button><button class="act" data-go="full"><b>${t('fullH')}</b><small>${t('fullS')}</small></button><button class="act" data-go="me"><b>${t('meH')}</b><small>${t('meS')}</small></button><button class="act" data-go="plans"><b>${t('plH')}</b><small>${t('plS')}</small></button></div>
   ${(()=>{let n=0;return TRACKS[tr].ch.map(([ck,ms])=>`<h3 class="chh">${t(ck)}</h3><div class="stages">${ms.map(id=>{n++;const v=b[id];return`<button class="stage" data-go="${id}"><span class="n">${n}</span><span><b>${t(id)}</b><small>${t(id+'d')}</small></span>${SCORED(id)?`<span class="best ${v>=80?'g':''}">${v!==undefined?`${t('best')}: ${v}%`:t('notYet')}</span>`:''}</button>`}).join('')}</div>`).join('')})()}
@@ -1086,5 +1086,19 @@ setLang(lang);
 }
 </script>
 <script type="module" src="firebase.js"></script>
+<style id="elite-v2">
+:root{--road:#101e2d;--red:#a83c35;--bg:light-dark(#f3f2ee,#101820);--card:light-dark(#fff,#1b2833);--line:light-dark(#d7dce0,#344451)}
+.wrap{max-width:1200px}.top{border-bottom:3px solid #bba478}.top .wrap{height:72px}.brand svg{border-radius:2px}.langs,.langs button,.auth{border-radius:4px}
+.hero{padding:48px 0;background:#101e2d}.hero .wrap{align-items:center;grid-template-columns:1.1fr 1fr}.hero .txt{padding:24px 0}.hero h1{font-size:clamp(38px,6vw,76px);letter-spacing:-.035em}.hero svg{border:1px solid #ffffff30}.hero .txt:before{content:"ELITE / RECRUIT";display:block;direction:ltr;text-align:start;color:#d3b987;font-size:13px;letter-spacing:.24em;margin-bottom:20px}
+.cta,.ghost,.gbtn,.ef input,.act,.stage,.stage .n,.mode,.box,.plan,.pq,.tab,.sopt,.pill{border-radius:5px}.cta{background:var(--road);border:1px solid #ffffff35}.hero .cta,.login .cta{background:#d3b987;color:#14212b}.sec h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.025em}.tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.track{position:relative;overflow:hidden;isolation:isolate;min-height:220px;border:0!important;border-radius:3px;color:white;background:var(--unit);padding:24px;justify-content:end;transition:transform .2s,box-shadow .2s}.track:before{content:attr(data-code);position:absolute;inset-block-start:12px;inset-inline-start:24px;font-size:12px;letter-spacing:.2em;color:#ffffffbb}.track:after{content:"";position:absolute;z-index:-1;inset-inline-end:-30px;inset-block-start:-45px;width:180px;height:180px;border:28px double #ffffff18;transform:rotate(35deg)}.track b{font-size:clamp(23px,3vw,34px)}.track small{color:#fff;opacity:.85}.track .tag,.track.on .tag{background:#ffffff20;color:white;border-radius:2px;margin-top:10px}.track:hover{transform:translateY(-3px);box-shadow:0 12px 25px #0002}.track.on{outline:2px solid #bba478;outline-offset:3px}
+[data-go=pol]{--unit:#173c70}[data-go=mgb]{--unit:#344d38}[data-go=fire]{--unit:#9b2928}[data-go=ips]{--unit:#254c67}
+body[data-unit=pol]{--road:#173c70}body[data-unit=mgb]{--road:#344d38}body[data-unit=fire]{--road:#9b2928}body[data-unit=ips]{--road:#254c67}
+body[data-unit] .act.a1{background:var(--road)}.stage{border-inline-start:4px solid var(--road);padding:18px}.stage:hover,.act:hover,.mode:hover{border-color:var(--blue)}.chh{border-bottom:1px solid var(--line);padding-bottom:10px;letter-spacing:.02em}.feat div{border-top-color:#bba478}.login{background:#101e2d}.login h1{font-size:clamp(36px,5vw,64px)}.login .pic svg{max-width:100%}
+.er-independent{font-size:12px;color:var(--mute);text-align:center;padding:12px 16px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero{padding:20px 0}.hero .txt{padding:10px 0}.track{min-height:180px;padding:15px}.track:before{inset-inline-start:15px}.track b{font-size:22px}.top .wrap{height:62px}}
+@media(max-width:370px){.tracks{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.track{animation:er-enter .35s both}.track:nth-child(2){animation-delay:.05s}.track:nth-child(3){animation-delay:.1s}.track:nth-child(4){animation-delay:.15s}@keyframes er-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+<div class="er-independent" lang="he">פלטפורמת הכנה עצמאית · אינה אתר רשמי של גופי הביטחון</div><div class="er-independent" lang="ar">منصة إعداد مستقلة · ليست موقعًا رسميًا للجهات الأمنية</div>
 </body>
 </html>
