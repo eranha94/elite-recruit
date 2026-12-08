@@ -1,0 +1,12 @@
+
+.top{position:sticky;top:0;z-index:5;background:var(--road);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px;background:none;border:0;padding:0;color:#fff}
+.brand svg{width:30px;height:30px}
+.auth{margin-inline-start:auto;background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;min-height:36px;font-size:14px;white-space:nowrap}
+.auth+.langs{margin-inline-start:0}
+.brand{white-space:nowrap}
+@media(max-width:430px){.top .wrap{gap:8px}.auth .nm{display:none}.langs button{padding:6px 10px}body:has(.auth:not([hidden])) .bt{display:none}}
+.langs{margin-inline-start:auto;display:flex;background:#ffffff1a;border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:#fff;padding:6px 14px;border-radius:999px;font-weight:600;min-height:36px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--road)}
