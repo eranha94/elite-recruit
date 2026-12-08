@@ -1,0 +1,16 @@
+
+/* VOICE: a serious, encouraging coach — clear instructions, no fluff.
+   IDEA: a training ground road: lanes, signs and checkpoints the candidate passes through.
+   PICTURE: a road receding into the distance, signs on both sides, stages as checkpoints.
+   COLOUR and TYPE: deep road-asphalt slate, signal red accent, steel-blue support; Heebo + Noto Sans Arabic.
+   LAYOUT: one calm column of stage cards; practice screens full-width, controls big for the phone. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#0f171d);--card:light-dark(#ffffff,#18232b);--ink:light-dark(#14212b,#e8edf1);--mute:light-dark(#5b6b77,#9db0bd);--line:light-dark(#dde3e7,#2a3843);--road:#1f2d38;--red:#e63946;--blue:light-dark(#2f6f93,#7fb6d6);--ok:light-dark(#1f7a4d,#5fd39a);--soft:light-dark(#eef3f6,#1c2a34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,body:lang(ar){font-family:"Noto Sans Arabic",Heebo,system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
