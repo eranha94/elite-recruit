@@ -334,7 +334,7 @@ let refState='idle',refTimer=null,refT0=0,refLast=null,refBest=null;const t=k=>T
                   <button class="btn-primary chamfer" data-go="diag">${t('ctaMain')}</button>
                   <button class="btn-ghost chamfer" id="jump-reflex">${t('ctaReflex')}</button>
                 </div>
-                </div><div id="reflex-slot">${reflexMarkup()}</div>
+                </div><div id="reflex-slot">${window.erWarmup.markup()}</div>
             </div>
           </section>
 
