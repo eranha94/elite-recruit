@@ -1,0 +1,10 @@
+{
+  "name": "elite-recruit",
+  "private": true,
+  "scripts": { "build": "node scripts/build.mjs" },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "@fontsource-variable/heebo": "5.1.1",
+    "@fontsource-variable/noto-sans-arabic": "5.1.1"
+  }
+}

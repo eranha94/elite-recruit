@@ -2,7 +2,15 @@
 // If Auth or Firestore are not enabled yet, the site keeps working with local storage only.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+// Firestore is loaded only after a user signs in, so visitors don't download it.
+let fs = null;
+async function store() {
+  if (!fs) {
+    const m = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
+    fs = { m, db: m.getFirestore(app) };
+  }
+  return fs;
+}
 
 const firebaseConfig = {
   apiKey: "AIzaSyCdvSpFo6fJhICNMFTVQ9TfEkLMkxG3wtU",
@@ -16,7 +24,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 auth.languageCode = "he";
-const db = getFirestore(app);
 let uid = null;
 
 window.erCloud = {
@@ -57,7 +64,7 @@ window.erCloud = {
   // data: { best?: {stage: pct}, hist?: [attempts] }
   async save(data) {
     if (!uid) return;
-    try { await setDoc(doc(db, "users", uid), { ...data, updatedAt: serverTimestamp() }, { merge: true }); }
+    try { const { m, db } = await store(); await m.setDoc(m.doc(db, "users", uid), { ...data, updatedAt: m.serverTimestamp() }, { merge: true }); }
     catch (e) { console.warn("save failed", e.code || e); }
   }
 };
@@ -67,7 +74,8 @@ onAuthStateChanged(auth, async (u) => {
   let cloudBest = null;
   if (u) {
     try {
-      const snap = await getDoc(doc(db, "users", u.uid));
+      const { m, db } = await store();
+      const snap = await m.getDoc(m.doc(db, "users", u.uid));
       cloudBest = snap.exists() ? { best: snap.data().best || {}, hist: snap.data().hist || [] } : { best: {}, hist: [] };
     } catch (e) { console.warn("load failed", e.code || e); }
   }

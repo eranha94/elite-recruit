@@ -1,4 +1,5 @@
 function route(){const h=location.hash.slice(1);Q=null;SIM=null;
+  if(authState==='pending'&&(!h||h==='vision')){h==='vision'?drawVision():drawHome();return}
   if(authState==='pending'){app.innerHTML=`<section class="login"><div class="wrap"><p>${t('loading')}</p></div></section>`;return}
   if(authState==='out'){if(h==='vision')drawVision();else if(!h)drawHome();else {if(TRACKS[h])curTrack=h;drawLogin()}window.scrollTo(0,0);return}
   if(TRACKS[h])drawTrack(h);else if(h==='vision')drawVision();else if(h==='me')drawMe();else if(h==='plans')drawPlans();else if(h==='diag'||h==='full')drawSimIntro(h);else if(t(h)!==undefined&&(CFG[h]||['s4','s6','fit','iv','pers'].includes(h)))drawModule(h);else drawHome();

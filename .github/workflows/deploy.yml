@@ -18,24 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Stamp deployment assets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build (bundle + minify + hashed file names)
         run: |
-          python3 - <<'PY'
-          import os, re
-          from pathlib import Path
-          p = Path("public/index.html")
-          html = p.read_text(encoding="utf-8")
-          version = os.environ["GITHUB_SHA"]
-          html = html.replace("</head>", f'<meta name="er-build" content="{version}">\n</head>')
-          def stamp(m):
-              prefix, url = m.groups()
-              if url.startswith(("https:", "http:", "//", "#")):
-                  return m.group(0)
-              return prefix + url + "?v=" + version + '"'
-          html = re.sub(r'((?:src|href)=")([^"]+\.(?:js|css))"', stamp, html)
-          p.write_text(html, encoding="utf-8")
-          print("Stamped build", version)
-          PY
+          npm ci --no-audit --no-fund
+          npm run build
       - name: Write service account
         run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
       - name: Deploy hosting
