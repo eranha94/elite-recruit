@@ -12,6 +12,7 @@ function setLang(l){lang=l;try{localStorage.setItem('er_lang',l)}catch(e){}docum
   if(Q)drawQ();else if(!G)route()}
 document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
   if(location.hash==='#admin'&&isAdminUser()&&adminClick(el))return;
+  if((el.dataset.rq||el.dataset.rqedit)&&reqClick(el))return;
   if(el.dataset.lang){setLang(el.dataset.lang);return}
   if(el.id==='home-btn'){go('');return}
   if(el.id==='auth'){window.erCloud&&user&&window.erCloud.signOut();return}

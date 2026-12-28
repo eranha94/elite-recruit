@@ -15,6 +15,11 @@ service cloud.firestore {
       allow read: if isOwner(uid) || isAdmin();
       allow write: if isAdmin();
     }
+    // package requests: written by the requestPackage function; admins update/delete
+    match /requests/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow update, delete: if isAdmin();
+    }
     // active session + devices: written by Cloud Functions; admins may reset
     match /sessions/{uid} {
       allow read: if isOwner(uid) || isAdmin();

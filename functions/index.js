@@ -155,3 +155,29 @@ exports.submitFinal = onCall(async (req) => {
   }
   return { score: g.s, label: g.label };
 });
+
+// Package request: the trainee picks one course and leaves a phone; the admins get an email.
+exports.requestPackage = onCall(async (req) => {
+  const a = mustAuth(req);
+  const track = String(req.data?.track || "");
+  const name = String(req.data?.name || "").trim().slice(0, 80);
+  const phone = String(req.data?.phone || "").replace(/[^\d+\-\s]/g, "").trim().slice(0, 20);
+  if (!TRACKS.includes(track)) throw new HttpsError("invalid-argument", "track");
+  if (name.length < 2) throw new HttpsError("invalid-argument", "name");
+  if (phone.replace(/\D/g, "").length < 9) throw new HttpsError("invalid-argument", "phone");
+  const email = a.token.email || "";
+  await db.doc(`requests/${a.uid}`).set({ uid: a.uid, track, name, phone, email, status: "pending", at: new Date().toISOString() });
+  await db.doc(`users/${a.uid}`).set({ name, phone }, { merge: true });
+  const tx = mailer();
+  if (tx) {
+    const from = process.env.MAIL_FROM || process.env.SMTP_USER;
+    const wa = "972" + phone.replace(/\D/g, "").replace(/^0/, "");
+    const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6">
+      <h2 style="margin:0 0 8px">בקשה חדשה לחבילה</h2>
+      <p><b>שם:</b> ${esc(name)}<br><b>טלפון:</b> <a href="tel:${esc(phone)}">${esc(phone)}</a> · <a href="https://wa.me/${wa}">וואטסאפ</a><br>
+      <b>אימייל:</b> ${esc(email)}<br><b>קורס:</b> ${esc(TRACK_HE[track])}</p>
+      <p>אחרי הסדרת התשלום: מערכת ניהול ← בקשות ממתינות ← אישור ופתיחה.</p></div>`;
+    await Promise.allSettled(adminEmails().map((e) => tx.sendMail({ from, to: e, subject: `בקשה חדשה · ${TRACK_HE[track]} · ${name}`, html })));
+  }
+  return { ok: true };
+});

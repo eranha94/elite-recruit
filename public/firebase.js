@@ -80,10 +80,11 @@ window.erCloud = {
   // ---- admin ----
   async adminList() {
     const { m, db } = await store();
-    const [us, ss, se, fi] = await Promise.all(["users", "subs", "sessions", "finals"].map((c) => m.getDocs(m.collection(db, c))));
+    const [us, ss, se, fi, rq] = await Promise.all(["users", "subs", "sessions", "finals", "requests"].map((c) => m.getDocs(m.collection(db, c))));
     const rows = {};
     const row = (id) => (rows[id] = rows[id] || { uid: id, tracks: {}, devices: 0, finals: {} });
-    us.forEach((d) => Object.assign(row(d.id), { email: d.data().email || "", name: d.data().name || "", lastSeen: d.data().lastSeen?.toDate?.() || null }));
+    us.forEach((d) => Object.assign(row(d.id), { email: d.data().email || "", name: d.data().name || "", lastSeen: d.data().lastSeen?.toDate?.() || null, phone: d.data().phone || "" }));
+    rq.forEach((d) => { const x = d.data(); const r = row(d.id); r.req = x; if (!r.email) r.email = x.email || ""; if (!r.name) r.name = x.name || ""; if (!r.phone) r.phone = x.phone || ""; });
     ss.forEach((d) => { row(d.id).sub = d.data(); });
     se.forEach((d) => { const x = d.data(); row(d.id).devices = Object.keys(x.devices || {}).length; row(d.id).deviceList = Object.values(x.devices || {}); });
     fi.forEach((d) => { const x = d.data(); if (x.uid) row(x.uid).finals[x.track] = x.used || 0; });
@@ -101,6 +102,14 @@ window.erCloud = {
     const entry = { at: new Date().toISOString(), note, track: data?.track || null, until: data?.until || null, by: auth.currentUser?.email || "" };
     if (data) await m.setDoc(ref, { track: data.track, start: data.start, until: data.until, pkg: "zoom30", history: m.arrayUnion(entry) }, { merge: true });
     else await m.setDoc(ref, { track: null, until: null, history: m.arrayUnion(entry) }, { merge: true });
+  },
+  async setRequest(targetUid, status) {
+    const { m, db } = await store();
+    const ref = m.doc(db, "requests", targetUid);
+    if (status) await m.updateDoc(ref, { status, decidedAt: new Date().toISOString() }); else await m.deleteDoc(ref);
+  },
+  async requestPackage(track, name, phone) {
+    try { await call("requestPackage", { track, name, phone }); return null; } catch (e) { return fnCode(e) || "error"; }
   },
   async resetDevices(targetUid) { const { m, db } = await store(); await m.deleteDoc(m.doc(db, "sessions", targetUid)); },
   async resetFinals(targetUid) { const { m, db } = await store(); await Promise.all(["ips", "pol", "mgb", "fire"].map((t) => m.deleteDoc(m.doc(db, "finals", `${targetUid}_${t}`)))); },
@@ -135,7 +144,7 @@ onAuthStateChanged(auth, async (u) => {
   uid = u ? u.uid : null;
   unsubs.forEach((f) => f()); unsubs = []; mySession = null;
   const C = window.erCloud;
-  C.gate = false; C.admin = false; C.subs = {}; C.finalState = {};
+  C.gate = false; C.admin = false; C.subs = {}; C.finalState = {}; C.req = null;
   let cloudBest = null;
   if (u) {
     try {
@@ -161,6 +170,10 @@ onAuthStateChanged(auth, async (u) => {
       await new Promise((res) => {
         let first = true;
         unsubs.push(m.onSnapshot(m.doc(db, "subs", u.uid), (d) => { C.sub = d.data() || null; if (first) { first = false; res(); } else window.erApp?.onAccess?.(); }, () => res()));
+      });
+      await new Promise((res) => {
+        let first = true;
+        unsubs.push(m.onSnapshot(m.doc(db, "requests", u.uid), (d) => { C.req = d.data() || null; if (first) { first = false; res(); } else window.erApp?.onAccess?.(); }, () => { C.req = null; res(); }));
       });
       const fq = await m.getDocs(m.query(m.collection(db, "finals"), m.where("uid", "==", u.uid)));
       fq.forEach((d) => { C.finalState[d.data().track] = { used: d.data().used || 0 }; });
