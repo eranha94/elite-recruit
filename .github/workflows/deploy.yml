@@ -1,7 +1,8 @@
 name: Deploy
 
 # Every push to main goes to the TEST site.
-# The LIVE site is deployed only by hand: Actions -> Deploy -> Run workflow -> target: live
+# By hand: Actions -> Deploy -> Run workflow -> target:
+#   test / live = the website,  backend = Cloud Functions + Firestore rules (shared by both sites)
 on:
   push:
     branches: [main]
@@ -10,7 +11,7 @@ on:
       target:
         description: "Where to deploy"
         type: choice
-        options: [test, live]
+        options: [test, live, backend]
         default: test
 
 jobs:
@@ -21,15 +22,47 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Write service account
+        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
+
       - name: Build (bundle + minify + hashed file names)
+        if: github.event.inputs.target != 'backend'
         run: |
           npm ci --no-audit --no-fund
           npm run build
-      - name: Write service account
-        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
       - name: Deploy hosting
+        if: github.event.inputs.target != 'backend'
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
         run: |
           TARGET="${{ github.event.inputs.target || 'test' }}"
           npx --yes firebase-tools@13 deploy --only "hosting:$TARGET" --project elite-recruit-df682 --non-interactive
+
+      - name: Backend - install function dependencies
+        if: github.event.inputs.target == 'backend'
+        run: npm ci --prefix functions --no-audit --no-fund
+      - name: Backend - write function settings
+        if: github.event.inputs.target == 'backend'
+        env:
+          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+        run: |
+          {
+            echo "ADMIN_EMAILS=${ADMIN_EMAILS}"
+            echo "SMTP_USER=${SMTP_USER}"
+            echo "SMTP_PASS=${SMTP_PASS}"
+            [ -n "$SMTP_HOST" ] && echo "SMTP_HOST=${SMTP_HOST}"
+            [ -n "$SMTP_PORT" ] && echo "SMTP_PORT=${SMTP_PORT}"
+            [ -n "$MAIL_FROM" ] && echo "MAIL_FROM=${MAIL_FROM}"
+            true
+          } > functions/.env
+          echo "ADMIN_EMAILS set: $([ -n "$ADMIN_EMAILS" ] && echo yes || echo NO) · SMTP set: $([ -n "$SMTP_USER" ] && [ -n "$SMTP_PASS" ] && echo yes || echo NO)"
+      - name: Backend - deploy functions + Firestore rules
+        if: github.event.inputs.target == 'backend'
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+        run: npx --yes firebase-tools@13 deploy --only functions,firestore:rules --project elite-recruit-df682 --non-interactive --force
