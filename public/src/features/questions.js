@@ -310,5 +310,5 @@ function genMem1(){const a=[];while(a.length<6){const c=pick(LET2);if(a[a.length
 const genMem=n=>Array.from({length:n},genMem1);
 
 /* ---------- quiz engine ---------- */
-const CFG={ma:{gen:genMa,n:10,lim:480},hb:{gen:genHe,n:10,lim:420},s2:{gen:gen2,n:8,lim:300},s2h:{gen:gen2h,n:8,lim:420},s3:{gen:genAcc,n:15,lim:150,fixed:accFixed,flim:300},mem:{gen:genMem,n:10,lim:0},s5:{gen:gen5,n:5,lim:0},fm:{gen:genFm,n:10,lim:480},fh:{gen:genFh,n:10,lim:420},en:{gen:genEn,n:8,lim:480},sp:{gen:genSp,n:12,lim:180},mc:{gen:genMc,n:8,lim:420}};
+const CFG={ma:{gen:genMaSim,n:30,lim:0,per:30},hb:{gen:genHe,n:10,lim:420},s2:{gen:genShapes,n:30,lim:0,per:50},s2h:{gen:genShapesHard,n:15,lim:0,per:50},s3:{gen:genAcc,n:15,lim:150,fixed:accFixed,flim:300},mem:{gen:genMem,n:10,lim:0},s5:{gen:gen5,n:5,lim:0},fm:{gen:genFm,n:10,lim:480},fh:{gen:genFh,n:10,lim:420},en:{gen:genEn,n:8,lim:480},sp:{gen:genSp,n:12,lim:180},mc:{gen:genMc,n:8,lim:420}};
 let Q=null,tick=null;

@@ -71,12 +71,10 @@ function drawStory(){stopAll();const cnt=s=>s.trim()?s.trim().split(/\s+/).lengt
   <div class="tabs">${[0,1,2].map(i=>`<button class="tab" data-st="${i}" aria-pressed="${i===storyI}">${t('img')} ${i+1}${d[i]&&d[i].trim()?' ✓':''}</button>`).join('')}</div>
   <figure class="simg"><img src="story${storyI+1}.webp" alt="${t('img')} ${storyI+1}" loading="lazy"></figure>
   <div class="box"><div class="cards" style="margin-top:0"><div><b>${t('stB')}</b>${t('stBp')}</div><div><b>${t('stN')}</b>${t('stNp')}</div><div><b>${t('stA')}</b>${t('stAp')}</div></div>
-  <h3>${t('linkW')}</h3><div class="words">${LINKW.map(w=>`<span>${w[0]}${lang==='ar'?` · ${w[1]}`:''}</span>`).join('')}</div>
-  <div class="bar"><button class="ghost" id="st">${t('startT')}</button><span class="tm" id="tm">15:00</span><span id="wc" style="color:var(--mute)">${T[lang].wordsN(cnt(cur))}</span></div>
+  <div class="bar"><span id="wc" style="color:var(--mute)">${T[lang].wordsN(cnt(cur))}</span></div>
   <textarea id="story" dir="rtl" lang="he" aria-label="${t('storyH')}">${esc(cur)}</textarea><small style="color:var(--mute)">${t('saved')} · ${t('stNote')}</small>
   <h3 style="margin-top:20px">${t('chkH')}</h3><div class="chk">${['k1','k2','k3','k4','k5','k6'].map(k=>`<label><input type="checkbox">${t(k)}</label>`).join('')}</div></div></div></section>`;
-  $('#story').addEventListener('input',e=>{const d2=stDraft();d2[storyI]=e.target.value;$('#wc').textContent=T[lang].wordsN(cnt(e.target.value));try{localStorage.setItem('er_story3',JSON.stringify(d2))}catch(_){}});
-  $('#st').addEventListener('click',()=>{clearInterval(tick);const t0=Date.now();tick=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(tick);return}const left=900-Math.floor((Date.now()-t0)/1000);el.textContent=fmt(Math.max(0,left));el.classList.toggle('low',left<=60);if(left<=0)clearInterval(tick)},500)})}
+  $('#story').addEventListener('input',e=>{const d2=stDraft();d2[storyI]=e.target.value;$('#wc').textContent=T[lang].wordsN(cnt(e.target.value));try{localStorage.setItem('er_story3',JSON.stringify(d2))}catch(_){}})}
 
 /* ---------- Stage 5 intro ---------- */
 function drawQ5Intro(){stopAll();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="${curTrack}">→ ${t('back')}</button><span class="pill">${idxIn('s5')||''}</span><h2>${t('s5')}</h2><p class="lead">${t('q5P')}</p>
@@ -86,11 +84,13 @@ function drawQ5Intro(){stopAll();app.innerHTML=`<section class="sec"><div class=
 /* ---------- tracks ---------- */
 /* ---------- tracks ---------- */
 const CH_A=[['chMath',['ma']],['chHeb',['hb']],['chShape',['s2']],['chDiag',['s3','mem','s4']],['chPers',['pers','s5']],['chStory',['s6']]];
-const SIM_A={diag:[{s:'ma',n:8,lim:480},{s:'hb',n:8,lim:420},{s:'s2',n:6,lim:360},{s:'s3',n:10,lim:120},{s:'s4',dur:60000}],full:[{s:'ma',n:30,lim:1500},{s:'hb',n:30,lim:1200},{s:'s2',n:30,lim:1200},{s:'s3',n:30,lim:300},{s:'s4',dur:120000}]};
-const TRACKS={ips:{ch:CH_A,...SIM_A},pol:{ch:CH_A,...SIM_A},mgb:{ch:CH_A,...SIM_A},
+const CH_B=[['chMath',['ma']],['chHeb',['hb']],['chShape',['s2']],['chDiag',['s3','mem']],['chPers',['pers','s5']],['chStory',['s6']]];
+const SIM_A={diag:[{s:'ma',n:8,per:30},{s:'hb',n:8,lim:420},{s:'s2',n:6,per:50},{s:'s3',n:10,lim:120},{s:'s4',dur:60000}],full:[{s:'ma',n:30,per:30},{s:'hb',n:30,lim:1200},{s:'s2',n:30,per:50},{s:'s3',n:30,lim:300},{s:'s4',dur:120000}]};
+const SIM_B={diag:SIM_A.diag.filter(x=>x.s!=='s4'),full:SIM_A.full.filter(x=>x.s!=='s4')};
+const TRACKS={ips:{ch:CH_A,...SIM_A},pol:{ch:CH_A,...SIM_A},mgb:{ch:CH_B,...SIM_B},
 fire:{ch:[['chFm',['fm']],['chFh',['fh']],['chEn',['en']],['chFs',['s2h']],['chSp',['sp']],['chMc',['mc']]],
- diag:[{s:'fm',n:5,lim:300},{s:'fh',n:5,lim:240},{s:'en',n:4,lim:240},{s:'s2h',n:4,lim:300},{s:'sp',n:5,lim:150},{s:'mc',n:4,lim:240}],
- full:[{s:'fm',n:20,lim:1200},{s:'fh',n:20,lim:1000},{s:'en',n:10,lim:600},{s:'s2h',n:15,lim:900},{s:'sp',n:20,lim:400},{s:'mc',n:10,lim:600}]}};
+ diag:[{s:'fm',n:5,lim:300},{s:'fh',n:5,lim:240},{s:'en',n:4,lim:240},{s:'s2h',n:4,per:50},{s:'sp',n:5,lim:150},{s:'mc',n:4,lim:240}],
+ full:[{s:'fm',n:20,lim:1200},{s:'fh',n:20,lim:1000},{s:'en',n:10,lim:600},{s:'s2h',n:15,per:50},{s:'sp',n:20,lim:400},{s:'mc',n:10,lim:600}]}};
 for(const k in TRACKS)TRACKS[k].mods=TRACKS[k].ch.flatMap(c=>c[1]);
 let curTrack='ips';try{curTrack=localStorage.getItem('er_track')||'ips'}catch(e){}
 if(!TRACKS[curTrack])curTrack='ips';

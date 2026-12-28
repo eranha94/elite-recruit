@@ -1,0 +1,30 @@
+/* exam: shapes (series / matrix / analogy), math bank, keypad, final grade */
+.sfig{margin:10px 0 4px}
+.sfig svg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px}
+.srow{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;align-items:center;max-width:620px}
+.srow .sq,.mx .mxq{aspect-ratio:1;display:grid;place-items:center;border:2px dashed #9aa3ab;border-radius:6px;background:#fff;color:#111;font-weight:800;font-size:clamp(20px,5vw,34px)}
+.srow.an{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px}
+.srow.an>b{font-size:20px;font-weight:800;color:var(--ink);padding:0 2px}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:330px;margin-inline:auto;background:#fff;padding:4px;border-radius:8px}
+.opts.sh5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:620px}
+.opts.sh5 .opt{padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;min-height:0}
+.opts.sh5 .opt svg{width:100%;height:auto;aspect-ratio:1;border-radius:6px}
+.whys{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:6px;font-size:15px}
+.whys li{color:var(--mute)}.whys li.y{color:var(--ok);font-weight:600}.whys li.me{font-weight:700}.whys li.me:not(.y){color:var(--red)}
+.kp{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.kp .pad{min-height:58px}
+.grade{display:flex;align-items:center;gap:16px;border-radius:16px;padding:16px 20px;margin:14px 0;background:var(--soft)}
+.grade b{font-size:clamp(40px,9vw,60px);line-height:1}.grade b small{font-size:.4em;opacity:.7}
+.grade span{font-size:clamp(20px,4vw,26px);font-weight:800}
+.grade.grA{background:color-mix(in srgb,var(--ok) 18%,transparent)}.grade.grB{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.grade.grC{background:color-mix(in srgb,#e9a400 18%,transparent)}.grade.grD{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.lockcard{text-align:center;padding:28px 18px}
+.lockcard b{display:block;font-size:22px;margin-bottom:6px}
+.adm table{width:100%;border-collapse:collapse;font-size:14px}
+.adm th,.adm td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+.adm .chips{display:flex;flex-wrap:wrap;gap:6px}
+.adm .chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;background:var(--card);min-height:32px}
+.adm .chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.adm input[type=search]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 12px}
+@media(max-width:600px){.adm thead{display:none}.adm tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.adm td{border:0;padding:3px 0}}
+.lockpill{font-style:normal;font-size:12px;font-weight:700;background:#0006;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}

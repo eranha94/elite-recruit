@@ -1,20 +1,23 @@
 function stopAll(){clearInterval(tick);tick=null;if(G)G.stop()}
-function startQuiz(s,mode,over){stopAll();const c={...CFG[s],...(over||{})};const fx=mode==='test'&&!over&&CFG[s].fixed;if(fx)c.lim=CFG[s].flim;Q={s,mode,qs:fx?CFG[s].fixed():CFG[s].gen(c.n),i:0,ans:[],t0:Date.now(),lim:mode==='test'?c.lim:0,shown:false,qt:Date.now()};
-  if(Q.lim)tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=Q.lim-Math.floor((Date.now()-Q.t0)/1000);if(left<=0){endQuiz(true);return}el.textContent=fmt(left);el.classList.toggle('low',left<=30)},250);
+function startQuiz(s,mode,over){stopAll();const c={...CFG[s],...(over||{})};const fx=mode==='test'&&!over&&CFG[s].fixed;if(fx)c.lim=CFG[s].flim;Q={s,mode,qs:over&&over.qs?over.qs:fx?CFG[s].fixed():CFG[s].gen(c.n),i:0,ans:[],t0:Date.now(),lim:mode==='test'?c.lim:0,per:mode==='test'?(c.per||0):0,key:over&&over.key,back:over&&over.back,title:over&&over.title,shown:false,qt:Date.now()};
+  if(Q.lim||Q.per)tick=setInterval(()=>{const el=$('#tm');if(!el||!Q)return;
+    if(Q.per){const left=Math.ceil((Q.qt+Q.per*1000-Date.now())/1000);if(left<=0){advance();return}el.textContent=fmt(left);el.classList.toggle('low',left<=10);return}
+    const left=Q.lim-Math.floor((Date.now()-Q.t0)/1000);if(left<=0){endQuiz(true);return}el.textContent=fmt(left);el.classList.toggle('low',left<=30)},250);
   drawQ()}
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function drawQ(){const q=Q.qs[Q.i],n=Q.qs.length;let body='';
   if(q.kind==='shape')body=`<div class="frames">${q.frames.map(f=>`<div class="fr">${f}</div>`).join('')}<div class="fr qm">?</div></div>`;
   if(q.kind==='letters')body=`<div class="lr"><div class="lrow idx">${q.a.map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="lrow">${q.a.map(x=>`<span>${x}</span>`).join('')}</div><div class="lrow">${q.b.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="help">${t('diff')}</p>`;
   if(q.kind==='acc')body=`<div class="accw"><div><small>${t('accR')}</small><div class="accs">${q.a.map(x=>`<span>${x}</span>`).join('')}</div></div><div><small>${t('accL')}</small><div class="accs">${q.b.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`;
-  if(q.fig)body+=`<div class="qfig">${q.fig}</div>`;
+  if(q.kind==='shape2')body=`<div class="sfig">${q.fig}</div>`;
+  else if(q.fig)body+=`<div class="qfig">${q.fig}</div>`;
   if(q.kind==='mem'&&!Q.memDone){app.innerHTML=`<section class="sec"><div class="wrap"><div class="box"><div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div></div><p class="q">${t('memLook')}</p><div class="memseq mono">${q.seq}</div><div class="prog memt"><i></i></div></div></div></section>`;
     clearTimeout(Q.mt);Q.mt=setTimeout(()=>{if(Q&&Q.qs[Q.i]===q){Q.memDone=true;drawQ()}},Q.mode==='test'?2500:3000);return}
-  const cls=q.kind==='shape'?'sh':q.kind==='letters'?'lt':q.kind==='acc'?'acco':q.textOpts?'text':'';
+  const cls=q.kind==='shape2'?'sh5':q.kind==='shape'?'sh':q.kind==='letters'?'lt':q.kind==='acc'?'acco':q.textOpts?'text':'';
   const help=L(q.help),sub=L(q.sub);
   app.innerHTML=`<section class="sec"><div class="wrap">
-  <button class="back" data-go="${curTrack}">→ ${t('back')}</button>
-  <div class="box">${SIM?`<p class="pill">${t(SIM.kind==='diag'?'diagH':'fullH')} · ${t('part')} ${SIM.idx+1}/${SIM.secs.length}</p>`:''}<div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>${Q.lim?`<span class="tm" id="tm">${fmt(Q.lim)}</span>`:''}</div>
+  <button class="back" data-go="${Q.back||curTrack}">→ ${t('back')}</button>
+  <div class="box">${Q.title?`<p class="pill">${L(Q.title)}</p>`:''}${SIM?`<p class="pill">${t(SIM.kind==='diag'?'diagH':'fullH')} · ${t('part')} ${SIM.idx+1}/${SIM.secs.length}</p>`:''}<div class="bar"><span>${T[lang].qOf(Q.i+1,n)}</span><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>${Q.lim||Q.per?`<span class="tm" id="tm">${fmt(Q.per||Q.lim)}</span>`:''}</div>
   ${sub?`<p class="pill">${sub}</p>`:''}${q.passage?`<div class="passage" ${q.ltr?'dir="ltr" lang="en"':''}>${q.passage}</div>`:''}<p class="q" ${q.ltr?'dir="ltr" lang="en"':''}>${L(q.prompt)}</p>${help?`<p class="help">${help}</p>`:''}${body}
   <div class="opts ${cls}" ${q.ltr?'dir="ltr"':''}>${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.raw?o.label+`<span>${k+1}</span>`:L(o.label)}</button>`).join('')}</div>
   <div id="fb"></div></div></div></section>`;
@@ -22,20 +25,20 @@ function drawQ(){const q=Q.qs[Q.i],n=Q.qs.length;let body='';
 function choose(k){if(Q.shown)return;const q=Q.qs[Q.i],o=q.opts[k];Q.ans[Q.i]=k;
   if(Q.mode==='learn'){Q.shown=true;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('ok');else if(j===k)b.classList.add('no')});
     const last=Q.i===Q.qs.length-1;
-    $('#fb').innerHTML=`<div class="fb ${o.ok?'ok':'no'}"><b>${o.ok?t('right'):t('wrong')}</b>${L(q.explain)}</div><button class="cta next" id="nx">${last?t('finish'):t('next')} ←</button>`;
+    $('#fb').innerHTML=`<div class="fb ${o.ok?'ok':'no'}"><b>${o.ok?t('right'):t('wrong')}</b>${L(q.explain)}${q.opts.some(x=>x.why)?`<ol class="whys">${q.opts.map((x,j)=>`<li class="${x.ok?'y':''}${j===k?' me':''}">${L(x.why)}</li>`).join('')}</ol>`:''}</div><button class="cta next" id="nx">${last?t('finish'):t('next')} ←</button>`;
     $('#nx').focus()}
   else advance()}
-function advance(){if(Q.i<Q.qs.length-1){Q.i++;Q.memDone=false;drawQ()}else endQuiz(false)}
+function advance(){if(!Q)return;if(Q.i<Q.qs.length-1){Q.i++;Q.memDone=false;drawQ()}else endQuiz(false)}
 function endQuiz(timeUp){clearInterval(tick);tick=null;const qs=Q.qs,n=qs.length;let ok=0;const mist=[];
   qs.forEach((q,i)=>{const k=Q.ans[i],good=k!==undefined&&q.opts[k].ok;if(good)ok++;else mist.push({q,k})});
-  const pct=Math.round(ok/n*100),secs=Math.round((Date.now()-Q.t0)/1000);if(SIM){const s0=Q.s;Q=null;simNext({s:s0,pct,ok,n});return}store.set(Q.s,pct);store.log(Q.s,pct,Q.mode);
+  const pct=Math.round(ok/n*100),secs=Math.round((Date.now()-Q.t0)/1000);if(SIM){const s0=Q.s;Q=null;simNext({s:s0,pct,ok,n});return}store.set(Q.key||Q.s,pct);store.log(Q.key||Q.s,pct,Q.mode);
   const optTxt=(q,k)=>k===undefined?'—':q.opts[k].raw?`#${k+1}`:L(q.opts[k].label);
   const okTxt=q=>{const j=q.opts.findIndex(o=>o.ok);return q.opts[j].raw?`#${j+1}`:L(q.opts[j].label)};
   app.innerHTML=`<section class="sec"><div class="wrap"><div class="box">
   ${timeUp?`<p class="pill">${t('timeUp')}</p>`:''}<h2>${t('resH')}</h2>
   <div class="stats"><div class="stat"><b>${pct}%</b><span>${t('score')}</span></div><div class="stat"><b>${ok}/${n}</b><span>${t('correct')}</span></div><div class="stat"><b>${fmt(secs)}</b><span>${t('time')}</span></div></div>
   <h3>${t('mistH')}</h3><div class="mist">${mist.length?mist.map(({q,k})=>`<div><b>${q.kind==='shape'||q.kind==='letters'?L(q.prompt):L(q.prompt)}</b>${q.kind==='letters'||q.kind==='acc'?`<small>${q.a.join('')} / ${q.b.join('')}</small>`:''}${q.kind==='mem'?`<small>${q.seq}</small>`:''}<small>${t('yours')} ${optTxt(q,k)} · ${t('correctIs')} ${okTxt(q)}</small>${L(q.explain)}</div>`).join(''):`<div>${t('noMist')}</div>`}</div>
-  <div class="row" style="margin-top:18px"><button class="cta" data-again="${Q.s}" data-mode="${Q.mode}">${t('again')}</button><button class="ghost" data-go="${curTrack}">${t('toTrack')}</button></div>
+  <div class="row" style="margin-top:18px">${Q.back?`<button class="cta" data-go="${Q.back}">${t('backList')}</button>`:`<button class="cta" data-again="${Q.s}" data-mode="${Q.mode}">${t('again')}</button>`}<button class="ghost" data-go="${curTrack}">${t('toTrack')}</button></div>
   </div></div></section>`;Q=null}
 
 /* ---------- legacy signs (hero art) ---------- */
