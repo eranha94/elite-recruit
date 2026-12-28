@@ -14,5 +14,5 @@
     ]}
   ],
   "firestore": { "rules": "firestore.rules" },
-  "functions": [{ "source": "functions", "codebase": "default", "runtime": "nodejs20", "ignore": ["node_modules", ".git", "*.local"] }]
+  "functions": [{ "source": "functions", "codebase": "default", "runtime": "nodejs24", "ignore": ["node_modules", ".git", "*.local"] }]
 }
