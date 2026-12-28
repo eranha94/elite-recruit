@@ -30,10 +30,9 @@ function clientIp(req) {
   return (xf ? String(xf).split(",")[0] : req.rawRequest?.ip || "").trim();
 }
 function hasTrack(sub, track) {
-  const t = sub?.tracks?.[track];
-  if (!t) return false;
-  if (!t.until) return true;
-  return t.until >= new Date().toISOString().slice(0, 10);
+  // one package, one course: { track, until: 'YYYY-MM-DD' }
+  const today = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10); // Israel date
+  return !!sub && sub.track === track && !!sub.until && sub.until >= today;
 }
 
 exports.whoami = onCall(async (req) => {

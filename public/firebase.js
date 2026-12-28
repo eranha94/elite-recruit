@@ -59,11 +59,12 @@ window.erCloud = {
     }
   },
   async signOut() { await signOut(auth); },
-  gate: false, admin: false, subs: {}, finalState: {},
+  gate: false, admin: false, sub: null, subs: {}, finalState: {},
+  // one package, one course: subs/{uid} = { track, start, until, history }
+  myTrack() { const s = this.sub; return s && s.track && s.until >= today() ? s.track : null; },
   hasAccess(track) {
     if (!this.gate || this.admin) return true;
-    const t = this.subs?.[track];
-    return !!t && (!t.until || t.until >= today());
+    return this.myTrack() === track;
   },
   async startFinal(track) {
     try { const r = await call("startFinal", { track }); this.finalState[track] = { used: r.used }; return { ok: true, attemptId: r.attemptId, remaining: r.remaining }; }
@@ -83,8 +84,8 @@ window.erCloud = {
     const rows = {};
     const row = (id) => (rows[id] = rows[id] || { uid: id, tracks: {}, devices: 0, finals: {} });
     us.forEach((d) => Object.assign(row(d.id), { email: d.data().email || "", name: d.data().name || "", lastSeen: d.data().lastSeen?.toDate?.() || null }));
-    ss.forEach((d) => { row(d.id).tracks = d.data().tracks || {}; });
-    se.forEach((d) => { row(d.id).devices = Object.keys(d.data().devices || {}).length; });
+    ss.forEach((d) => { row(d.id).sub = d.data(); });
+    se.forEach((d) => { const x = d.data(); row(d.id).devices = Object.keys(x.devices || {}).length; row(d.id).deviceList = Object.values(x.devices || {}); });
     fi.forEach((d) => { const x = d.data(); if (x.uid) row(x.uid).finals[x.track] = x.used || 0; });
     return Object.values(rows).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
   },
@@ -93,9 +94,13 @@ window.erCloud = {
     const q = m.query(m.collection(db, "results"), m.orderBy("at", "desc"), m.limit(40));
     return (await m.getDocs(q)).docs.map((d) => ({ id: d.id, ...d.data(), at: d.data().at?.toDate?.() || null }));
   },
-  async setSub(targetUid, track, until) {
+  // action: { track, start, until } to open/extend/switch, or null to cancel
+  async writeSub(targetUid, data, note) {
     const { m, db } = await store();
-    await m.setDoc(m.doc(db, "subs", targetUid), { tracks: { [track]: until ? { until } : m.deleteField() } }, { merge: true });
+    const ref = m.doc(db, "subs", targetUid);
+    const entry = { at: new Date().toISOString(), note, track: data?.track || null, until: data?.until || null, by: auth.currentUser?.email || "" };
+    if (data) await m.setDoc(ref, { track: data.track, start: data.start, until: data.until, pkg: "zoom30", history: m.arrayUnion(entry) }, { merge: true });
+    else await m.setDoc(ref, { track: null, until: null, history: m.arrayUnion(entry) }, { merge: true });
   },
   async resetDevices(targetUid) { const { m, db } = await store(); await m.deleteDoc(m.doc(db, "sessions", targetUid)); },
   async resetFinals(targetUid) { const { m, db } = await store(); await Promise.all(["ips", "pol", "mgb", "fire"].map((t) => m.deleteDoc(m.doc(db, "finals", `${targetUid}_${t}`)))); },
@@ -153,7 +158,10 @@ onAuthStateChanged(auth, async (u) => {
         const a = d.data()?.active;
         if (mySession && a && a !== mySession) { signOut(auth); window.erApp?.notice("kicked"); }
       }));
-      unsubs.push(m.onSnapshot(m.doc(db, "subs", u.uid), (d) => { C.subs = d.data()?.tracks || {}; window.erApp?.onAccess?.(); }));
+      await new Promise((res) => {
+        let first = true;
+        unsubs.push(m.onSnapshot(m.doc(db, "subs", u.uid), (d) => { C.sub = d.data() || null; if (first) { first = false; res(); } else window.erApp?.onAccess?.(); }, () => res()));
+      });
       const fq = await m.getDocs(m.query(m.collection(db, "finals"), m.where("uid", "==", u.uid)));
       fq.forEach((d) => { C.finalState[d.data().track] = { used: d.data().used || 0 }; });
     } catch (e) { console.warn("backend not available yet", fnCode(e)); C.gate = false; }

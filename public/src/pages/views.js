@@ -4,13 +4,34 @@ function drawHome(){delete document.body.dataset.unit;stopAll();if(document.docu
 <section class="academy-front cinema-front">${cinematicScene()}<div class="wrap"><div class="front-copy"><div class="front-kicker"><i></i> ELITE RECRUIT / ACADEMY</div><h1>${bi("הדרך שלך<br>למדים מתחילה<br><em>כאן.</em>","طريقك إلى<br>الزي الرسمي<br><em>يبدأ هنا.</em>")}</h1><p>${t('tag')} · ${t('heroP')}</p><div class="row"><button class="cta" data-go="${curTrack}">${t('start')} ←</button><button class="ghost lt2" data-go="vision">${t('vLink')}</button></div></div><div class="front-art cinema-caption"><span>PREPARE / TRAIN / ADVANCE</span><strong>04</strong></div></div></section>
 <section class="wrap">${window.erWarmup.markup()}</section><section class="sec academy-divisions"><div class="wrap"><div class="division-heading"><div><small>02 / TRAINING DIVISIONS</small><h2>${t('tracksH')}</h2><p class="lead">${t('tracksP')}</p></div><strong>04</strong></div><div class="division-grid">${['pol','mgb','fire','ips'].map((k,i)=>`<button class="division-card" data-go="${k}"><span class="division-index">0${i+1} / ${({pol:'POLICE',mgb:'BORDER POLICE',fire:'FIRE & RESCUE',ips:'PRISON SERVICE'})[k]}</span>${academyArt(k)}<span class="division-copy"><b>${t(k)}${authState==='in'&&!hasAccess(k)?` <em class="lockpill">${t('locked')}</em>`:''}</b><small>${t(k+'S')}</small><span class="division-bottom"><span>${TRACKS[k].mods.length} ${t('stagesW')}</span><span aria-hidden="true">←</span></span></span></button>`).join('')}</div></div></section>
 <section class="sec academy-method"><div class="wrap"><small>03 / THE METHOD</small><h2>${t('whyH')}</h2><div class="feat">${['f1','f2','f3'].map((f,i)=>`<div><span>0${i+1}</span><b>${t(f)}</b><p>${t(f+'p')}</p></div>`).join('')}</div></div></section>`}
-function drawTrack(tr){document.body.dataset.unit=tr;stopAll();curTrack=tr;try{localStorage.setItem('er_track',tr)}catch(e){}const b=store.get();
-  const scored=TRACKS[tr].mods.filter(SCORED),done=scored.filter(i=>Number.isFinite(b[i])).length;
-  const coverage=scored.length?Math.round(done/scored.length*100):0;
-  app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="">→ ${t('back')}</button><div class="academy-trackhead"><div class="track-identity">${academyArt(tr)}<div><small>ELITE / TRAINING DIVISION</small><h2>${t('trk')} ${t(tr)}</h2><p>${t(tr+'P')}</p></div></div><div class="academy-trackprogress"><strong>${coverage}%</strong><small>${lang==='ar'?'تغطية التدريب':'כיסוי תרגול'}</small><div><i style="width:${coverage}%"></i></div><small>${done} / ${scored.length}</small></div></div>
-  ${window.erWarmup.markup()}<div class="acts"><button class="act a1" data-go="diag"><b>${t('diagH')}</b><small>${t('diagS')}</small></button><button class="act" data-go="full"><b>${t('fullH')}</b><small>${t('fullS')}</small></button><button class="act" data-go="me"><b>${t('meH')}</b><small>${t('meS')}</small></button><button class="act" data-go="plans"><b>${t('plH')}</b><small>${t('plS')}</small></button></div>
-  ${(()=>{let n=0;return TRACKS[tr].ch.map(([ck,ms])=>`<h3 class="chh">${t(ck)}</h3><div class="stages">${ms.map(id=>{n++;const v=b[id];return`<button class="stage" data-go="${id}"><span class="n">${n}</span><span><b>${t(id)}</b><small>${t(id+'d')}</small></span>${SCORED(id)?`<span class="best ${v>=80?'g':''}">${v!==undefined?`${t('best')}: ${v}%`:t('notYet')}</span>`:''}</button>`}).join('')}</div>`).join('')})()}
-  <p class="note" style="border:0;padding-top:16px">${t(tr==='fire'?'srcFire':'srcA')}</p></div></section>`}
+function modDone(id,b,h){if(id==='ma')return Object.keys(b).filter(k=>/^ma-\d-/.test(k)&&b[k]>=70).length>=7;
+  if(id==='s6'){try{return Object.values(JSON.parse(localStorage.getItem('er_story3')||'{}')).some(x=>x&&x.trim().split(/\s+/).length>=40)}catch(e){return false}}
+  if(SCORED(id))return b[id]>=70;return h.some(x=>x.k===id)}
+function trackPlan(tr){const b=store.get(),h=store.hist(),diag=b[`diag-${tr}`];
+  const chs=TRACKS[tr].ch.map(([ck,ms])=>({ck,ms,done:ms.every(m=>modDone(m,b,h))}));
+  let next;if(diag===undefined)next={id:'diag',name:t('diagH'),d:t('diagP')};
+  else{for(const c of chs){const m=c.ms.find(x=>!modDone(x,b,h));if(m){next={id:m,name:t(m),d:t(m+'d'),ch:c.ck};break}}if(!next)next={id:'full',name:t('fullH'),d:t('fullP')}}
+  const doneN=chs.filter(c=>c.done).length+(diag!==undefined?1:0),total=chs.length+2;
+  return{b,h,diag,chs,next,pct:Math.round(doneN/total*100)}}
+function drawTrack(tr){document.body.dataset.unit=tr;stopAll();curTrack=tr;try{localStorage.setItem('er_track',tr)}catch(e){}
+  const P=trackPlan(tr),sub=window.erCloud&&window.erCloud.sub,gated=gateOn(),fin=window.erCloud?.finalState?.[tr]?.used||0;
+  const left=gated&&sub&&sub.until?daysBetween(todayIso(),sub.until):null;
+  let n=1;const stepCls=(done,cur)=>done?'done':cur?'cur':'';
+  const diagCur=P.next.id==='diag',finCur=P.next.id==='full';
+  app.innerHTML=`<section class="sec course"><div class="wrap">
+  ${gated?'':`<button class="back" data-go="">→ ${t('back')}</button>`}
+  <div class="chead2">${academyArt(tr)}<div class="cht"><small>${t('myCourse')}</small><h2>${t(tr)}</h2>${left!==null?`<span class="subbadge ${left<=7?'soon':''}">${T[lang].subLeft(heDate(sub.until),left)}</span>`:''}</div>
+    <div class="cprog"><strong>${P.pct}%</strong><small>${t('pathDone')}</small><div><i style="width:${P.pct}%"></i></div></div></div>
+  <div class="nextcard"><small>${t('nextStep')}</small><b>${esc(P.next.name)}</b><p>${esc(P.next.d||'')}</p><button class="cta" data-go="${P.next.id}">${t('goNext')} ←</button></div>
+  <h3 class="pathh">${t('pathH')}</h3>
+  <ol class="path">
+    <li class="pstep ${stepCls(P.diag!==undefined,diagCur)}"><span class="pn">${n++}</span><div class="pb"><b>${t('diagH')}</b><small>${P.diag!==undefined?T[lang].diagDone(P.diag):t('diagS')}</small><div class="pm"><button class="pmod" data-go="diag">${t(P.diag!==undefined?'again':'start2')}</button></div></div></li>
+    ${P.chs.map(c=>`<li class="pstep ${stepCls(c.done,P.next.ch===c.ck)}"><span class="pn">${n++}</span><div class="pb"><b>${t(c.ck)}</b><div class="pm">${c.ms.map(m=>{const v=P.b[m],dn=modDone(m,P.b,P.h);return`<button class="pmod ${dn?'ok':''} ${P.next.id===m?'nx':''}" data-go="${m}"><span>${t(m)}</span>${SCORED(m)&&v!==undefined?`<em>${v}%</em>`:dn?'<em>✓</em>':''}</button>`}).join('')}</div></div></li>`).join('')}
+    <li class="pstep ${stepCls(false,finCur)}"><span class="pn">${n++}</span><div class="pb"><b>${t('fullH')}</b><small>${T[lang].finLeft(Math.max(0,10-fin),10)}</small><div class="pm"><button class="pmod" data-go="full">${t('start2')}</button></div></div></li>
+  </ol>
+  <div class="row" style="margin-top:18px"><button class="ghost" data-go="me">${t('meH')}</button></div>
+  <p class="note" style="border:0;padding-top:14px">${t(tr==='fire'?'srcFire':'srcA')}</p></div></section>`}
+
 function drawStage(s){stopAll();app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="${curTrack}">→ ${t('back')}</button><span class="pill">${idxIn(s)||''}</span><h2>${t(s)}</h2><p class="lead">${t(s+'d')}</p>
   <div class="modes"><button class="mode" data-again="${s}" data-mode="learn"><b>${t('learn')}</b><span>${t('learnD')}</span></button><button class="mode t" data-again="${s}" data-mode="test"><b>${t('test')}</b><span>${t('testD')} (${CFG[s].n} ${t('qs')} · ${CFG[s].per?`${CFG[s].per} ${t('secPerQ')}`:fmt(CFG[s].lim)})</span></button></div></div></section>`}
 function drawModule(id){if(id==='ma')drawMathBank();else if(id==='pers')drawPers(true);else if(id==='s4')drawGameIntro();else if(id==='s5')drawQ5Intro();else if(id==='s6')drawStory();else if(id==='fit')drawFit();else if(id==='iv')drawIv();else drawStage(id)}

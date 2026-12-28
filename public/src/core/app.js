@@ -2,14 +2,16 @@ function route(){const h=location.hash.slice(1);Q=null;SIM=null;
   if(authState==='pending'&&(!h||h==='vision')){h==='vision'?drawVision():drawHome();return}
   if(authState==='pending'){app.innerHTML=`<section class="login"><div class="wrap"><p>${t('loading')}</p></div></section>`;return}
   if(authState==='out'){if(h==='vision')drawVision();else if(!h)drawHome();else {if(TRACKS[h])curTrack=h;drawLogin()}window.scrollTo(0,0);return}
-  if(h==='admin'){drawAdmin();window.scrollTo(0,0);return}
-  const gTr=TRACKS[h]?h:(['me','plans','vision',''].includes(h)?null:curTrack);
-  if(gTr&&!hasAccess(gTr)){drawLocked(gTr);window.scrollTo(0,0);return}
+  if(h==='admin'){ADM.sel=null;drawAdmin();window.scrollTo(0,0);return}
+  if(authState==='in'&&gateOn()){const m=myTrack();
+    if(!m){if(!['vision'].includes(h)){drawNoSub();window.scrollTo(0,0);return}}
+    else{curTrack=m;const ok=['diag','full','me','vision'].includes(h)||TRACKS[m].mods.includes(h)||h===m;if(!ok){drawTrack(m);window.scrollTo(0,0);return}}}
   if(TRACKS[h])drawTrack(h);else if(h==='vision')drawVision();else if(h==='me')drawMe();else if(h==='plans')drawPlans();else if(h==='diag'||h==='full')drawSimIntro(h);else if(t(h)!==undefined&&(CFG[h]||['s4','s6','fit','iv','pers'].includes(h)))drawModule(h);else drawHome();
   window.scrollTo(0,0)}
 function setLang(l){lang=l;try{localStorage.setItem('er_lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));drawAuth();$('#foot').textContent=t('foot');
   if(Q)drawQ();else if(!G)route()}
 document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
+  if(location.hash==='#admin'&&isAdminUser()&&adminClick(el))return;
   if(el.dataset.lang){setLang(el.dataset.lang);return}
   if(el.id==='home-btn'){go('');return}
   if(el.id==='auth'){window.erCloud&&user&&window.erCloud.signOut();return}
@@ -30,7 +32,6 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
   if(el.dataset.st!==undefined){storyI=+el.dataset.st;drawStory();return}
   if(el.dataset.sim){simStart(el.dataset.sim);return}
   if(el.id==='simgo'){simRun();return}
-  if((el.dataset.sub||el.dataset.resetdev||el.dataset.resetfin)&&isAdminUser()){adminClick(el);return}
   if(el.dataset.ml){mLevel=+el.dataset.ml;drawMathBank();return}
   if(el.dataset.mb){startMathTopic(el.dataset.mb);return}
 });
